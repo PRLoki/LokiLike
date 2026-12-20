@@ -59,6 +59,9 @@
     <string name="imperial_units">Imperiális mértékegységek</string>
     <string name="weather_forecast">Időjárás előrejelzés</string>
     <string name="weather_location">Helyszín</string>
+    <string name="app_starter">Alkalmazásindító</string>
+    <string name="weather_app">Alkalmazás</string>
+    <string name="weather_app_builtin">Beépített időjárás</string>
     <string name="location_ip_based">IP-alapú helymeghatározás (hozzávetőleges)</string>
     <string name="precise_location">Jelenlegi tartózkodási hely (pontos)</string>
     <string name="search_shortcut">Keresési parancsikon</string>

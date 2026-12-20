@@ -59,6 +59,10 @@
     <string name="imperial_units">Imperiale Einheiten</string>
     <string name="weather_forecast">Wettervorhersage</string>
     <string name="weather_location">Standort</string>
+    <string name="app_starter">App-Starter</string>
+    <string name="weather_app">App</string>
+    <string name="weather_app_builtin">Eingebautes Wetter</string>
+    <string name="app_starter_hint">Öffnet beim Tippen auf das Wettersymbol die gewählte App statt der eingebauten Wetterübersicht.</string>
     <string name="location_ip_based">IP-Geolokalisierung (Grob)</string>
     <string name="precise_location">Aktueller Standort (Genaue)</string>
     <string name="search_shortcut">Suche-Verknüpfung</string>

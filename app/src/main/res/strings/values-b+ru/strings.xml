@@ -59,6 +59,9 @@
     <string name="imperial_units">Имперские единицы</string>
     <string name="weather_forecast">Прогноз погоды</string>
     <string name="weather_location">Местоположение</string>
+    <string name="app_starter">Запуск приложений</string>
+    <string name="weather_app">Приложение</string>
+    <string name="weather_app_builtin">Встроенный прогноз погоды</string>
     <string name="location_ip_based">IP-геолокация (приблизительно)</string>
     <string name="precise_location">Текущее местоположение (точно)</string>
     <string name="search_shortcut">Ярлык поиска</string>

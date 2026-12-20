@@ -59,6 +59,9 @@
     <string name="imperial_units">Unidades imperiales</string>
     <string name="weather_forecast">Pronóstico del tiempo</string>
     <string name="weather_location">Ubicación</string>
+    <string name="app_starter">Iniciador de apps</string>
+    <string name="weather_app">Aplicación</string>
+    <string name="weather_app_builtin">Tiempo integrado</string>
     <string name="location_ip_based">Geolocalización por IP (Aproximada)</string>
     <string name="precise_location">Ubicación actual (Exacta)</string>
     <string name="search_shortcut">Atajo de búsqueda</string>

@@ -59,6 +59,9 @@
     <string name="imperial_units">İngiliz ölçü birimleri</string>
     <string name="weather_forecast">Hava tahmini</string>
     <string name="weather_location">Konum</string>
+    <string name="app_starter">Uygulama başlatıcı</string>
+    <string name="weather_app">Uygulama</string>
+    <string name="weather_app_builtin">Dahili hava durumu</string>
     <string name="location_ip_based">IP Coğrafi Konum (Yaklaşık)</string>
     <string name="precise_location">Mevcut Konum (Tam)</string>
     <string name="search_shortcut">Arama kısayolu</string>

@@ -59,6 +59,9 @@
     <string name="imperial_units">Brittiläiset yksiköt</string>
     <string name="weather_forecast">Sääennuste</string>
     <string name="weather_location">Sijainti</string>
+    <string name="app_starter">Sovelluksen käynnistin</string>
+    <string name="weather_app">Sovellus</string>
+    <string name="weather_app_builtin">Sisäänrakennettu sää</string>
     <string name="location_ip_based">IP-geosijainti (arvioitu)</string>
     <string name="precise_location">Nykyinen sijainti (tarkka)</string>
     <string name="search_shortcut">Haun pikakuvake</string>

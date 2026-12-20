@@ -64,6 +64,9 @@
     <string name="imperial_units">Імперські одиниці</string>
     <string name="weather_forecast">Прогноз погоди</string>
     <string name="weather_location">Розташування</string>
+    <string name="app_starter">Запуск додатків</string>
+    <string name="weather_app">Додаток</string>
+    <string name="weather_app_builtin">Вбудований прогноз погоди</string>
     <string name="location_ip_based">Розташування за IP (Приблизне)</string>
     <string name="precise_location">Поточне розташування (Точне)</string>
     <string name="search_shortcut">Ярлик пошуку</string>

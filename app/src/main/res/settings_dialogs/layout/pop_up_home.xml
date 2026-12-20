@@ -368,6 +368,42 @@
 
                     </carbon.widget.LinearLayout>
 
+                    <carbon.widget.RelativeLayout
+                        android:id="@+id/app_starter_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/ripple"
+                        android:padding="7dp"
+                        app:carbon_cornerRadius="5dp">
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/app_starter"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="false"
+                            android:drawableStart="@drawable/ic_weather"
+                            android:drawablePadding="10dp"
+                            android:fontFamily="@font/dm_sans_medium"
+                            android:letterSpacing="-0.03"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:text="@string/app_starter"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="20sp" />
+
+                    </carbon.widget.RelativeLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/dm_sans_regular"
+                        android:paddingStart="15dp"
+                        android:paddingEnd="15dp"
+                        android:paddingBottom="7dp"
+                        android:text="@string/app_starter_hint"
+                        android:textColor="?attr/colorSecondary"
+                        android:textSize="14sp" />
+
                     <carbon.widget.LinearLayout
                         android:id="@+id/weather_app_container"
                         android:layout_width="match_parent"

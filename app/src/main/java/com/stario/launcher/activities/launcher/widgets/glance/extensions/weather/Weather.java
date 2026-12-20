@@ -74,6 +74,7 @@ public class Weather extends GlanceDialogExtension {
     public static final String FORECAST_KEY = "com.stario.WEATHER_FORECAST";
     public static final String IMPERIAL_KEY = "com.stario.IMPERIAL";
     public static final String EXTERNAL_APP_KEY = "com.stario.WEATHER_EXTERNAL_APP";
+    public static final String APP_STARTER_ENABLED_KEY = "com.stario.APP_STARTER_ENABLED";
     public static final String LOCATION_NAME = "com.stario.LOCATION";
     public static final String LATITUDE_KEY = "com.stario.LATITUDE";
     public static final String LONGITUDE_KEY = "com.stario.LONGITUDE";
@@ -640,11 +641,13 @@ public class Weather extends GlanceDialogExtension {
 
     @Override
     protected void onPreviewClicked() {
-        String packageName = activity.getApplicationContext()
-                .getSharedPreferences(Entry.WEATHER)
-                .getString(EXTERNAL_APP_KEY, null);
+        SharedPreferences preferences = activity.getApplicationContext()
+                .getSharedPreferences(Entry.WEATHER);
 
-        if (packageName != null && !packageName.isEmpty()) {
+        boolean enabled = preferences.getBoolean(APP_STARTER_ENABLED_KEY, false);
+        String packageName = preferences.getString(EXTERNAL_APP_KEY, null);
+
+        if (enabled && packageName != null && !packageName.isEmpty()) {
             Intent intent = activity.getPackageManager()
                     .getLaunchIntentForPackage(packageName);
 

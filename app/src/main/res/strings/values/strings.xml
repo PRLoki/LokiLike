@@ -68,8 +68,10 @@
     <string name="imperial_units">Imperial units</string>
     <string name="weather_forecast">Weather forecast</string>
     <string name="weather_location">Location</string>
-    <string name="weather_app">Weather app</string>
-    <string name="weather_app_builtin">Built-in</string>
+    <string name="weather_app">App</string>
+    <string name="app_starter">App starter</string>
+    <string name="app_starter_hint">Opens the selected app when tapping the weather icon instead of the built-in weather overview.</string>
+    <string name="weather_app_builtin">Built-in weather</string>
     <string name="location_ip_based">IP Geolocation (Approximated)</string>
     <string name="precise_location">Current Location (Exact)</string>
     <string name="search_shortcut">Search shortcut</string>

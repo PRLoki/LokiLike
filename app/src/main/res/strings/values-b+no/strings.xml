@@ -59,6 +59,9 @@
     <string name="imperial_units">Imperiell enheter</string>
     <string name="weather_forecast">Værvarsel</string>
     <string name="weather_location">Posisjon</string>
+    <string name="app_starter">App-starter</string>
+    <string name="weather_app">App</string>
+    <string name="weather_app_builtin">Innebygd vær</string>
     <string name="location_ip_based">IP-geolokasjon (Omtrentlig)</string>
     <string name="precise_location">Nåværende posisjon (Eksakt)</string>
     <string name="search_shortcut">Søkesnarvei</string>

@@ -59,6 +59,9 @@
     <string name="imperial_units">英制单位</string>
     <string name="weather_forecast">天气预报</string>
     <string name="weather_location">位置</string>
+    <string name="app_starter">应用启动器</string>
+    <string name="weather_app">应用</string>
+    <string name="weather_app_builtin">内置天气</string>
     <string name="location_ip_based">IP 地理位置（粗略）</string>
     <string name="precise_location">当前位置（精准）</string>
     <string name="search_shortcut">搜索快捷方式</string>

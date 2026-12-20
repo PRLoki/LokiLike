@@ -59,6 +59,9 @@
     <string name="imperial_units">Imperiālās mērvienības</string>
     <string name="weather_forecast">Laika ziņas</string>
     <string name="weather_location">Atrašanās vieta</string>
+    <string name="app_starter">Lietotņu palaidējs</string>
+    <string name="weather_app">Lietotne</string>
+    <string name="weather_app_builtin">Iebūvēts laiks</string>
     <string name="location_ip_based">IP ģeolokācija (aptuvena)</string>
     <string name="precise_location">Pašreizējā atrašanās vieta (precīza)</string>
     <string name="search_shortcut">Meklēšanas īsceļš</string>

@@ -59,6 +59,9 @@
     <string name="imperial_units">Imperialenheter</string>
     <string name="weather_forecast">Väderprognos</string>
     <string name="weather_location">Plats</string>
+    <string name="app_starter">App-startare</string>
+    <string name="weather_app">App</string>
+    <string name="weather_app_builtin">Inbyggt väder</string>
     <string name="location_ip_based">IP-geolokaliserad (ungefärlig)</string>
     <string name="precise_location">Nuvarande plats (exakt)</string>
     <string name="search_shortcut">Sökgenväg</string>

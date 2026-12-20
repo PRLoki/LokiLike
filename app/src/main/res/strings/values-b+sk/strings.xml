@@ -59,6 +59,9 @@
     <string name="imperial_units">Imperiálne jednotky</string>
     <string name="weather_forecast">Predpoveď počasia</string>
     <string name="weather_location">Lokalita</string>
+    <string name="app_starter">Spúšťač aplikácií</string>
+    <string name="weather_app">Aplikácia</string>
+    <string name="weather_app_builtin">Vestavané počasie</string>
     <string name="location_ip_based">Geolokácia IP (približná)</string>
     <string name="precise_location">Aktuálna poloha (presná)</string>
     <string name="search_shortcut">Skratka vyhľadávania</string>

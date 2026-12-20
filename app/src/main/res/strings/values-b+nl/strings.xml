@@ -59,6 +59,9 @@
     <string name="imperial_units">Imperiale eenheden</string>
     <string name="weather_forecast">Weersverwachting</string>
     <string name="weather_location">Locatie</string>
+    <string name="app_starter">App-starter</string>
+    <string name="weather_app">App</string>
+    <string name="weather_app_builtin">Ingebouwd weer</string>
     <string name="location_ip_based">IP-geolocatie (Bij benadering)</string>
     <string name="precise_location">Huidige locatie (Exact)</string>
     <string name="search_shortcut">Zoeksnelkoppeling</string>
