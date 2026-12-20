@@ -12,8 +12,8 @@ LokiLike is a personal hobby project and an independent continuation of the
 who has stepped away from the project.
 
 This fork exists primarily for personal use: keeping the launcher alive,
-adapting it to my own workflow, and gradually improving it — with a strong
-focus on **privacy, security, clean design, and an efficient user experience**.
+adapting it to my own workflow, and gradually improving it — aiming for
+**privacy, security, clean design, and an efficient user experience**.
 
 > **Note:** This is a personal project maintained in my spare time, partly
 > with the help of AI tooling. There are no guarantees of regular updates,
