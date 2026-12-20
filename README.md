@@ -75,3 +75,8 @@ for the original Docker-based build instructions.
 
 This project is based on [Stario](https://github.com/albu-razvan/Stario)
 by albu-razvan. Thank you for the great work!
+
+Viking Shield logo by **game-icons.net**, via
+[SVG Repo](https://www.svgrepo.com/svg/323591/viking-shield), licensed under
+[CC BY](https://www.svgrepo.com/page/licensing/#CC%20Attribution).
+Modified: recolored black, white background added.
