@@ -71,14 +71,14 @@
 
     <!-- Notifications pop-up -->
     <string name="read_notifications">Читання сповіщень</string>
-    <string name="notifications_access">Stario потребує доступу до сповіщень для роботи цієї функції.</string>
+    <string name="notifications_access">LokiLike потребує доступу до сповіщень для роботи цієї функції.</string>
 
     <!-- Location pop-up -->
     <string name="location_reasoning">Дозвольте доступ до розташування в системних налаштуваннях.</string>
 
     <!-- Accessibility pop-up -->
     <string name="use_accessibility">Використання спеціальних можливостей</string>
-    <string name="accessibility_notice">Stario потребує доступу до служб спеціальних можливостей для роботи цієї функції.</string>
+    <string name="accessibility_notice">LokiLike потребує доступу до служб спеціальних можливостей для роботи цієї функції.</string>
 
     <!-- Theme pop-up -->
     <string name="dynamic">Динамічна</string>

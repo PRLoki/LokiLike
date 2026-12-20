@@ -63,12 +63,12 @@
     <string name="proceed_button">繼續</string>
 
     <string name="read_notifications">讀取通知</string>
-    <string name="notifications_access">Stario 需要通知存取權限才能使用此功能。</string>
+    <string name="notifications_access">LokiLike 需要通知存取權限才能使用此功能。</string>
 
     <string name="location_reasoning">請從系統設定中允許位置存取。</string>
 
     <string name="use_accessibility">使用輔助功能</string>
-    <string name="accessibility_notice">Stario 需要輔助功能權限才能使用此功能。</string>
+    <string name="accessibility_notice">LokiLike 需要輔助功能權限才能使用此功能。</string>
 
     <string name="dynamic">動態</string>
     <string name="monochrome">單色</string>

@@ -63,12 +63,12 @@
     <string name="proceed_button">Continuă</string>
 
     <string name="read_notifications">Citește notificările</string>
-    <string name="notifications_access">Stario are nevoie de acces la notificări pentru ca această funcție să funcționeze.</string>
+    <string name="notifications_access">LokiLike are nevoie de acces la notificări pentru ca această funcție să funcționeze.</string>
 
     <string name="location_reasoning">Permite accesul la locație din setările sistemului.</string>
 
     <string name="use_accessibility">Utilizează accesibilitatea</string>
-    <string name="accessibility_notice">Stario are nevoie de acces la serviciile de accesibilitate pentru ca această funcție să funcționeze.</string>
+    <string name="accessibility_notice">LokiLike are nevoie de acces la serviciile de accesibilitate pentru ca această funcție să funcționeze.</string>
 
     <string name="dynamic">Dinamic</string>
     <string name="monochrome">Monocrom</string>

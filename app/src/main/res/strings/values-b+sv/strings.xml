@@ -63,12 +63,12 @@
     <string name="proceed_button">Fortsätt</string>
 
     <string name="read_notifications">Läs aviseringar</string>
-    <string name="notifications_access">Stario behöver åtkomst till aviseringar för att denna funktion ska fungera.</string>
+    <string name="notifications_access">LokiLike behöver åtkomst till aviseringar för att denna funktion ska fungera.</string>
 
     <string name="location_reasoning">Tillåt platsåtkomst från systeminställningarna.</string>
 
     <string name="use_accessibility">Använd tillgänglighetstjänster</string>
-    <string name="accessibility_notice">Stario behöver åtkomst till tillgänglighetstjänster för att denna funktion ska fungera.</string>
+    <string name="accessibility_notice">LokiLike behöver åtkomst till tillgänglighetstjänster för att denna funktion ska fungera.</string>
 
     <string name="dynamic">Dynamisk</string>
     <string name="monochrome">Monokrom</string>

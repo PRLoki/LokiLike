@@ -63,12 +63,12 @@
     <string name="proceed_button">Turpināt</string>
 
     <string name="read_notifications">Lasīt paziņojumus</string>
-    <string name="notifications_access">Stario nepieciešama piekļuve paziņojumiem, lai šī funkcija darbotos.</string>
+    <string name="notifications_access">LokiLike nepieciešama piekļuve paziņojumiem, lai šī funkcija darbotos.</string>
 
     <string name="location_reasoning">Atļaujiet piekļuvi atrašanās vietai sistēmas iestatījumos.</string>
 
     <string name="use_accessibility">Izmantot pieejamību</string>
-    <string name="accessibility_notice">Stario nepieciešama piekļuve pieejamības pakalpojumiem, lai šī funkcija darbotos.</string>
+    <string name="accessibility_notice">LokiLike nepieciešama piekļuve pieejamības pakalpojumiem, lai šī funkcija darbotos.</string>
 
     <string name="dynamic">Dinamisks</string>
     <string name="monochrome">Melnbalts</string>

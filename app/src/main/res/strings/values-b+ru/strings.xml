@@ -63,12 +63,12 @@
     <string name="proceed_button">Продолжить</string>
 
     <string name="read_notifications">Чтение уведомлений</string>
-    <string name="notifications_access">Для работы этой функции Stario требуется доступ к уведомлениям.</string>
+    <string name="notifications_access">Для работы этой функции LokiLike требуется доступ к уведомлениям.</string>
 
     <string name="location_reasoning">Разрешите доступ к местоположению в системных настройках.</string>
 
     <string name="use_accessibility">Использовать специальные возможности</string>
-    <string name="accessibility_notice">Для работы этой функции Stario требуется доступ к службам специальных возможностей.</string>
+    <string name="accessibility_notice">Для работы этой функции LokiLike требуется доступ к службам специальных возможностей.</string>
 
     <string name="dynamic">Динамическая</string>
     <string name="monochrome">Монохромная</string>

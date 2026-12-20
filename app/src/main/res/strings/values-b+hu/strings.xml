@@ -63,12 +63,12 @@
     <string name="proceed_button">Folytatás</string>
 
     <string name="read_notifications">Értesítések olvasása</string>
-    <string name="notifications_access">A funkció működéséhez a Starionak hozzá kell férnie az értesítésekhez.</string>
+    <string name="notifications_access">A funkció működéséhez a LokiLike hozzá kell férnie az értesítésekhez.</string>
 
     <string name="location_reasoning">Engedélyezze a helyhozzáférést a rendszerbeállításokban.</string>
 
     <string name="use_accessibility">Kisegítő lehetőségek használata</string>
-    <string name="accessibility_notice">A funkció működéséhez a Starionak hozzá kell férnie a kisegítő szolgáltatásokhoz.</string>
+    <string name="accessibility_notice">A funkció működéséhez a LokiLike hozzá kell férnie a kisegítő szolgáltatásokhoz.</string>
 
     <string name="dynamic">Dinamikus</string>
     <string name="monochrome">Monokróm</string>

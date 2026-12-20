@@ -63,12 +63,12 @@
     <string name="proceed_button">Continuar</string>
 
     <string name="read_notifications">Ler notificações</string>
-    <string name="notifications_access">O Stario precisa de acesso às notificações para funcionar.</string>
+    <string name="notifications_access">O LokiLike precisa de acesso às notificações para funcionar.</string>
 
     <string name="location_reasoning">Permita o acesso à localização nas configurações do sistema.</string>
 
     <string name="use_accessibility">Usar acessibilidade</string>
-    <string name="accessibility_notice">O Stario precisa de acesso aos serviços de acessibilidade para funcionar.</string>
+    <string name="accessibility_notice">O LokiLike precisa de acesso aos serviços de acessibilidade para funcionar.</string>
 
     <string name="dynamic">Dinâmico</string>
     <string name="monochrome">Monocromático</string>

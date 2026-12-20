@@ -63,12 +63,12 @@
     <string name="proceed_button">Doorgaan</string>
 
     <string name="read_notifications">Meldingen lezen</string>
-    <string name="notifications_access">Stario heeft toegang tot meldingen nodig om deze functie te laten werken.</string>
+    <string name="notifications_access">LokiLike heeft toegang tot meldingen nodig om deze functie te laten werken.</string>
 
     <string name="location_reasoning">Sta locatietoegang toe in de systeeminstellingen.</string>
 
     <string name="use_accessibility">Toegankelijkheid gebruiken</string>
-    <string name="accessibility_notice">Stario heeft toegang tot toegankelijkheidsservices nodig om deze functie te laten werken.</string>
+    <string name="accessibility_notice">LokiLike heeft toegang tot toegankelijkheidsservices nodig om deze functie te laten werken.</string>
 
     <string name="dynamic">Dynamisch</string>
     <string name="monochrome">Monochroom</string>

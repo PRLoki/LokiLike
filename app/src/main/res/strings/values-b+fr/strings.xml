@@ -63,12 +63,12 @@
     <string name="proceed_button">Continuer</string>
 
     <string name="read_notifications">Lire les notifications</string>
-    <string name="notifications_access">Stario nécessite l’accès aux notifications pour fonctionner.</string>
+    <string name="notifications_access">LokiLike nécessite l’accès aux notifications pour fonctionner.</string>
 
     <string name="location_reasoning">Veuillez autoriser l’accès à la localisation dans les paramètres système.</string>
 
     <string name="use_accessibility">Utiliser l’accessibilité</string>
-    <string name="accessibility_notice">Stario nécessite l’accès aux services d’accessibilité pour fonctionner.</string>
+    <string name="accessibility_notice">LokiLike nécessite l’accès aux services d’accessibilité pour fonctionner.</string>
 
     <string name="dynamic">Dynamique</string>
     <string name="monochrome">Monochrome</string>

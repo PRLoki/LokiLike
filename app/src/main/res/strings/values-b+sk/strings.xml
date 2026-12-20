@@ -63,12 +63,12 @@
     <string name="proceed_button">Pokračovať</string>
 
     <string name="read_notifications">Čítať upozornenia</string>
-    <string name="notifications_access">Na fungovanie tejto funkcie potrebuje Stario prístup k upozorneniam.</string>
+    <string name="notifications_access">Na fungovanie tejto funkcie potrebuje LokiLike prístup k upozorneniam.</string>
 
     <string name="location_reasoning">Povoľte prístup k polohe v nastaveniach systému.</string>
 
     <string name="use_accessibility">Použiť zjednodušenie ovládania</string>
-    <string name="accessibility_notice">Na fungovanie tejto funkcie potrebuje Stario prístup k službám zjednodušenia ovládania.</string>
+    <string name="accessibility_notice">Na fungovanie tejto funkcie potrebuje LokiLike prístup k službám zjednodušenia ovládania.</string>
 
     <string name="dynamic">Dynamická</string>
     <string name="monochrome">Monochromatická</string>
