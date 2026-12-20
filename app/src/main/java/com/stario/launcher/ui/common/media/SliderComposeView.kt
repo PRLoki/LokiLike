@@ -36,7 +36,12 @@ class SliderComposeView
 
     var progress = mutableFloatStateOf(0.5f)
     var isPlaying = mutableStateOf(false)
+    var contentColor = mutableStateOf(Color.White)
     var listener: OnProgressChanged? = null
+
+    fun setContentColor(color: Int) {
+        contentColor.value = Color(color)
+    }
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
@@ -44,10 +49,10 @@ class SliderComposeView
         SquigglySlider(
             value = progress.floatValue,
             colors = SliderDefaults.colors(
-                thumbColor = Color.White,
-                activeTickColor = Color.White,
-                activeTrackColor = Color.White,
-                inactiveTrackColor = Color(255, 255, 255, 120),
+                thumbColor = contentColor.value,
+                activeTickColor = contentColor.value,
+                activeTrackColor = contentColor.value,
+                inactiveTrackColor = contentColor.value.copy(alpha = 0.38f),
             ),
             onValueChange = {
                 listener?.changing()

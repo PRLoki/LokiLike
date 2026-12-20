@@ -55,9 +55,7 @@ import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleOwner;
 
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.MultiTransformation;
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions;
-import com.bumptech.glide.request.RequestOptions;
 import com.bumptech.glide.request.transition.DrawableCrossFadeFactory;
 import com.stario.launcher.BuildConfig;
 import com.stario.launcher.R;
@@ -69,8 +67,6 @@ import com.stario.launcher.ui.common.glance.GlanceConstraintLayout;
 import com.stario.launcher.ui.common.media.SliderComposeView;
 import com.stario.launcher.ui.utils.animation.Animation;
 import com.stario.launcher.utils.Utils;
-import com.stario.launcher.utils.media.AccentBitmapTransformation;
-import com.stario.launcher.utils.media.BlurBitmapTransformation;
 
 import java.io.FileInputStream;
 import java.io.InputStream;
@@ -79,7 +75,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import jp.wasabeef.glide.transformations.CropSquareTransformation;
 
 public class Media extends GlanceDialogExtension {
     public static final String PREFERENCE_ENTRY = "com.stario.Media.MEDIA";
@@ -180,6 +175,15 @@ public class Media extends GlanceDialogExtension {
         skip = root.findViewById(R.id.skip);
         forward = root.findViewById(R.id.forward);
         slider = root.findViewById(R.id.slider);
+
+        int onSurfaceColor = activity.getAttributeData(
+                com.google.android.material.R.attr.colorOnSurface);
+
+        playPause.setColorFilter(onSurfaceColor);
+        rewind.setColorFilter(onSurfaceColor);
+        skip.setColorFilter(onSurfaceColor);
+        forward.setColorFilter(onSurfaceColor);
+        slider.setContentColor(onSurfaceColor);
 
         coverParent = (ConstraintLayout) cover.getParent();
 
@@ -671,11 +675,6 @@ public class Media extends GlanceDialogExtension {
             if (!activity.isDestroyed()) {
                 Glide.with(activity)
                         .load(bitmap)
-                        .apply(RequestOptions.bitmapTransform(
-                                new MultiTransformation<>(
-                                        new CropSquareTransformation(),
-                                        new BlurBitmapTransformation(5),
-                                        new AccentBitmapTransformation())))
                         .placeholder(cover.getDrawable())
                         .transition(DrawableTransitionOptions.withCrossFade(factory))
                         .into(cover);
