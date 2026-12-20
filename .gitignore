@@ -3,5 +3,8 @@
 .idea/
 build/
 keystore/
+*.jks
+*.keystore
+*.p12
 TODO.md
 local.properties
