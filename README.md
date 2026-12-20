@@ -1,6 +1,6 @@
 # LokiLike
 
-<img src="docs/representative.png" alt="LokiLike representative">
+<img src="docs/viking-shield-svgrepo-com.svg" alt="LokiLike logo">
 
 [![Build](https://img.shields.io/github/actions/workflow/status/PRLoki/LokiLike/build.yml?label=Build)](https://github.com/PRLoki/LokiLike/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/downloads/PRLoki/LokiLike/total?label=Download&logo=android&logoColor=white)](https://github.com/PRLoki/LokiLike/releases/latest)
@@ -49,20 +49,13 @@ kept alive and improved step by step.
 - **Page Sorting**\
   Easily reorder your home screen pages to suit your workflow.
 
-## Planned Features 🚧
-
-- **Privacy-Focused Global Search**\
-  Search directly from the launcher using privacy-respecting engines —
-  DuckDuckGo, Brave Search, Ecosia, and Qwant. Google, Bing, and Kagi
-  will be removed.
-
-- **Custom Search Providers**\
-  Add your own search engines manually, if implementation proves feasible.
-
 ## Download
 
-Get the latest release from the
-[GitHub Releases page](https://github.com/PRLoki/LokiLike/releases/latest).
+- **Obtainium:** Add [`PRLoki/LokiLike`](https://github.com/PRLoki/LokiLike) in
+  [Obtainium](https://github.com/ImranR98/Obtainium) to install the app and get
+  updates automatically.
+- **Manual:** Get the latest APK from the
+  [GitHub Releases page](https://github.com/PRLoki/LokiLike/releases/latest).
 
 ## Compatibility
 
