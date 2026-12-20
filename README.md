@@ -22,7 +22,7 @@ adapting it to my own workflow, and gradually improving it — aiming for
 ## Overview
 
 LokiLike is my personal take on the minimalist launcher: a clean, fast home
-screen that respects your privacy and is tailored to my own workflow —
+screen that aims to respect your privacy and is tailored to my own workflow —
 kept alive and improved step by step.
 
 ## Features
