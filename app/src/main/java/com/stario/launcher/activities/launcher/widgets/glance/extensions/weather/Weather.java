@@ -73,6 +73,7 @@ public class Weather extends GlanceDialogExtension {
     public static final String PRECISE_LOCATION = "com.stario.PRECISE_LOCATION";
     public static final String FORECAST_KEY = "com.stario.WEATHER_FORECAST";
     public static final String IMPERIAL_KEY = "com.stario.IMPERIAL";
+    public static final String EXTERNAL_APP_KEY = "com.stario.WEATHER_EXTERNAL_APP";
     public static final String LOCATION_NAME = "com.stario.LOCATION";
     public static final String LATITUDE_KEY = "com.stario.LATITUDE";
     public static final String LONGITUDE_KEY = "com.stario.LONGITUDE";
@@ -635,6 +636,25 @@ public class Weather extends GlanceDialogExtension {
 
             recycler.setAdapter(new ForecastAdapter(activity, weatherData, index));
         }
+    }
+
+    @Override
+    protected void onPreviewClicked() {
+        String packageName = activity.getApplicationContext()
+                .getSharedPreferences(Entry.WEATHER)
+                .getString(EXTERNAL_APP_KEY, null);
+
+        if (packageName != null && !packageName.isEmpty()) {
+            Intent intent = activity.getPackageManager()
+                    .getLaunchIntentForPackage(packageName);
+
+            if (intent != null) {
+                activity.startActivity(intent);
+                return;
+            }
+        }
+
+        super.onPreviewClicked();
     }
 
     @Override

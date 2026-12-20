@@ -91,7 +91,11 @@ public abstract class GlanceDialogExtension extends DialogFragment
         this.glance = glance;
 
         show(glance.getActivity().getSupportFragmentManager(), getTag());
-        glance.attachViewExtension(getViewExtensionPreview(), v -> show());
+        glance.attachViewExtension(getViewExtensionPreview(), v -> onPreviewClicked());
+    }
+
+    protected void onPreviewClicked() {
+        show();
     }
 
     @Override

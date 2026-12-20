@@ -22,6 +22,7 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.content.res.Resources;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -31,6 +32,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.widget.NestedScrollView;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
@@ -54,6 +56,10 @@ import com.stario.launcher.ui.common.lock.LockDetector;
 import com.stario.launcher.ui.dialogs.ActionDialog;
 import com.stario.launcher.utils.Utils;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 public class HomeScreenDialog extends ActionDialog {
@@ -245,12 +251,82 @@ public class HomeScreenDialog extends ActionDialog {
             }
         });
 
+        // Weather app
+        TextView weatherAppName = root.findViewById(R.id.weather_app_name);
+        updateWeatherAppName(weatherAppName);
+
+        root.findViewById(R.id.weather_app_container).setOnClickListener(v ->
+                showWeatherAppPicker(weatherAppName));
+
         setupSwitch(root.findViewById(R.id.imperial_weather), root.findViewById(R.id.imperial_weather_container),
                 weatherPrefs.getBoolean(Weather.IMPERIAL_KEY, Utils.isSystemUsingImperial(activity)),
                 (button, checked) ->
                         weatherPrefs.edit()
                                 .putBoolean(Weather.IMPERIAL_KEY, checked)
                                 .apply());
+    }
+
+    private void updateWeatherAppName(TextView view) {
+        String packageName = weatherPrefs.getString(Weather.EXTERNAL_APP_KEY, null);
+
+        if (packageName == null || packageName.isEmpty()) {
+            view.setText(R.string.weather_app_builtin);
+            return;
+        }
+
+        try {
+            view.setText(activity.getPackageManager()
+                    .getApplicationLabel(activity.getPackageManager()
+                            .getApplicationInfo(packageName, 0)));
+        } catch (PackageManager.NameNotFoundException exception) {
+            view.setText(R.string.weather_app_builtin);
+        }
+    }
+
+    private void showWeatherAppPicker(TextView view) {
+        PackageManager packageManager = activity.getPackageManager();
+
+        Intent launcherIntent = new Intent(Intent.ACTION_MAIN)
+                .addCategory(Intent.CATEGORY_LAUNCHER);
+
+        List<ResolveInfo> apps = new ArrayList<>(
+                packageManager.queryIntentActivities(launcherIntent, PackageManager.MATCH_ALL));
+
+        apps.sort((first, second) -> first.loadLabel(packageManager).toString()
+                .compareToIgnoreCase(second.loadLabel(packageManager).toString()));
+
+        List<String> labels = new ArrayList<>();
+        List<String> packageNames = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+
+        labels.add(resources.getString(R.string.weather_app_builtin));
+        packageNames.add("");
+
+        for (ResolveInfo info : apps) {
+            String packageName = info.activityInfo.packageName;
+
+            if (seen.add(packageName)) {
+                labels.add(info.loadLabel(packageManager).toString());
+                packageNames.add(packageName);
+            }
+        }
+
+        new AlertDialog.Builder(activity)
+                .setTitle(R.string.weather_app)
+                .setItems(labels.toArray(new String[0]), (dialog, which) -> {
+                    String packageName = packageNames.get(which);
+
+                    if (packageName.isEmpty()) {
+                        weatherPrefs.edit().remove(Weather.EXTERNAL_APP_KEY).apply();
+                    } else {
+                        weatherPrefs.edit()
+                                .putString(Weather.EXTERNAL_APP_KEY, packageName)
+                                .apply();
+                    }
+
+                    updateWeatherAppName(view);
+                })
+                .show();
     }
 
     private void initGestureSection() {
