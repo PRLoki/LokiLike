@@ -593,8 +593,12 @@ public class StylizedClockView extends View implements SensorEventListener {
             float radius = diagonal / 2f;
 
             if (preferences.getBoolean(SECONDS_AS_NUMBER_KEY, false)) {
-                secondsPaint.setTextSize(amPmPaint.getTextSize());
-                secondsPaint.setTextScaleX(amPmPaint.getTextScaleX());
+                float hourSize = hourPaint.getTextSize();
+                float minuteSize = minutePaint.getTextSize();
+                float secondSize = hourSize > 0 ? minuteSize * (minuteSize / hourSize) : minuteSize;
+
+                secondsPaint.setTextSize(secondSize);
+                secondsPaint.setTextScaleX(minutePaint.getTextScaleX());
                 secondsPaint.setFontVariationSettings(minuteVariation);
 
                 String secStr = String.format(Locale.US, "%02d", second);
