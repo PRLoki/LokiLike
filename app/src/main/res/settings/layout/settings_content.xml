@@ -598,7 +598,7 @@
 
                 <ImageView
                     android:layout_width="match_parent"
-                    android:layout_height="40dp"
+                    android:layout_height="64dp"
                     android:layout_marginTop="10dp"
                     android:src="@drawable/ic_stario"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -609,7 +609,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/dm_sans_regular"
+                    android:fontFamily="@font/dm_sans_bold"
                     android:gravity="center"
                     android:letterSpacing="-0.03"
                     android:text="@string/app_name"
