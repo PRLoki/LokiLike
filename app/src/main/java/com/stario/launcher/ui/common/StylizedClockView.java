@@ -83,6 +83,7 @@ public class StylizedClockView extends View implements SensorEventListener {
     private SensorManager sensorManager;
     private Sensor accelerometer;
     private float gravityAngle;
+    private String minuteVariation = "'VTCL' 0";
 
     private SharedPreferences preferences;
     private Calendar calendar;
@@ -166,7 +167,7 @@ public class StylizedClockView extends View implements SensorEventListener {
 
         secondsPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         secondsPaint.setColor(textColor);
-        secondsPaint.setTypeface(dmSansTypeface);
+        secondsPaint.setTypeface(clockfaceTypeface);
         secondsPaint.setTextAlign(Paint.Align.CENTER);
 
         pillBgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -370,6 +371,7 @@ public class StylizedClockView extends View implements SensorEventListener {
             }
 
             minutePaint.setFontVariationSettings("'VTCL' " + vtcl);
+            minuteVariation = "'VTCL' " + vtcl;
             minutePaint.getTextBounds("00", 0, 2, minBounds);
 
             minWidth = minutePaint.measureText("00");
@@ -590,18 +592,19 @@ public class StylizedClockView extends View implements SensorEventListener {
             float diagonal = (float) Math.sqrt(width * width + height * height);
             float radius = diagonal / 2f;
 
-            pillBgPaint.setAlpha(255);
-            canvas.drawRoundRect(pillBackgroundRect, containerRadius, containerRadius, pillBgPaint);
-
             if (preferences.getBoolean(SECONDS_AS_NUMBER_KEY, false)) {
                 secondsPaint.setTextSize(amPmPaint.getTextSize());
                 secondsPaint.setTextScaleX(amPmPaint.getTextScaleX());
+                secondsPaint.setFontVariationSettings(minuteVariation);
 
                 String secStr = String.format(Locale.US, "%02d", second);
                 float textY = centerY - (secondsPaint.ascent() + secondsPaint.descent()) / 2f;
 
                 canvas.drawText(secStr, centerX, textY, secondsPaint);
             } else {
+                pillBgPaint.setAlpha(255);
+                canvas.drawRoundRect(pillBackgroundRect, containerRadius, containerRadius, pillBgPaint);
+
                 canvas.save();
 
                 Path clipPath = new Path();
