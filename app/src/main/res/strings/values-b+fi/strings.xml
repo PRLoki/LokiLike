@@ -66,6 +66,7 @@
     <string name="precise_location">Nykyinen sijainti (tarkka)</string>
     <string name="search_shortcut">Haun pikakuvake</string>
     <string name="clock">Kello</string>
+    <string name="seconds_as_number">Sekunnit numeroina</string>
     <string name="background">Tausta</string>
     <string name="weather">Sää</string>
     <string name="lock">lukitus</string>

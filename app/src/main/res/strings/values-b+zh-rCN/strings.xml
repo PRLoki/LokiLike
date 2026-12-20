@@ -66,6 +66,7 @@
     <string name="precise_location">当前位置（精准）</string>
     <string name="search_shortcut">搜索快捷方式</string>
     <string name="clock">时钟</string>
+    <string name="seconds_as_number">秒数以数字显示</string>
     <string name="background">背景</string>
     <string name="weather">天气</string>
     <string name="lock">锁定</string>

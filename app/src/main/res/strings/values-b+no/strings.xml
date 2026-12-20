@@ -66,6 +66,7 @@
     <string name="precise_location">Nåværende posisjon (Eksakt)</string>
     <string name="search_shortcut">Søkesnarvei</string>
     <string name="clock">Klokke</string>
+    <string name="seconds_as_number">Sekunder som tall</string>
     <string name="background">Bakgrunn</string>
     <string name="weather">Vær</string>
     <string name="lock">lås</string>

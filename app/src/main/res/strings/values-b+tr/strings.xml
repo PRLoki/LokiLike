@@ -66,6 +66,7 @@
     <string name="precise_location">Mevcut Konum (Tam)</string>
     <string name="search_shortcut">Arama kısayolu</string>
     <string name="clock">Saat</string>
+    <string name="seconds_as_number">Saniyeler sayı olarak</string>
     <string name="background">Arka plan</string>
     <string name="weather">Hava Durumu</string>
     <string name="lock">kilit</string>

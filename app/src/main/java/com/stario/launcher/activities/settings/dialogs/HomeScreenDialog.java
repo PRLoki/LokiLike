@@ -205,6 +205,13 @@ public class HomeScreenDialog extends ActionDialog {
                         clockPrefs.edit()
                                 .putBoolean(StylizedClockView.IMPERIAL_KEY, checked)
                                 .apply());
+
+        setupSwitch(root.findViewById(R.id.seconds_number), root.findViewById(R.id.seconds_number_container),
+                clockPrefs.getBoolean(StylizedClockView.SECONDS_AS_NUMBER_KEY, false),
+                (button, checked) ->
+                        clockPrefs.edit()
+                                .putBoolean(StylizedClockView.SECONDS_AS_NUMBER_KEY, checked)
+                                .apply());
     }
 
     private void initWeatherSection() {

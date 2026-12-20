@@ -66,6 +66,7 @@
     <string name="precise_location">Текущее местоположение (точно)</string>
     <string name="search_shortcut">Ярлык поиска</string>
     <string name="clock">Часы</string>
+    <string name="seconds_as_number">Секунды числом</string>
     <string name="background">Фон</string>
     <string name="weather">Погода</string>
     <string name="lock">заблокировать</string>

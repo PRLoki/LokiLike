@@ -71,6 +71,7 @@
     <string name="precise_location">Поточне розташування (Точне)</string>
     <string name="search_shortcut">Ярлик пошуку</string>
     <string name="clock">Годинник</string>
+    <string name="seconds_as_number">Секунди як число</string>
     <string name="background">Тло</string>
     <string name="weather">Погода</string>
     <string name="lock">Блокування</string>

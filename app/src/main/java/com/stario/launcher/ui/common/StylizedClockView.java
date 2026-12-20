@@ -46,6 +46,7 @@ import java.util.Locale;
 public class StylizedClockView extends View implements SensorEventListener {
     public static final String BACKGROUND_ALPHA_KEY = "com.stario.BACKGROUND_ALPHA";
     public static final String IMPERIAL_KEY = "com.stario.IMPERIAL";
+    public static final String SECONDS_AS_NUMBER_KEY = "com.stario.SECONDS_AS_NUMBER";
 
     private static final float MIN_SCALING_RATIO_THRESHOLD = 0.2f;
     private static final float LYING_ON_TABLE_THRESHOLD = 8.5f;
@@ -64,6 +65,7 @@ public class StylizedClockView extends View implements SensorEventListener {
     private Paint pillBgPaint;
     private Paint pillFgPaint;
     private Paint amPmPaint;
+    private Paint secondsPaint;
     private Paint hourPaint;
     int backgroundColor;
     int pillBgColor;
@@ -161,6 +163,11 @@ public class StylizedClockView extends View implements SensorEventListener {
         amPmPaint.setColor(textColor);
         amPmPaint.setTypeface(dmSansTypeface);
         amPmPaint.setTextAlign(Paint.Align.CENTER);
+
+        secondsPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        secondsPaint.setColor(textColor);
+        secondsPaint.setTypeface(dmSansTypeface);
+        secondsPaint.setTextAlign(Paint.Align.CENTER);
 
         pillBgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         pillBgPaint.setColor(pillBgColor);
@@ -586,31 +593,41 @@ public class StylizedClockView extends View implements SensorEventListener {
             pillBgPaint.setAlpha(255);
             canvas.drawRoundRect(pillBackgroundRect, containerRadius, containerRadius, pillBgPaint);
 
-            canvas.save();
+            if (preferences.getBoolean(SECONDS_AS_NUMBER_KEY, false)) {
+                secondsPaint.setTextSize(amPmPaint.getTextSize());
+                secondsPaint.setTextScaleX(amPmPaint.getTextScaleX());
 
-            Path clipPath = new Path();
-            float padding = containerRadius / 3f;
-            clipPath.addRoundRect(
-                    pillBackgroundRect.left + padding,
-                    pillBackgroundRect.top + padding,
-                    pillBackgroundRect.right - padding,
-                    pillBackgroundRect.bottom - padding,
-                    containerRadius - padding,
-                    containerRadius - padding,
-                    Path.Direction.CW
-            );
+                String secStr = String.format(Locale.US, "%02d", second);
+                float textY = centerY - (secondsPaint.ascent() + secondsPaint.descent()) / 2f;
 
-            canvas.clipPath(clipPath);
-            canvas.translate(centerX, centerY);
-            canvas.rotate(gravityAngle);
+                canvas.drawText(secStr, centerX, textY, secondsPaint);
+            } else {
+                canvas.save();
 
-            float progress = (second * 1000f + millisecond) / 60000f;
-            float liquidLevel = radius - (diagonal * progress);
+                Path clipPath = new Path();
+                float padding = containerRadius / 3f;
+                clipPath.addRoundRect(
+                        pillBackgroundRect.left + padding,
+                        pillBackgroundRect.top + padding,
+                        pillBackgroundRect.right - padding,
+                        pillBackgroundRect.bottom - padding,
+                        containerRadius - padding,
+                        containerRadius - padding,
+                        Path.Direction.CW
+                );
 
-            RectF fillRect = new RectF(-radius, liquidLevel, radius, radius + 100f);
-            canvas.drawRect(fillRect, pillFgPaint);
+                canvas.clipPath(clipPath);
+                canvas.translate(centerX, centerY);
+                canvas.rotate(gravityAngle);
 
-            canvas.restore();
+                float progress = (second * 1000f + millisecond) / 60000f;
+                float liquidLevel = radius - (diagonal * progress);
+
+                RectF fillRect = new RectF(-radius, liquidLevel, radius, radius + 100f);
+                canvas.drawRect(fillRect, pillFgPaint);
+
+                canvas.restore();
+            }
         } else {
             boolean isAm = calendar.get(Calendar.AM_PM) == Calendar.AM;
 

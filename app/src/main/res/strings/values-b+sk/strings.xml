@@ -66,6 +66,7 @@
     <string name="precise_location">Aktuálna poloha (presná)</string>
     <string name="search_shortcut">Skratka vyhľadávania</string>
     <string name="clock">Hodiny</string>
+    <string name="seconds_as_number">Sekundy ako číslo</string>
     <string name="background">Pozadie</string>
     <string name="weather">Počasie</string>
     <string name="lock">zamknúť</string>

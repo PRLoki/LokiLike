@@ -66,6 +66,7 @@
     <string name="precise_location">Posizione attuale (Esatta)</string>
     <string name="search_shortcut">Scorciatoia di ricerca</string>
     <string name="clock">Orologio</string>
+    <string name="seconds_as_number">Secondi come numero</string>
     <string name="background">Sfondo</string>
     <string name="weather">Meteo</string>
     <string name="lock">blocca</string>

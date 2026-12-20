@@ -270,6 +270,30 @@
 
                     </carbon.widget.RelativeLayout>
 
+                    <carbon.widget.RelativeLayout
+                        android:id="@+id/seconds_number_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/ripple"
+                        android:padding="7dp"
+                        app:carbon_cornerRadius="5dp">
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/seconds_number"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="false"
+                            android:drawablePadding="10dp"
+                            android:fontFamily="@font/dm_sans_medium"
+                            android:letterSpacing="-0.03"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:text="@string/seconds_as_number"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="20sp" />
+
+                    </carbon.widget.RelativeLayout>
+
                 </carbon.widget.LinearLayout>
 
                 <TextView

@@ -76,6 +76,7 @@
     <string name="precise_location">Current Location (Exact)</string>
     <string name="search_shortcut">Search shortcut</string>
     <string name="clock">Clock</string>
+    <string name="seconds_as_number">Seconds as number</string>
     <string name="background">Background</string>
     <string name="weather">Weather</string>
     <string name="lock">lock</string>

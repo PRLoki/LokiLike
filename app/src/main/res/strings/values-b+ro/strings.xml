@@ -66,6 +66,7 @@
     <string name="precise_location">Locație curentă (Exactă)</string>
     <string name="search_shortcut">Comandă rapidă căutare</string>
     <string name="clock">Ceas</string>
+    <string name="seconds_as_number">Secunde ca număr</string>
     <string name="background">Fundal</string>
     <string name="weather">Vreme</string>
     <string name="lock">blocare</string>

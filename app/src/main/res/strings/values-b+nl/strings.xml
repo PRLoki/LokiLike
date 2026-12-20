@@ -66,6 +66,7 @@
     <string name="precise_location">Huidige locatie (Exact)</string>
     <string name="search_shortcut">Zoeksnelkoppeling</string>
     <string name="clock">Klok</string>
+    <string name="seconds_as_number">Seconden als getal</string>
     <string name="background">Achtergrond</string>
     <string name="weather">Weer</string>
     <string name="lock">vergrendelen</string>

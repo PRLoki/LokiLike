@@ -66,6 +66,7 @@
     <string name="precise_location">Pašreizējā atrašanās vieta (precīza)</string>
     <string name="search_shortcut">Meklēšanas īsceļš</string>
     <string name="clock">Pulkstenis</string>
+    <string name="seconds_as_number">Sekundes kā skaitli</string>
     <string name="background">Fons</string>
     <string name="weather">Laikapstākļi</string>
     <string name="lock">bloķēt</string>

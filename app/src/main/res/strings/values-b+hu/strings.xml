@@ -66,6 +66,7 @@
     <string name="precise_location">Jelenlegi tartózkodási hely (pontos)</string>
     <string name="search_shortcut">Keresési parancsikon</string>
     <string name="clock">Óra</string>
+    <string name="seconds_as_number">Másodpercek számként</string>
     <string name="background">Háttér</string>
     <string name="weather">Időjárás</string>
     <string name="lock">lezárás</string>

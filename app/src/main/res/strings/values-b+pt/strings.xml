@@ -66,6 +66,7 @@
     <string name="precise_location">Localização atual (Exata)</string>
     <string name="search_shortcut">Atalho de busca</string>
     <string name="clock">Relógio</string>
+    <string name="seconds_as_number">Segundos como número</string>
     <string name="background">Fundo</string>
     <string name="weather">Clima</string>
     <string name="lock">bloquear</string>
