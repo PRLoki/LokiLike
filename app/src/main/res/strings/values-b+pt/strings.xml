@@ -27,8 +27,6 @@
     <string name="pages">Gerenciador de páginas</string>
     <string name="home">Tela inicial</string>
     <string name="search_engine">Motor de busca</string>
-    <string name="search_results">Resultados de busca</string>
-    <string name="kagi_integration">Distribuído por Kagi</string>
     <string name="hide_applications">Ocultar aplicativos</string>
     <string name="hide_applications_hint">Clique para ocultar ou exibir</string>
     <string name="low_spec">Modo de baixo desempenho</string>
@@ -151,11 +149,6 @@
     <string name="search_on">Pesquisar no</string>
     <string name="searching">Pesquisando…</string>
     <string name="search_hidden_apps">Pesquisar apps ocultos</string>
-    <string name="unauthorized">Servidores Kagi relataram acesso não autorizado. Sua chave API é válida?</string>
-    <string name="to_search">para pesquisar com Kagi</string>
-    <string name="kagi_dependency">O Stario depende dos dados fornecidos pela Kagi para resultados de busca.</string>
-    <string name="kagi_api_key">Chave API Kagi</string>
-    <string name="api_key">Chave API</string>
 
     <string name="done">Concluído</string>
 

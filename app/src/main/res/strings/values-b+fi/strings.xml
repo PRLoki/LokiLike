@@ -27,8 +27,6 @@
     <string name="pages">Sivujen hallinta</string>
     <string name="home">Aloitusnäyttö</string>
     <string name="search_engine">Hakukone</string>
-    <string name="search_results">Hakutulokset</string>
-    <string name="kagi_integration">Powered by Kagi</string>
     <string name="hide_applications">Piilota sovellukset</string>
     <string name="hide_applications_hint">Piilota tai näytä napsauttamalla</string>
     <string name="low_spec">Kevyt tila</string>
@@ -150,11 +148,6 @@
     <string name="search_on">Hae palvelusta</string>
     <string name="searching">Haetaan…</string>
     <string name="search_hidden_apps">Hae piilotetuista sovelluksista</string>
-    <string name="unauthorized">Kagi-palvelimet ilmoittivat luvattomasta käytöstä. Onko API-avaimesi voimassa?</string>
-    <string name="to_search">hakeaksesi Kagilla</string>
-    <string name="kagi_dependency">Stario tukeutuu Kagin toimittamiin tietoihin hakutulosten tarjoamiseksi.</string>
-    <string name="kagi_api_key">Kagi API-avain</string>
-    <string name="api_key">API-avain</string>
 
     <string name="done">Valmis</string>
 

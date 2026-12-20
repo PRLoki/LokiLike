@@ -27,8 +27,6 @@
     <string name="pages">Gestor de páginas</string>
     <string name="home">Pantalla de inicio</string>
     <string name="search_engine">Motor de búsqueda</string>
-    <string name="search_results">Resultados de búsqueda</string>
-    <string name="kagi_integration">Con tecnología Kagi</string>
     <string name="hide_applications">Ocultar aplicaciones</string>
     <string name="hide_applications_hint">Clic para ocultar o mostrar</string>
     <string name="low_spec">Modo de bajo rendimiento</string>
@@ -151,11 +149,6 @@
     <string name="search_on">Buscar en</string>
     <string name="searching">Buscando…</string>
     <string name="search_hidden_apps">Buscar apps ocultas</string>
-    <string name="unauthorized">Los servidores de Kagi informaron acceso no autorizado. ¿Es válida tu clave API?</string>
-    <string name="to_search">para buscar con Kagi</string>
-    <string name="kagi_dependency">Stario depende de los datos proporcionados por Kagi para ofrecer resultados de búsqueda.</string>
-    <string name="kagi_api_key">Clave API de Kagi</string>
-    <string name="api_key">Clave API</string>
 
     <string name="done">Hecho</string>
 

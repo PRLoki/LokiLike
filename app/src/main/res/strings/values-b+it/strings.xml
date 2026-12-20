@@ -27,8 +27,6 @@
     <string name="pages">Gestore pagine</string>
     <string name="home">Schermata home</string>
     <string name="search_engine">Motore di ricerca</string>
-    <string name="search_results">Risultati di ricerca</string>
-    <string name="kagi_integration">Powered by Kagi</string>
     <string name="hide_applications">Nascondi app</string>
     <string name="hide_applications_hint">Clicca per nascondere o mostrare</string>
     <string name="low_spec">Modalità prestazioni ridotte</string>
@@ -151,11 +149,6 @@
     <string name="search_on">Cerca su</string>
     <string name="searching">Ricerca in corso…</string>
     <string name="search_hidden_apps">Cerca tra le app nascoste</string>
-    <string name="unauthorized">I server Kagi hanno segnalato un accesso non autorizzato. La tua chiave API è valida?</string>
-    <string name="to_search">per cercare con Kagi</string>
-    <string name="kagi_dependency">Stario si affida ai dati forniti da Kagi per i risultati di ricerca.</string>
-    <string name="kagi_api_key">Chiave API Kagi</string>
-    <string name="api_key">Chiave API</string>
 
     <string name="done">Fatto</string>
 

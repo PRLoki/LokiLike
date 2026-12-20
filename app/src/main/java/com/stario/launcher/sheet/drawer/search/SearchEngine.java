@@ -27,19 +27,13 @@ import androidx.appcompat.content.res.AppCompatResources;
 import com.stario.launcher.R;
 import com.stario.launcher.Stario;
 import com.stario.launcher.preferences.Entry;
-import com.stario.launcher.sheet.drawer.search.recyclers.adapters.WebAdapter;
 
 public enum SearchEngine {
-    GOOGLE("Google", "google.com", "/search?q=", R.drawable.ic_google),
     DUCK_DUCK_GO("DuckDuckGo", "duckduckgo.com", "/?q=", R.drawable.ic_duck),
-    BING("Bing", "bing.com", "/search?q=", R.drawable.ic_bing),
     BRAVE("Brave", "search.brave.com", "/search?q=", R.drawable.ic_brave),
-    KAGI("Kagi", "kagi.com", "/search?q=", R.drawable.ic_kagi),
-    PERPLEXITY("Perplexity AI", "perplexity.ai", "/?s=o&q=", R.drawable.ic_perplexity),
     ECOSIA("Ecosia", "ecosia.org", "/search?q=", R.drawable.ic_ecosia),
-    YANDEX("Yandex", "yandex.com", "/search/?text=", R.drawable.ic_yandex),
-    YAHOO("Yahoo", "search.yahoo.com", "/search?p=", R.drawable.ic_yahoo),
-    CHATGPT("ChatGPT", "chatgpt.com", "/?q=", R.drawable.ic_chatgpt);
+    QWANT("Qwant", "www.qwant.com", "/?q=", R.drawable.ic_qwant),
+    STARTPAGE("Startpage", "www.startpage.com", "/sp/search?query=", R.drawable.ic_startpage);
 
     public static final String SEARCH_ENGINE = "com.stario.SEARCH_ENGINE";
     private final String label;
@@ -66,46 +60,27 @@ public enum SearchEngine {
         return AppCompatResources.getDrawable(context, drawable);
     }
 
-    public boolean getIsWebOnly() {
-        return this == CHATGPT;
-    }
-
     @NonNull
     @Override
     public String toString() {
         return label;
     }
 
-    // Defaults to GOOGLE
+    // Defaults to DUCK_DUCK_GO
     public static SearchEngine getEngine(Stario stario) {
-        SearchEngine engine = GOOGLE;
+        SearchEngine engine = DUCK_DUCK_GO;
 
         SharedPreferences preferences = stario.getSharedPreferences(Entry.SEARCH);
+        String engineString = preferences.getString(SEARCH_ENGINE, null);
 
-        if (preferences.getBoolean(WebAdapter.SEARCH_RESULTS, false)) {
-            engine = KAGI;
-        } else {
-            String engineString = preferences.getString(SEARCH_ENGINE, null);
-
-            if (DUCK_DUCK_GO.url.equals(engineString)) {
-                engine = DUCK_DUCK_GO;
-            } else if (YANDEX.url.equals(engineString)) {
-                engine = YANDEX;
-            } else if (BING.url.equals(engineString)) {
-                engine = BING;
-            } else if (YAHOO.url.equals(engineString)) {
-                engine = YAHOO;
-            } else if (ECOSIA.url.equals(engineString)) {
-                engine = ECOSIA;
-            } else if (PERPLEXITY.url.equals(engineString)) {
-                engine = PERPLEXITY;
-            } else if (KAGI.url.equals(engineString)) {
-                engine = KAGI;
-            } else if (BRAVE.url.equals(engineString)) {
-                engine = BRAVE;
-            } else if (CHATGPT.url.equals(engineString)) {
-                engine = CHATGPT;
-            }
+        if (BRAVE.url.equals(engineString)) {
+            engine = BRAVE;
+        } else if (ECOSIA.url.equals(engineString)) {
+            engine = ECOSIA;
+        } else if (QWANT.url.equals(engineString)) {
+            engine = QWANT;
+        } else if (STARTPAGE.url.equals(engineString)) {
+            engine = STARTPAGE;
         }
 
         return engine;

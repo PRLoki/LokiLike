@@ -27,8 +27,6 @@
     <string name="pages">页面管理</string>
     <string name="home">主屏幕</string>
     <string name="search_engine">搜索引擎</string>
-    <string name="search_results">搜索结果</string>
-    <string name="kagi_integration">由 Kagi 提供支持</string>
     <string name="hide_applications">隐藏应用</string>
     <string name="hide_applications_hint">点击隐藏或取消隐藏</string>
     <string name="low_spec">低性能模式</string>
@@ -151,11 +149,6 @@
     <string name="search_on">搜索于</string>
     <string name="searching">搜索中…</string>
     <string name="search_hidden_apps">搜索隐藏应用</string>
-    <string name="unauthorized">Kagi 服务器报告未经授权。您的 API 密钥是否有效？</string>
-    <string name="to_search">以使用 Kagi 搜索</string>
-    <string name="kagi_dependency">Stario 依赖 Kagi 提供的数据获取搜索结果。</string>
-    <string name="kagi_api_key">Kagi API 密钥</string>
-    <string name="api_key">API 密钥</string>
 
     <string name="done">完成</string>
 

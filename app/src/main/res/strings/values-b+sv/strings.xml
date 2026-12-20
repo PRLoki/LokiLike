@@ -27,8 +27,6 @@
     <string name="pages">Sidhanterare</string>
     <string name="home">Startskärm</string>
     <string name="search_engine">Sökmotor</string>
-    <string name="search_results">Sökresultat</string>
-    <string name="kagi_integration">Drivs av Kagi</string>
     <string name="hide_applications">Dölj applikationer</string>
     <string name="hide_applications_hint">Klicka för att dölja eller visa</string>
     <string name="low_spec">Läge för låg prestanda</string>
@@ -151,11 +149,6 @@
     <string name="search_on">Sök på</string>
     <string name="searching">Söker…</string>
     <string name="search_hidden_apps">Sök i dolda appar</string>
-    <string name="unauthorized">Kagi-servrar rapporterade obehörig åtkomst. Är din API-nyckel giltig?</string>
-    <string name="to_search">för att söka med Kagi</string>
-    <string name="kagi_dependency">Stario förlitar sig på data från Kagi för att tillhandahålla sökresultat.</string>
-    <string name="kagi_api_key">API-nyckel för Kagi</string>
-    <string name="api_key">API-nyckel</string>
 
     <string name="done">Klar</string>
 

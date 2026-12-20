@@ -27,8 +27,6 @@
     <string name="pages">Sayfa yöneticisi</string>
     <string name="home">Başlangıç ekranı</string>
     <string name="search_engine">Arama motoru</string>
-    <string name="search_results">Arama sonuçları</string>
-    <string name="kagi_integration">Kagi tarafından desteklenmektedir</string>
     <string name="hide_applications">Uygulamaları gizle</string>
     <string name="hide_applications_hint">Gizlemek veya göstermek için tıklayın</string>
     <string name="low_spec">Düşük özellik modu</string>
@@ -151,11 +149,6 @@
     <string name="search_on">Şurada ara:</string>
     <string name="searching">Aranıyor…</string>
     <string name="search_hidden_apps">Gizli uygulamaları ara</string>
-    <string name="unauthorized">Kagi sunucuları yetkisiz erişim bildirdi. API anahtarınız geçerli mi?</string>
-    <string name="to_search">Kagi ile aramak için</string>
-    <string name="kagi_dependency">Stario, arama sonuçlarını sağlamak için Kagi tarafından sağlanan verilere güvenir.</string>
-    <string name="kagi_api_key">Kagi API anahtarı</string>
-    <string name="api_key">API anahtarı</string>
 
     <string name="done">Bitti</string>
 

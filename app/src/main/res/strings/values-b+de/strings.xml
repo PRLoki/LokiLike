@@ -27,8 +27,6 @@
     <string name="pages">Seitenverwaltung</string>
     <string name="home">Startbildschirm</string>
     <string name="search_engine">Suchmaschine</string>
-    <string name="search_results">Suchergebnisse</string>
-    <string name="kagi_integration">Unterstützt von Kagi</string>
     <string name="hide_applications">Apps ausblenden</string>
     <string name="hide_applications_hint">Klicken zum Ein- oder Ausblenden</string>
     <string name="low_spec">Energiesparmodus</string>
@@ -151,11 +149,6 @@
     <string name="search_on">Suchen auf</string>
     <string name="searching">Suche…</string>
     <string name="search_hidden_apps">Versteckte Apps durchsuchen</string>
-    <string name="unauthorized">Kagi-Server meldete unbefugten Zugriff. Ist dein API-Key gültig?</string>
-    <string name="to_search">um mit Kagi zu suchen</string>
-    <string name="kagi_dependency">Stario verlässt sich auf die von Kagi bereitgestellten Daten für Suchergebnisse.</string>
-    <string name="kagi_api_key">Kagi API-Key</string>
-    <string name="api_key">API-Key</string>
 
     <string name="done">Fertig</string>
 

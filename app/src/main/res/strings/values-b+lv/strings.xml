@@ -27,8 +27,6 @@
     <string name="pages">Lapu pārvaldnieks</string>
     <string name="home">Sākuma ekrāns</string>
     <string name="search_engine">Meklētājprogramma</string>
-    <string name="search_results">Meklēšanas rezultāti</string>
-    <string name="kagi_integration">Nodrošina Kagi</string>
     <string name="hide_applications">Slēpt lietotnes</string>
     <string name="hide_applications_hint">Noklikšķiniet, lai paslēptu vai rādītu</string>
     <string name="low_spec">Zemu specifikāciju režīms</string>
@@ -151,11 +149,6 @@
     <string name="search_on">Meklēt platformā</string>
     <string name="searching">Meklē…</string>
     <string name="search_hidden_apps">Meklēt slēptās lietotnes</string>
-    <string name="unauthorized">Kagi serveri ziņoja par neautorizētu piekļuvi. Vai API atslēga ir derīga?</string>
-    <string name="to_search">lai meklētu ar Kagi</string>
-    <string name="kagi_dependency">Stario meklēšanas rezultāti ir atkarīgi no Kagi sniegtajiem datiem.</string>
-    <string name="kagi_api_key">Kagi API atslēga</string>
-    <string name="api_key">API atslēga</string>
 
     <string name="done">Gatavs</string>
 

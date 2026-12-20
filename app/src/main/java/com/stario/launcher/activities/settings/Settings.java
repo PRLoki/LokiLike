@@ -59,7 +59,6 @@ import com.stario.launcher.activities.settings.dialogs.hide.HideApplicationsDial
 import com.stario.launcher.activities.settings.dialogs.icons.IconsDialog;
 import com.stario.launcher.activities.settings.dialogs.license.LicensesDialog;
 import com.stario.launcher.activities.settings.dialogs.search.engine.SearchEngineDialog;
-import com.stario.launcher.activities.settings.dialogs.search.results.SearchResultsDialog;
 import com.stario.launcher.activities.settings.dialogs.theme.ThemeDialog;
 import com.stario.launcher.apps.IconPackManager;
 import com.stario.launcher.apps.LauncherApplication;
@@ -69,7 +68,6 @@ import com.stario.launcher.preferences.Entry;
 import com.stario.launcher.preferences.Vibrations;
 import com.stario.launcher.sheet.drawer.search.SearchEngine;
 import com.stario.launcher.sheet.drawer.search.SearchFragment;
-import com.stario.launcher.sheet.drawer.search.recyclers.adapters.WebAdapter;
 import com.stario.launcher.themes.ThemedActivity;
 import com.stario.launcher.ui.Measurements;
 import com.stario.launcher.ui.dialogs.DialogBackgroundDimmingController;
@@ -380,44 +378,6 @@ public class Settings extends ThemedActivity {
             }
         });
 
-        // Search Results
-        View searchResultsContainer = findViewById(R.id.search_results_container);
-        MaterialSwitch resultsSwitch = findViewById(R.id.search_results);
-
-        searchResultsContainer.setOnClickListener(new View.OnClickListener() {
-            private SearchResultsDialog dialog;
-            private boolean showing = false;
-
-            @Override
-            public void onClick(View view) {
-                if (dialog == null) {
-                    dialog = new SearchResultsDialog(Settings.this);
-
-                    dialog.setStatusListener(resultsSwitch::setChecked);
-                    dialog.setOnDismissListener(dialog -> showing = false);
-                }
-
-                if (!showing) {
-                    dialog.show();
-                    showing = true;
-                }
-            }
-        });
-
-        setupSwitch(resultsSwitch, searchPrefs.getBoolean(WebAdapter.SEARCH_RESULTS, false),
-                (button, checked) -> {
-                    String key = searchPrefs.getString(WebAdapter.KAGI_API_KEY, null);
-                    if (checked && (key == null || key.isEmpty())) {
-                        searchResultsContainer.performClick();
-                        button.setChecked(false);
-                    } else {
-                        searchPrefs.edit()
-                                .putBoolean(WebAdapter.SEARCH_RESULTS, checked)
-                                .apply();
-                        updateEngineName();
-                    }
-                });
-
         // Search Hidden Apps
         setupSwitch(findViewById(R.id.search_hidden_apps), findViewById(R.id.search_hidden_apps_container),
                 searchPrefs.getBoolean(SearchFragment.SEARCH_HIDDEN_APPS, false),
@@ -540,10 +500,6 @@ public class Settings extends ThemedActivity {
 
     private void updateEngineName() {
         searchEngineName.setText(SearchEngine.getEngine(getApplicationContext()).toString());
-
-        boolean resultsEnabled = searchPrefs.getBoolean(WebAdapter.SEARCH_RESULTS, false);
-        searchEngineContainer.setEnabled(!resultsEnabled);
-        searchEngineContainer.setAlpha(!resultsEnabled ? 1f : 0.6f);
     }
 
     private void updateIconPackName() {

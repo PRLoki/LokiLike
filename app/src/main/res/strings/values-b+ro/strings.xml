@@ -27,8 +27,6 @@
     <string name="pages">Gestionare pagini</string>
     <string name="home">Ecran de pornire</string>
     <string name="search_engine">Motor de căutare</string>
-    <string name="search_results">Rezultate căutare</string>
-    <string name="kagi_integration">Oferit de Kagi</string>
     <string name="hide_applications">Ascunde aplicațiile</string>
     <string name="hide_applications_hint">Apasă pentru a ascunde sau afișa</string>
     <string name="low_spec">Mod performanță redusă</string>
@@ -151,11 +149,6 @@
     <string name="search_on">Caută pe</string>
     <string name="searching">Se caută…</string>
     <string name="search_hidden_apps">Caută în aplicațiile ascunse</string>
-    <string name="unauthorized">Serverele Kagi au raportat acces neautorizat. Cheia API este validă?</string>
-    <string name="to_search">pentru a căuta cu Kagi</string>
-    <string name="kagi_dependency">Stario se bazează pe datele furnizate de Kagi pentru rezultatele căutării.</string>
-    <string name="kagi_api_key">Cheie API Kagi</string>
-    <string name="api_key">Cheie API</string>
 
     <string name="done">Gata</string>
 

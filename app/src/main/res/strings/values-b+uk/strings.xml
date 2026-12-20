@@ -31,8 +31,6 @@
     <string name="pages">Керування сторінками</string>
     <string name="home">Головний екран</string>
     <string name="search_engine">Пошукова система</string>
-    <string name="search_results">Результати пошуку</string>
-    <string name="kagi_integration">На базі Kagi</string>
     <string name="hide_applications">Приховати застосунки</string>
     <string name="hide_applications_hint">Натисніть, щоб приховати або показати</string>
     <string name="low_spec">Режим низької продуктивності</string>
@@ -171,11 +169,6 @@
     <string name="search_on">Пошук у</string>
     <string name="searching">Пошук…</string>
     <string name="search_hidden_apps">Шукати приховані застосунки</string>
-    <string name="unauthorized">Сервери Kagi повідомили про неавторизований доступ. Чи дійсний ваш API-ключ?</string>
-    <string name="to_search">для пошуку з Kagi</string>
-    <string name="kagi_dependency">Stario використовує дані з Kagi для надання результатів пошуку.</string>
-    <string name="kagi_api_key">API-ключ Kagi</string>
-    <string name="api_key">API-ключ</string>
 
     <!-- Keyboard -->
     <string name="done">Готово</string>

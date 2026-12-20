@@ -27,8 +27,6 @@
     <string name="pages">Sidehåndtering</string>
     <string name="home">Startskærm</string>
     <string name="search_engine">Søgemaskine</string>
-    <string name="search_results">Søgeresultater</string>
-    <string name="kagi_integration">Drevet af Kagi</string>
     <string name="hide_applications">Skjul applikationer</string>
     <string name="hide_applications_hint">Klik for at skjule eller vise</string>
     <string name="low_spec">Lav-spec tilstand</string>
@@ -151,11 +149,6 @@
     <string name="search_on">Søg på</string>
     <string name="searching">Søger…</string>
     <string name="search_hidden_apps">Søg i skjulte apps</string>
-    <string name="unauthorized">Kagi-servere rapporterede uautoriseret adgang. Er din API-nøgle gyldig?</string>
-    <string name="to_search">for at søge med Kagi</string>
-    <string name="kagi_dependency">Stario er afhængig af data leveret af Kagi for at vise søgeresultater.</string>
-    <string name="kagi_api_key">Kagi API-nøgle</string>
-    <string name="api_key">API-nøgle</string>
 
     <string name="done">Færdig</string>
 
