@@ -145,6 +145,10 @@
     <string name="hide">Verbergen</string>
     <string name="customize">Aanpassen</string>
     <string name="category">Categorie</string>
+    <string name="category_name_hint">Voer de categorienaam in</string>
+    <string name="category_name_empty_warning">De categorienaam mag niet leeg zijn</string>
+    <string name="add_to_category">Apps aan categorie toevoegen</string>
+    <string name="add_app">App toevoegen</string>
     <string name="category_name">Categorienaam</string>
     <string name="available_icons">Beschikbare pictogrammen</string>
     <string name="application_label">Label</string>

@@ -163,6 +163,10 @@
     <string name="hide">Приховати</string>
     <string name="customize">Налаштувати</string>
     <string name="category">Категорія</string>
+    <string name="category_name_hint">Введіть назву категорії</string>
+    <string name="category_name_empty_warning">Назва категорії не може бути порожньою</string>
+    <string name="add_to_category">Додати застосунки до категорії</string>
+    <string name="add_app">Додати застосунок</string>
     <string name="category_name">Назва категорії</string>
     <string name="available_icons">Доступні значки</string>
     <string name="application_label">Мітка</string>

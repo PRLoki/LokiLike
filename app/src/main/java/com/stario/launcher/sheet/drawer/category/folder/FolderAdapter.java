@@ -72,19 +72,25 @@ class FolderAdapter extends RecyclerApplicationAdapter {
             @SuppressLint("NotifyDataSetChanged")
             @Override
             public void onRemoved(LauncherApplication application) {
-                if (recyclerView != null) {
-                    if (category != null && category.getSize() == 0) {
-                        LocalBroadcastManager.getInstance(activity)
-                                .sendBroadcastSync(new Intent(Categories.FOLDER_STACK_ID));
-                    }
+                RecyclerView view = recyclerView;
 
-                    recyclerView.post(() -> {
+                if (view != null) {
+                    view.post(() -> {
+                        if (recyclerView == null) {
+                            return;
+                        }
+
                         if (preparedRemovalIndex >= 0) {
                             notifyItemRemoved(preparedRemovalIndex);
 
                             preparedRemovalIndex = -1;
                         } else {
                             notifyDataSetChanged();
+                        }
+
+                        if (category != null && category.getSize() == 0) {
+                            LocalBroadcastManager.getInstance(activity)
+                                    .sendBroadcastSync(new Intent(Categories.FOLDER_STACK_ID));
                         }
                     });
                 }
@@ -151,7 +157,7 @@ class FolderAdapter extends RecyclerApplicationAdapter {
 
     @Override
     protected LauncherApplication getApplication(int index) {
-        return category.get(index);
+        return category != null ? category.get(index) : LauncherApplication.FALLBACK_APP;
     }
 
     @Override
@@ -161,6 +167,6 @@ class FolderAdapter extends RecyclerApplicationAdapter {
 
     @Override
     public int getTotalItemCount() {
-        return category.getSize();
+        return category != null ? category.getSize() : 0;
     }
 }

@@ -145,6 +145,10 @@
     <string name="hide">Elrejtés</string>
     <string name="customize">Testreszabás</string>
     <string name="category">Kategória</string>
+    <string name="category_name_hint">Írja be a kategória nevét</string>
+    <string name="category_name_empty_warning">A kategória neve nem lehet üres</string>
+    <string name="add_to_category">Alkalmazások hozzáadása a kategóriához</string>
+    <string name="add_app">Alkalmazás hozzáadása</string>
     <string name="category_name">Kategória neve</string>
     <string name="available_icons">Elérhető ikonok</string>
     <string name="application_label">Címke</string>

@@ -36,6 +36,7 @@ import androidx.transition.Transition;
 import com.stario.launcher.R;
 import com.stario.launcher.apps.Category;
 import com.stario.launcher.apps.CategoryManager;
+import com.stario.launcher.apps.popup.AddToCategoryDialog;
 import com.stario.launcher.apps.popup.RenameCategoryDialog;
 import com.stario.launcher.preferences.Vibrations;
 import com.stario.launcher.sheet.drawer.RecyclerApplicationAdapter;
@@ -63,8 +64,7 @@ public class Folder extends ListDrawerPage {
             @Override
             public void onChanged(Category category) {
                 if (identifier != null) {
-                    title.setText(CategoryManager.getInstance()
-                            .getCategoryName(identifier));
+                    title.setText(getCategoryDisplayName(identifier));
                 }
             }
         };
@@ -186,6 +186,12 @@ public class Folder extends ListDrawerPage {
         itemTouchHelper = new ItemTouchHelper(callback);
         itemTouchHelper.attachToRecyclerView(drawer);
 
+        rootView.findViewById(R.id.add_category).setOnClickListener(v -> {
+            if (identifier != null) {
+                new AddToCategoryDialog(activity, identifier).show();
+            }
+        });
+
         if (listener != null) {
             listener.onCreate();
         }
@@ -196,6 +202,14 @@ public class Folder extends ListDrawerPage {
     @Override
     public boolean hideInflatedLayout() {
         return false;
+    }
+
+    private String getCategoryDisplayName(UUID identifier) {
+        String name = CategoryManager.getInstance().getCategoryName(identifier);
+
+        return name == null || name.trim().isEmpty()
+                ? activity.getString(R.string.category_name_hint)
+                : name;
     }
 
     public void updateCategory(UUID identifier) {
@@ -211,8 +225,7 @@ public class Folder extends ListDrawerPage {
                 drawer.scrollToPosition(0);
                 updateTitleTransforms(drawer);
 
-                title.setText(CategoryManager.getInstance()
-                        .getCategoryName(identifier));
+                title.setText(getCategoryDisplayName(identifier));
                 title.setOnClickListener(v ->
                         new RenameCategoryDialog(activity, identifier).show());
 

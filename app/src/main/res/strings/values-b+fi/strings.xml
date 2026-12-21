@@ -144,6 +144,10 @@
     <string name="hide">Piilota</string>
     <string name="customize">Muokkaa</string>
     <string name="category">Luokka</string>
+    <string name="category_name_hint">Kirjoita kategorian nimi</string>
+    <string name="category_name_empty_warning">Kategorian nimi ei voi olla tyhjä</string>
+    <string name="add_to_category">Lisää sovelluksia kategoriaan</string>
+    <string name="add_app">Lisää sovellus</string>
     <string name="category_name">Luokan nimi</string>
     <string name="available_icons">Saatavilla olevat kuvakkeet</string>
     <string name="application_label">Nimi</string>

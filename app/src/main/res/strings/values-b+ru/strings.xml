@@ -149,6 +149,10 @@
     <string name="hide">Скрыть</string>
     <string name="customize">Настроить</string>
     <string name="category">Категория</string>
+    <string name="category_name_hint">Введите название категории</string>
+    <string name="category_name_empty_warning">Название категории не может быть пустым</string>
+    <string name="add_to_category">Добавить приложения в категорию</string>
+    <string name="add_app">Добавить приложение</string>
     <string name="category_name">Название категории</string>
     <string name="available_icons">Доступные значки</string>
     <string name="application_label">Метка</string>

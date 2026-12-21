@@ -145,6 +145,10 @@
     <string name="hide">Dölj</string>
     <string name="customize">Anpassa</string>
     <string name="category">Kategori</string>
+    <string name="category_name_hint">Ange kategorinamn</string>
+    <string name="category_name_empty_warning">Kategorinamnet får inte vara tomt</string>
+    <string name="add_to_category">Lägg till appar i kategori</string>
+    <string name="add_app">Lägg till app</string>
     <string name="category_name">Kategorinamn</string>
     <string name="available_icons">Tillgängliga ikoner</string>
     <string name="application_label">Etikett</string>

@@ -216,7 +216,10 @@ public class FolderListAdapter extends AsyncRecyclerAdapter<FolderListAdapter.Vi
     public void onBind(@NonNull ViewHolder viewHolder, int index) {
         Category category = categoryManager.get(index);
 
-        viewHolder.category.setText(categoryManager.getCategoryName(category.identifier));
+        String categoryName = categoryManager.getCategoryName(category.identifier);
+        viewHolder.category.setText(categoryName == null || categoryName.trim().isEmpty()
+                ? activity.getString(R.string.category_name_hint)
+                : categoryName);
 
         View.OnClickListener clickListener = new View.OnClickListener() {
             private AdaptiveIconView getIcon(View view) {

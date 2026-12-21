@@ -38,6 +38,7 @@ import android.widget.PopupWindow;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
@@ -71,6 +72,7 @@ public abstract class RecyclerApplicationAdapter
     private final boolean showLabels;
     private final ThemedActivity activity;
     private final ItemTouchHelper itemTouchHelper;
+    private OnApplicationSelectedListener onApplicationSelectedListener;
 
     public RecyclerApplicationAdapter(ThemedActivity activity) {
         this(activity, true, null, InflationType.ASYNC);
@@ -338,7 +340,11 @@ public abstract class RecyclerApplicationAdapter
                 LauncherApplication application = getApplication(index);
 
                 if (application != LauncherApplication.FALLBACK_APP) {
-                    application.launch(activity);
+                    if (onApplicationSelectedListener != null) {
+                        onApplicationSelectedListener.onApplicationSelected(application);
+                    } else {
+                        application.launch(activity);
+                    }
                 }
             };
         }
@@ -437,6 +443,14 @@ public abstract class RecyclerApplicationAdapter
 
     protected int getLabelLineCount() {
         return 2;
+    }
+
+    public void setOnApplicationSelectedListener(@Nullable OnApplicationSelectedListener listener) {
+        this.onApplicationSelectedListener = listener;
+    }
+
+    public interface OnApplicationSelectedListener {
+        void onApplicationSelected(LauncherApplication application);
     }
 
     abstract protected LauncherApplication getApplication(int index);

@@ -25,6 +25,7 @@ import android.transition.TransitionManager;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
@@ -52,8 +53,8 @@ public class RenameCategoryDialog extends ActionDialog {
         setOnDismissListener(dialog -> {
             Editable name = editText.getText();
 
-            if (name != null) {
-                categoryManager.updateCategory(categoryIdentifier, name.toString());
+            if (name != null && !name.toString().trim().isEmpty()) {
+                categoryManager.updateCategory(categoryIdentifier, name.toString().trim());
             }
         });
     }
@@ -63,9 +64,11 @@ public class RenameCategoryDialog extends ActionDialog {
     protected View inflateContent(LayoutInflater inflater) {
         View root = inflater.inflate(R.layout.pop_up_category, null);
 
-        String initialName = categoryManager.getCategoryName(categoryIdentifier);
+        String categoryName = categoryManager.getCategoryName(categoryIdentifier);
+        final String initialName = categoryName != null ? categoryName : "";
 
         View warning = root.findViewById(R.id.warning);
+        TextView warningText = root.findViewById(R.id.warning_text);
 
         editText = root.findViewById(R.id.category);
         editText.setText(initialName);
@@ -83,17 +86,27 @@ public class RenameCategoryDialog extends ActionDialog {
 
             @Override
             public void afterTextChanged(Editable editable) {
-                Editable text = editText.getText();
+                String value = editable.toString().trim();
 
-                if (text != null) {
-                    if (text.toString().equalsIgnoreCase(initialName) ||
-                            categoryManager.getIdentifier(text.toString(), true) == null) {
-                        if (warning.getVisibility() != View.GONE) {
-                            TransitionManager.beginDelayedTransition((ViewGroup) root.getRootView(), new ChangeBounds());
+                if (value.isEmpty()) {
+                    warningText.setText(R.string.category_name_empty_warning);
 
-                            warning.setVisibility(View.GONE);
-                        }
-                    } else if (warning.getVisibility() != View.VISIBLE) {
+                    if (warning.getVisibility() != View.VISIBLE) {
+                        TransitionManager.beginDelayedTransition((ViewGroup) root.getRootView(), new ChangeBounds());
+
+                        warning.setVisibility(View.VISIBLE);
+                    }
+                } else if (value.equalsIgnoreCase(initialName) ||
+                        categoryManager.getIdentifier(value, true) == null) {
+                    if (warning.getVisibility() != View.GONE) {
+                        TransitionManager.beginDelayedTransition((ViewGroup) root.getRootView(), new ChangeBounds());
+
+                        warning.setVisibility(View.GONE);
+                    }
+                } else {
+                    warningText.setText(R.string.category_name_warning);
+
+                    if (warning.getVisibility() != View.VISIBLE) {
                         TransitionManager.beginDelayedTransition((ViewGroup) root.getRootView(), new ChangeBounds());
 
                         warning.setVisibility(View.VISIBLE);

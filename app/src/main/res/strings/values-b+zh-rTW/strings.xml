@@ -145,6 +145,10 @@
     <string name="hide">隱藏</string>
     <string name="customize">自訂</string>
     <string name="category">類別</string>
+    <string name="category_name_hint">輸入類別名稱</string>
+    <string name="category_name_empty_warning">類別名稱不能為空</string>
+    <string name="add_to_category">新增應用程式到類別</string>
+    <string name="add_app">新增應用程式</string>
     <string name="category_name">類別名稱</string>
     <string name="available_icons">可用圖示</string>
     <string name="application_label">標籤</string>

@@ -42,20 +42,45 @@
         android:gravity="center"
         app:layout_constraintTop_toTopOf="@id/drawer">
 
-        <com.stario.launcher.ui.common.text.WaveUnderlineTextView
-            android:id="@+id/title"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:fontFamily="@font/dm_sans_medium"
-            android:gravity="center"
-            android:letterSpacing="-0.03"
-            android:lines="1"
-            android:padding="22px"
-            android:textColor="?attr/colorOnSurface"
-            android:textSize="30sp"
-            app:waveColor="?attr/colorPrimaryVariant"
-            tools:ignore="PxUsage" />
+            android:layout_centerInParent="true"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <com.stario.launcher.ui.common.text.WaveUnderlineTextView
+                android:id="@+id/title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/dm_sans_medium"
+                android:gravity="center"
+                android:letterSpacing="-0.03"
+                android:lines="1"
+                android:padding="22px"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="30sp"
+                app:waveColor="?attr/colorPrimaryVariant"
+                tools:ignore="PxUsage" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/add_category"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/dm_sans_medium"
+                android:minHeight="40dp"
+                android:text="@string/add_app"
+                android:textAllCaps="false"
+                android:textSize="14sp"
+                app:cornerRadius="999dp"
+                app:icon="@drawable/ic_add"
+                app:iconGravity="textStart"
+                app:iconSize="18dp" />
+
+        </LinearLayout>
 
     </RelativeLayout>
 

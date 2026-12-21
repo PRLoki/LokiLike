@@ -145,6 +145,10 @@
     <string name="hide">Ocultar</string>
     <string name="customize">Personalizar</string>
     <string name="category">Categoría</string>
+    <string name="category_name_hint">Introduce el nombre de la categoría</string>
+    <string name="category_name_empty_warning">El nombre de la categoría no puede estar vacío</string>
+    <string name="add_to_category">Añadir aplicaciones a la categoría</string>
+    <string name="add_app">Añadir aplicación</string>
     <string name="category_name">Nombre de categoría</string>
     <string name="available_icons">Iconos disponibles</string>
     <string name="application_label">Etiqueta</string>

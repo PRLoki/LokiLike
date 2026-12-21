@@ -145,6 +145,10 @@
     <string name="hide">Paslēpt</string>
     <string name="customize">Pielāgot</string>
     <string name="category">Kategorija</string>
+    <string name="category_name_hint">Ievadiet kategorijas nosaukumu</string>
+    <string name="category_name_empty_warning">Kategorijas nosaukums nedrīkst būt tukšs</string>
+    <string name="add_to_category">Pievienot lietotnes kategorijai</string>
+    <string name="add_app">Pievienot lietotni</string>
     <string name="category_name">Kategorijas nosaukums</string>
     <string name="available_icons">Pieejamās ikonas</string>
     <string name="application_label">Nosaukums</string>

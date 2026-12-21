@@ -78,6 +78,7 @@
             android:layout_height="0px" />
 
         <TextView
+            android:id="@+id/warning_text"
             android:layout_width="0px"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -104,6 +105,7 @@
             android:layout_weight="1"
             android:background="@drawable/label_background"
             android:fontFamily="@font/dm_sans_regular"
+            android:hint="@string/category_name_hint"
             android:imeOptions="actionGo"
             android:lines="1"
             android:maxLines="1"

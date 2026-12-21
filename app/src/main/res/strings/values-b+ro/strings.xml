@@ -145,6 +145,10 @@
     <string name="hide">Ascunde</string>
     <string name="customize">Personalizează</string>
     <string name="category">Categorie</string>
+    <string name="category_name_hint">Introduceți numele categoriei</string>
+    <string name="category_name_empty_warning">Numele categoriei nu poate fi gol</string>
+    <string name="add_to_category">Adaugă aplicații la categorie</string>
+    <string name="add_app">Adaugă aplicație</string>
     <string name="category_name">Nume categorie</string>
     <string name="available_icons">Pictograme disponibile</string>
     <string name="application_label">Etichetă</string>

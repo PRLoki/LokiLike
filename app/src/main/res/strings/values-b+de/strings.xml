@@ -147,6 +147,10 @@
     <string name="customize">Anpassen</string>
     <string name="category">Kategorie</string>
     <string name="category_name">Kategoriename</string>
+    <string name="category_name_hint">Namen einfügen</string>
+    <string name="category_name_empty_warning">Der Kategoriename darf nicht leer sein.</string>
+    <string name="add_to_category">Apps zur Kategorie hinzufügen</string>
+    <string name="add_app">App hinzufügen</string>
     <string name="available_icons">Verfügbare Symbole</string>
     <string name="application_label">Bezeichnung</string>
     <string name="category_name_warning">Diese Kategorie existiert bereits.</string>

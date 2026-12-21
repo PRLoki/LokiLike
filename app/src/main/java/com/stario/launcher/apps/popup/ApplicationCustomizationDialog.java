@@ -27,6 +27,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -40,6 +41,8 @@ import com.stario.launcher.apps.ProfileManager;
 import com.stario.launcher.themes.ThemedActivity;
 import com.stario.launcher.ui.dialogs.ActionDialog;
 import com.stario.launcher.ui.keyboard.InlineAutocompleteEditText;
+
+import java.util.UUID;
 
 public class ApplicationCustomizationDialog extends ActionDialog {
     private final LauncherApplication application;
@@ -65,12 +68,18 @@ public class ApplicationCustomizationDialog extends ActionDialog {
             if (category != null) {
                 Editable newCategoryName = category.getText();
 
-                if (newCategoryName != null &&
-                        !newCategoryName.toString()
-                                .equals(categoryManager.getCategoryName(application.getCategory()))) {
-                    categoryManager.updateCategory(application,
-                            categoryManager.addCustomCategory(newCategoryName.toString()));
-                    manager.notifyUpdate(application.getInfo().packageName);
+                if (newCategoryName != null) {
+                    String value = newCategoryName.toString().trim();
+
+                    if (!value.isEmpty() &&
+                            !value.equals(categoryManager.getCategoryName(application.getCategory()))) {
+                        UUID categoryIdentifier = categoryManager.addCustomCategory(value);
+
+                        if (categoryIdentifier != null) {
+                            categoryManager.updateCategory(application, categoryIdentifier);
+                            manager.notifyUpdate(application.getInfo().packageName);
+                        }
+                    }
                 }
             }
         });
@@ -121,6 +130,7 @@ public class ApplicationCustomizationDialog extends ActionDialog {
         });
 
         View categoryWarning = root.findViewById(R.id.category_warning);
+        TextView categoryWarningText = root.findViewById(R.id.category_warning_text);
 
         category = root.findViewById(R.id.category);
         category.setText(categoryManager.getCategoryName(application.getCategory()));
@@ -150,16 +160,26 @@ public class ApplicationCustomizationDialog extends ActionDialog {
 
             @Override
             public void afterTextChanged(Editable editable) {
-                Editable text = category.getText();
+                String value = editable.toString().trim();
 
-                if (text != null) {
-                    if (categoryManager.getIdentifier(text.toString()) != null) {
-                        if (categoryWarning.getVisibility() != View.GONE) {
-                            TransitionManager.beginDelayedTransition((ViewGroup) root.getRootView(), new ChangeBounds());
+                if (value.isEmpty()) {
+                    categoryWarningText.setText(R.string.category_name_empty_warning);
 
-                            categoryWarning.setVisibility(View.GONE);
-                        }
-                    } else if (categoryWarning.getVisibility() != View.VISIBLE) {
+                    if (categoryWarning.getVisibility() != View.VISIBLE) {
+                        TransitionManager.beginDelayedTransition((ViewGroup) root.getRootView(), new ChangeBounds());
+
+                        categoryWarning.setVisibility(View.VISIBLE);
+                    }
+                } else if (categoryManager.getIdentifier(value, true) != null) {
+                    if (categoryWarning.getVisibility() != View.GONE) {
+                        TransitionManager.beginDelayedTransition((ViewGroup) root.getRootView(), new ChangeBounds());
+
+                        categoryWarning.setVisibility(View.GONE);
+                    }
+                } else {
+                    categoryWarningText.setText(R.string.category_warning);
+
+                    if (categoryWarning.getVisibility() != View.VISIBLE) {
                         TransitionManager.beginDelayedTransition((ViewGroup) root.getRootView(), new ChangeBounds());
 
                         categoryWarning.setVisibility(View.VISIBLE);

@@ -145,6 +145,10 @@
     <string name="hide">Gizle</string>
     <string name="customize">Özelleştir</string>
     <string name="category">Kategori</string>
+    <string name="category_name_hint">Kategori adını girin</string>
+    <string name="category_name_empty_warning">Kategori adı boş olamaz</string>
+    <string name="add_to_category">Kategoriye uygulama ekle</string>
+    <string name="add_app">Uygulama ekle</string>
     <string name="category_name">Kategori adı</string>
     <string name="available_icons">Kullanılabilir simgeler</string>
     <string name="application_label">Etiket</string>

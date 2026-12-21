@@ -338,6 +338,15 @@ public final class CategoryManager {
     }
 
     public UUID addCustomCategory(String name) {
+        if (name == null) {
+            return null;
+        }
+
+        name = name.trim();
+        if (name.isEmpty()) {
+            return null;
+        }
+
         UUID identifier = getIdentifier(name, true);
         if (identifier == null) {
             identifier = UUID.randomUUID();
@@ -372,12 +381,17 @@ public final class CategoryManager {
     }
 
     public void updateCategory(UUID categoryIdentifier, String text) {
-        if (getIdentifier(text, true) != null) {
+        if (categoryIdentifier == null || text == null) {
+            return;
+        }
+
+        String name = text.trim();
+        if (name.isEmpty() || getIdentifier(name, true) != null) {
             return;
         }
 
         customCategoryNames.edit()
-                .putString(categoryIdentifier.toString(), text)
+                .putString(categoryIdentifier.toString(), name)
                 .apply();
 
         for (CategoryListener listener : categoryListeners) {
