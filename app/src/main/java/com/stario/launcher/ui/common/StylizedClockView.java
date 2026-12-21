@@ -602,9 +602,11 @@ public class StylizedClockView extends View implements SensorEventListener {
                 secondsPaint.setFontVariationSettings(minuteVariation);
 
                 String secStr = String.format(Locale.US, "%02d", second);
-                float textY = centerY - (secondsPaint.ascent() + secondsPaint.descent()) / 2f;
+                float secondsCenterX = centerX - width * 0.15f;
+                float secondsCenterY = centerY - height * 0.15f;
+                float textY = secondsCenterY - (secondsPaint.ascent() + secondsPaint.descent()) / 2f;
 
-                canvas.drawText(secStr, centerX, textY, secondsPaint);
+                canvas.drawText(secStr, secondsCenterX, textY, secondsPaint);
             } else {
                 pillBgPaint.setAlpha(255);
                 canvas.drawRoundRect(pillBackgroundRect, containerRadius, containerRadius, pillBgPaint);
