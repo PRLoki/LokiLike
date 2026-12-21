@@ -19,18 +19,22 @@ package com.stario.launcher.sheet.drawer.category.folder;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.stario.launcher.R;
 import com.stario.launcher.apps.Category;
 import com.stario.launcher.apps.CategoryManager;
 import com.stario.launcher.apps.LauncherApplication;
 import com.stario.launcher.sheet.drawer.RecyclerApplicationAdapter;
 import com.stario.launcher.sheet.drawer.category.Categories;
 import com.stario.launcher.themes.ThemedActivity;
+import com.stario.launcher.ui.Measurements;
 import com.stario.launcher.ui.recyclers.async.InflationType;
 
 import java.util.UUID;
@@ -38,12 +42,14 @@ import java.util.UUID;
 class FolderAdapter extends RecyclerApplicationAdapter {
     private final Category.CategoryItemListener listener;
     private final Category category;
+    private final ThemedActivity activity;
 
     private RecyclerView recyclerView;
 
     public FolderAdapter(ThemedActivity activity, UUID categoryID, ItemTouchHelper itemTouchHelper) {
         super(activity, itemTouchHelper, InflationType.SYNCED);
 
+        this.activity = activity;
         this.category = CategoryManager.getInstance().get(categoryID);
 
         listener = new Category.CategoryItemListener() {
@@ -109,6 +115,41 @@ class FolderAdapter extends RecyclerApplicationAdapter {
                 }
             }
         };
+    }
+
+    @Override
+    public void onBind(@NonNull RecyclerApplicationAdapter.ApplicationViewHolder viewHolder, int index) {
+        super.onBind(viewHolder, index);
+
+        View content = viewHolder.itemView.findViewById(R.id.application_item_content);
+        if (content == null) {
+            return;
+        }
+
+        ViewGroup.MarginLayoutParams params =
+                (ViewGroup.MarginLayoutParams) content.getLayoutParams();
+        int horizontalMargin = getColumnCount() == 3
+                ? Math.round(10f * Measurements.getDensity() * 0.85f)
+                : Measurements.dpToPx(10f);
+
+        if (params.leftMargin != horizontalMargin || params.rightMargin != horizontalMargin) {
+            params.leftMargin = horizontalMargin;
+            params.rightMargin = horizontalMargin;
+            content.setLayoutParams(params);
+        }
+    }
+
+    private int getColumnCount() {
+        int columns = activity.getApplicationContext().getSettings().getInt(
+                CategoryManager.CATEGORY_COLUMNS_KEY,
+                CategoryManager.DEFAULT_CATEGORY_COLUMNS);
+
+        return Math.max(3, Math.min(4, columns));
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    void refreshColumns() {
+        notifyDataSetChanged();
     }
 
     public boolean move(RecyclerView.ViewHolder viewHolder, RecyclerView.ViewHolder targetHolder) {

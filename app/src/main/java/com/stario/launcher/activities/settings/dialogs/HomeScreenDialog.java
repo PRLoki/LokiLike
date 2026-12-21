@@ -35,6 +35,7 @@ import androidx.core.widget.NestedScrollView;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.slider.Slider;
 import com.stario.launcher.R;
@@ -175,6 +176,22 @@ public class HomeScreenDialog extends ActionDialog {
                     dialog.show();
                     showing = true;
                 }
+            }
+        });
+
+        MaterialButtonToggleGroup categoryColumns = root.findViewById(R.id.category_columns);
+        int columns = settingsPrefs.getInt(CategoryManager.CATEGORY_COLUMNS_KEY,
+                CategoryManager.DEFAULT_CATEGORY_COLUMNS);
+
+        categoryColumns.check(columns == 3
+                ? R.id.category_columns_three
+                : R.id.category_columns_four);
+        categoryColumns.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
+            if (isChecked) {
+                settingsPrefs.edit()
+                        .putInt(CategoryManager.CATEGORY_COLUMNS_KEY,
+                                checkedId == R.id.category_columns_three ? 3 : 4)
+                        .apply();
             }
         });
     }

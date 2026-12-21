@@ -167,6 +167,49 @@
                     android:layout_marginBottom="10dp"
                     android:fontFamily="@font/dm_sans_regular"
                     android:paddingTop="40dp"
+                    android:text="@string/categories"
+                    android:textColor="?attr/colorSecondary"
+                    android:textSize="16sp" />
+
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/category_columns"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="30dp"
+                    android:layout_marginEnd="30dp"
+                    android:layout_marginBottom="20dp"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <Button
+                        android:id="@+id/category_columns_three"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/dm_sans_regular"
+                        android:text="3"
+                        android:textSize="16sp" />
+
+                    <Button
+                        android:id="@+id/category_columns_four"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/dm_sans_regular"
+                        android:text="4"
+                        android:textSize="16sp" />
+
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:fontFamily="@font/dm_sans_regular"
+                    android:paddingTop="40dp"
                     android:text="@string/clock"
                     android:textColor="?attr/colorSecondary"
                     android:textSize="16sp" />

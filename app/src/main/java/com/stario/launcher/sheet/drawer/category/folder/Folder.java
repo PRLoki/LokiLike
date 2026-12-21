@@ -17,8 +17,8 @@
 
 package com.stario.launcher.sheet.drawer.category.folder;
 
+import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
-import android.graphics.Rect;
 import android.os.Bundle;
 import android.os.Parcelable;
 import android.util.Log;
@@ -41,9 +41,8 @@ import com.stario.launcher.apps.popup.RenameCategoryDialog;
 import com.stario.launcher.preferences.Vibrations;
 import com.stario.launcher.sheet.drawer.RecyclerApplicationAdapter;
 import com.stario.launcher.sheet.drawer.search.ListDrawerPage;
-import com.stario.launcher.ui.Measurements;
 import com.stario.launcher.ui.recyclers.autogrid.AutoGridLayoutManager;
-import com.stario.launcher.ui.utils.LayoutSizeObserver;
+import com.stario.launcher.ui.utils.UiUtils;
 
 import java.lang.reflect.Method;
 import java.util.UUID;
@@ -55,6 +54,22 @@ public class Folder extends ListDrawerPage {
     private OnCreateListener listener;
     private FolderAdapter adapter;
     private UUID identifier;
+    private AutoGridLayoutManager manager;
+    private SharedPreferences preferences;
+    private final SharedPreferences.OnSharedPreferenceChangeListener columnsListener =
+            (preferences, key) -> {
+                if (CategoryManager.CATEGORY_COLUMNS_KEY.equals(key)) {
+                    UiUtils.post(() -> {
+                        if (manager != null) {
+                            manager.setSpanCount(getColumnCount());
+
+                            if (adapter != null) {
+                                adapter.refreshColumns();
+                            }
+                        }
+                    });
+                }
+            };
 
     public Folder() {
         super();
@@ -75,13 +90,9 @@ public class Folder extends ListDrawerPage {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View rootView = super.onCreateView(inflater, container, savedInstanceState);
 
-        AutoGridLayoutManager manager = new AutoGridLayoutManager(activity, 1);
-        LayoutSizeObserver.attach(rootView, LayoutSizeObserver.WIDTH, new LayoutSizeObserver.OnChange() {
-            @Override
-            public void onChange(View view, int watchFlags, Rect rect) {
-                manager.setSpanCount(Math.min(6, rect.width() / Measurements.dpToPx(90)));
-            }
-        });
+        preferences = activity.getApplicationContext().getSettings();
+        manager = new AutoGridLayoutManager(activity, getColumnCount());
+        manager.setCenterItems(false);
 
         drawer.setLayoutManager(manager);
         drawer.setItemAnimator(null);
@@ -212,6 +223,13 @@ public class Folder extends ListDrawerPage {
                 : name;
     }
 
+    private int getColumnCount() {
+        int columns = preferences.getInt(CategoryManager.CATEGORY_COLUMNS_KEY,
+                CategoryManager.DEFAULT_CATEGORY_COLUMNS);
+
+        return Math.max(3, Math.min(4, columns));
+    }
+
     public void updateCategory(UUID identifier) {
         postponeEnterTransition();
 
@@ -237,6 +255,7 @@ public class Folder extends ListDrawerPage {
     @Override
     public void onStart() {
         CategoryManager.getInstance().addOnCategoryUpdateListener(categoryListener);
+        preferences.registerOnSharedPreferenceChangeListener(columnsListener);
 
         super.onStart();
     }
@@ -244,6 +263,7 @@ public class Folder extends ListDrawerPage {
     @Override
     public void onStop() {
         CategoryManager.getInstance().removeOnCategoryUpdateListener(categoryListener);
+        preferences.unregisterOnSharedPreferenceChangeListener(columnsListener);
 
         super.onStop();
     }

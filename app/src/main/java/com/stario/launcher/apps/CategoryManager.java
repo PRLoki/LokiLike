@@ -56,6 +56,9 @@ public final class CategoryManager {
         putIfAbsent(11, R.string.personalization);
         putIfAbsent(12, R.string.sports);
     }};
+    public static final String CATEGORY_COLUMNS_KEY = "com.stario.CATEGORY_COLUMNS";
+    public static final int DEFAULT_CATEGORY_COLUMNS = 4;
+
     private static final int NO_CATEGORY = -1;
     private static final int MANAGED_CATEGORY = -2;
     private static CategoryManager instance = null;
