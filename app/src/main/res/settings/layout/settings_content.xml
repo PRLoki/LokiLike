@@ -38,7 +38,12 @@
         android:padding="10dp"
         android:text="@string/settings"
         android:textColor="?attr/colorOnSurface"
-        android:textSize="30sp" />
+        android:textSize="30sp"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="16sp"
+        android:autoSizeMaxTextSize="30sp"
+        android:autoSizeStepGranularity="1sp"
+        android:maxLines="1" />
 
     <TextView
         android:layout_width="match_parent"
