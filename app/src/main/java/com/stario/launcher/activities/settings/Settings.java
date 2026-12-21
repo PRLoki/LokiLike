@@ -75,6 +75,7 @@ import com.stario.launcher.ui.utils.LayoutSizeObserver;
 import com.stario.launcher.ui.utils.UiUtils;
 
 public class Settings extends ThemedActivity {
+    private static int pendingTarget;
 
     // Data
     private SharedPreferences settingsPrefs;
@@ -128,6 +129,12 @@ public class Settings extends ThemedActivity {
         initFooterLinks();
 
         handleOrientation();
+
+        int target = consumePendingTarget();
+        if (target != 0) {
+            getRoot().post(() -> openTarget(target));
+        }
+
         getRoot().post(this::startPostponedEnterTransition);
     }
 
@@ -153,6 +160,52 @@ public class Settings extends ThemedActivity {
         if (content != null) {
             content.post(() -> content.setLayoutTransition(new LayoutTransition()));
         }
+    }
+
+    public static void openFromSearch(ThemedActivity activity, int target) {
+        pendingTarget = target;
+        activity.startActivity(new Intent(activity, Settings.class));
+    }
+
+    private static int consumePendingTarget() {
+        int target = pendingTarget;
+        pendingTarget = 0;
+
+        return target;
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+
+        int target = consumePendingTarget();
+        if (target != 0) {
+            getRoot().post(() -> openTarget(target));
+        }
+    }
+
+    private void openTarget(int targetId) {
+        View target = findViewById(targetId);
+        if (target == null) {
+            return;
+        }
+
+        target.post(() -> {
+            scroller.smoothScrollTo(0, target.getTop());
+
+            if (isActivatableTarget(targetId)) {
+                target.performClick();
+            }
+        });
+    }
+
+    private boolean isActivatableTarget(int targetId) {
+        return targetId == R.id.home || targetId == R.id.pages ||
+                targetId == R.id.theme || targetId == R.id.hidden_apps ||
+                targetId == R.id.icons || targetId == R.id.search_engine ||
+                targetId == R.id.restart || targetId == R.id.def_launcher ||
+                targetId == R.id.about || targetId == R.id.licenses;
     }
 
     private void init() {

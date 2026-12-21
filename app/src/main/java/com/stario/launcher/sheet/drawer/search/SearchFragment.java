@@ -17,10 +17,13 @@
 
 package com.stario.launcher.sheet.drawer.search;
 
+import android.Manifest;
 import android.animation.LayoutTransition;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
@@ -33,6 +36,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -45,6 +49,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.divider.MaterialDividerItemDecoration;
 import com.stario.launcher.R;
+import com.stario.launcher.apps.LauncherApplication;
+import com.stario.launcher.preferences.Entry;
 import com.stario.launcher.sheet.drawer.search.recyclers.OnSearchRecyclerVisibilityChangeListener;
 import com.stario.launcher.sheet.drawer.search.recyclers.SearchRecyclerItemAnimator;
 import com.stario.launcher.sheet.drawer.search.recyclers.adapters.AppAdapter;
@@ -81,6 +87,9 @@ public class SearchFragment extends Fragment {
     private RecyclerView apps;
     private ViewGroup content;
     private View base;
+    private boolean contactsPermissionRequested;
+    private boolean searchInProgress;
+    private int searchRequestId;
 
     public SearchFragment() {
         super();
@@ -385,7 +394,7 @@ public class SearchFragment extends Fragment {
         search.setOnEditorActionListener((view, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_GO) {
                 if (base.getVisibility() == View.VISIBLE) {
-                    return appAdapter.submit() || optionAdapter.submit();
+                    return submitSearch();
                 }
             }
 
@@ -407,6 +416,9 @@ public class SearchFragment extends Fragment {
 
             @Override
             public void afterTextChanged(Editable editable) {
+                searchRequestId++;
+                searchInProgress = false;
+
                 scrollView.smoothScrollTo(0, 0, Animation.LONG.getDuration());
 
                 String query = editable.toString();
@@ -449,6 +461,101 @@ public class SearchFragment extends Fragment {
         return root;
     }
 
+    private boolean submitSearch() {
+        if (searchInProgress) {
+            return true;
+        }
+
+        if (activity == null || search == null) {
+            return false;
+        }
+
+        Editable editable = search.getText();
+        if (editable == null) {
+            return false;
+        }
+
+        String query = editable.toString().trim();
+        if (query.isEmpty()) {
+            return false;
+        }
+
+        final int requestId = ++searchRequestId;
+        boolean includeHidden = activity.getApplicationContext()
+                .getSharedPreferences(Entry.SEARCH)
+                .getBoolean(SEARCH_HIDDEN_APPS, false);
+
+        LauncherApplication application = LocalSearch.findApplication(activity, query, includeHidden);
+        if (application != null) {
+            application.launch(activity);
+
+            return true;
+        }
+
+        int setting = LocalSearch.findSetting(activity, query);
+        if (setting != 0) {
+            LocalSearch.openSetting(activity, setting);
+
+            return true;
+        }
+
+        searchInProgress = true;
+
+        if (activity.checkSelfPermission(Manifest.permission.READ_CONTACTS) ==
+                PackageManager.PERMISSION_GRANTED) {
+            findContact(query, requestId);
+        } else if (!contactsPermissionRequested) {
+            contactsPermissionRequested = true;
+            activity.requestPermissions(new String[]{Manifest.permission.READ_CONTACTS},
+                    grantResults -> {
+                        if (grantResults.length > 0 &&
+                                grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                            findContact(query, requestId);
+                        } else {
+                            finishSearch(query, null, requestId);
+                        }
+                    });
+        } else {
+            finishSearch(query, null, requestId);
+        }
+
+        return true;
+    }
+
+    private void findContact(String query, int requestId) {
+        if (activity == null) {
+            finishSearch(query, null, requestId);
+
+            return;
+        }
+
+        Context context = activity.getApplicationContext();
+        Utils.submitTask(() -> {
+            Uri contact = LocalSearch.findContact(context, query);
+            UiUtils.post(() -> finishSearch(query, contact, requestId));
+        });
+    }
+
+    private void finishSearch(String query, @Nullable Uri contact, int requestId) {
+        if (requestId != searchRequestId) {
+            return;
+        }
+
+        searchInProgress = false;
+
+        if (activity == null || !isAdded() || getView() == null) {
+            return;
+        }
+
+        if (contact != null && LocalSearch.openContact(activity, contact)) {
+            return;
+        }
+
+        if (!LocalSearch.openWebSearch(activity, query)) {
+            Toast.makeText(activity, R.string.something_went_wrong, Toast.LENGTH_SHORT).show();
+        }
+    }
+
     @Override
     public void onDestroyView() {
         options.setAdapter(null);
@@ -479,6 +586,9 @@ public class SearchFragment extends Fragment {
 
     @Override
     public void onStop() {
+        searchRequestId++;
+        searchInProgress = false;
+
         homeWatcher.stopWatch();
         UiUtils.hideKeyboard(search);
 

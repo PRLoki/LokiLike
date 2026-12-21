@@ -20,6 +20,7 @@ package com.stario.launcher.sheet.drawer.search;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
+import android.net.Uri;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.content.res.AppCompatResources;
@@ -53,7 +54,7 @@ public enum SearchEngine {
     }
 
     public String getQuery(String query) {
-        return "https://" + url + this.query + query;
+        return "https://" + url + this.query + Uri.encode(query);
     }
 
     public Drawable getDrawable(Context context) {
