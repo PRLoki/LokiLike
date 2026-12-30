@@ -58,6 +58,7 @@ import com.stario.launcher.preferences.Vibrations;
 import com.stario.launcher.sheet.SheetDialogFragment;
 import com.stario.launcher.sheet.SheetType;
 import com.stario.launcher.sheet.widgets.Widget;
+import com.stario.launcher.sheet.widgets.WidgetBackup;
 import com.stario.launcher.sheet.widgets.configurator.WidgetConfigurator;
 import com.stario.launcher.themes.ThemedActivity;
 import com.stario.launcher.ui.Measurements;
@@ -78,9 +79,9 @@ import java.util.PriorityQueue;
 
 public class WidgetsDialog extends SheetDialogFragment {
     public static final String LOCKED_KEY = "com.stario.WIDGETS_LOCKED";
+    public static final int HOST_ID = 219672;
 
     private static final String TAG = "WidgetsDialog";
-    private static final int HOST_ID = 219672;
     private static final int MAX_COUNT = 15;
     private static final int CONFIGURATION_CODE = 3264614;
     private static final int UNLOCK_HOLD_DURATION = 1500;
@@ -100,6 +101,7 @@ public class WidgetsDialog extends SheetDialogFragment {
     private boolean isConfiguratorVisible;
     private SharedPreferences widgetStore;
     private AppWidgetProviderInfo pendingWidget;
+    private WidgetBackup.SavedWidget restoredWidget;
     private WidgetContainer resizedWidget;
     private AppWidgetManager manager;
     private WidgetScroller scroller;
@@ -144,19 +146,24 @@ public class WidgetsDialog extends SheetDialogFragment {
         bindWidgetRequest = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
+                    AppWidgetProviderInfo info = pendingWidget;
+                    pendingWidget = null;
+
                     if (result.getResultCode() == Activity.RESULT_OK) {
                         Intent data = result.getData();
 
                         if (data != null) {
                             int identifier = data.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, -1);
 
-                            if (identifier != -1 && pendingWidget != null) {
-                                setupWidget(manager, identifier, pendingWidget);
+                            if (identifier != -1 && info != null) {
+                                setupWidget(manager, identifier, info);
+
+                                return;
                             }
                         }
                     }
 
-                    pendingWidget = null;
+                    continueRestoration();
                 });
     }
 
@@ -276,6 +283,8 @@ public class WidgetsDialog extends SheetDialogFragment {
 
             return true;
         });
+
+        addOnShowListener(() -> view.post(this::restoreNextWidget));
 
         return view;
     }
@@ -492,33 +501,79 @@ public class WidgetsDialog extends SheetDialogFragment {
 
     private void addWidget(AppWidgetProviderInfo info) {
         if (grid.getChildCount() <= MAX_COUNT) {
-            int identifier = requireWidgetHost().allocateAppWidgetId();
-            boolean allowed = manager.bindAppWidgetIdIfAllowed(identifier, info.getProfile(), info.provider, null);
-
-            if (!allowed) {
-                if (bindWidgetRequest != null) {
-                    Intent intent = new Intent(AppWidgetManager.ACTION_APPWIDGET_BIND);
-
-                    intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, identifier);
-                    intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER, info.provider);
-
-                    pendingWidget = info;
-                    bindWidgetRequest.launch(intent);
-                }
-            } else {
-                setupWidget(manager, identifier, info);
-            }
+            requestWidget(info);
         }
 
         configurator.dismiss();
     }
 
+    private void requestWidget(AppWidgetProviderInfo info) {
+        int identifier = requireWidgetHost().allocateAppWidgetId();
+        boolean allowed = manager.bindAppWidgetIdIfAllowed(identifier, info.getProfile(), info.provider, null);
+
+        if (!allowed) {
+            if (bindWidgetRequest != null) {
+                Intent intent = new Intent(AppWidgetManager.ACTION_APPWIDGET_BIND);
+
+                intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, identifier);
+                intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER, info.provider);
+                intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER_PROFILE, info.getProfile());
+
+                pendingWidget = info;
+                bindWidgetRequest.launch(intent);
+            }
+        } else {
+            setupWidget(manager, identifier, info);
+        }
+    }
+
+    /**
+     * Requests the widgets of a restored backup one after the other,
+     * as Android may have to ask the user for each of them.
+     */
+    private void restoreNextWidget() {
+        if (!isAdded() || restoredWidget != null || pendingWidget != null ||
+                grid.getChildCount() >= MAX_COUNT) {
+            return;
+        }
+
+        restoredWidget = WidgetBackup.pollWaiting(activity.getApplicationContext());
+
+        if (restoredWidget != null) {
+            AppWidgetProviderInfo info = restoredWidget.findInfo(activity.getApplicationContext());
+
+            if (info != null) {
+                requestWidget(info);
+            } else {
+                continueRestoration();
+            }
+        }
+    }
+
+    private void continueRestoration() {
+        if (restoredWidget != null) {
+            restoredWidget = null;
+            grid.post(this::restoreNextWidget);
+        }
+    }
+
+    private boolean needsConfiguration(AppWidgetProviderInfo info) {
+        if (info.configure == null) {
+            return false;
+        }
+
+        // Do not bother the user with settings that are not needed for a restored widget
+        return restoredWidget == null || !Utils.isMinimumSDK(Build.VERSION_CODES.S) ||
+                (info.widgetFeatures & AppWidgetProviderInfo.WIDGET_FEATURE_CONFIGURATION_OPTIONAL) == 0;
+    }
+
     private void setupWidget(AppWidgetManager manager, int identifier, AppWidgetProviderInfo info) {
-        Widget widget = new Widget(identifier, grid.allocatePosition(),
-                getStartWidth(info), getStartHeight(info));
+        Widget widget = restoredWidget != null ? restoredWidget.toWidget(identifier) :
+                new Widget(identifier, grid.allocatePosition(),
+                        getStartWidth(info), getStartHeight(info));
         AppWidgetHostView host = createWidgetView(manager, widget);
 
-        if (host.getAppWidgetInfo().configure == null) {
+        if (!needsConfiguration(host.getAppWidgetInfo())) {
             completeWidgetSetup(widget, host);
         } else {
             try {
@@ -529,6 +584,7 @@ public class WidgetsDialog extends SheetDialogFragment {
                                 host.forceLayout();
                             } else {
                                 requireWidgetHost().deleteAppWidgetId(host.getAppWidgetId());
+                                continueRestoration();
                             }
 
                             activity.removeOnActivityResultListener(CONFIGURATION_CODE);
@@ -537,6 +593,7 @@ public class WidgetsDialog extends SheetDialogFragment {
                 if (!result) {
                     requireWidgetHost().deleteAppWidgetId(host.getAppWidgetId());
                     activity.removeOnActivityResultListener(CONFIGURATION_CODE);
+                    continueRestoration();
                 } else {
                     requireWidgetHost().startAppWidgetConfigureActivityForResult(activity, identifier,
                             Intent.FLAG_ACTIVITY_RETAIN_IN_RECENTS | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED,
@@ -557,6 +614,14 @@ public class WidgetsDialog extends SheetDialogFragment {
                 .apply();
 
         grid.attach(host, widget);
+
+        if (restoredWidget != null) {
+            grid.reorder();
+            updatePlaceholderVisibility(View.GONE);
+            continueRestoration();
+
+            return;
+        }
 
         // Widgets can only be added while unlocked, drop any stale state
         setLocked(false);

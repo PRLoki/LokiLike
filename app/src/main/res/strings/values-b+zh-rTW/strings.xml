@@ -186,4 +186,14 @@
     <string name="move_down">下移</string>
     <string name="move_left">左移</string>
     <string name="move_right">右移</string>
+
+    <!-- Backup -->
+    <string name="backup">備份</string>
+    <string name="create_backup">建立備份</string>
+    <string name="restore_backup">還原備份</string>
+    <string name="restore">還原</string>
+    <string name="backup_created">備份已建立</string>
+    <string name="backup_invalid">此檔案不是 LokiLike 備份。</string>
+    <string name="backup_too_new">此備份由較新版本的 LokiLike 建立。</string>
+    <string name="restore_backup_text">目前的設定將被取代，LokiLike 會重新啟動。開啟小工具頁面後，小工具就會恢復。Android 可能會要求您的許可。</string>
 </resources>

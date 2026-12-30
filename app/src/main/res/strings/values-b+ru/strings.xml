@@ -186,4 +186,14 @@
     <string name="widgets_locked">Заблокировано</string>
     <string name="hold_to_unlock">Удерживайте для разблокировки</string>
     <string name="unlocking">Разблокировка…</string>
+
+    <!-- Backup -->
+    <string name="backup">Резервная копия</string>
+    <string name="create_backup">Создать резервную копию</string>
+    <string name="restore_backup">Восстановить из копии</string>
+    <string name="restore">Восстановить</string>
+    <string name="backup_created">Резервная копия создана</string>
+    <string name="backup_invalid">Этот файл не является резервной копией LokiLike.</string>
+    <string name="backup_too_new">Эта резервная копия создана в более новой версии LokiLike.</string>
+    <string name="restore_backup_text">Текущие настройки будут заменены, и LokiLike перезапустится. Виджеты вернутся, когда вы откроете их страницу. Android может запросить разрешение.</string>
 </resources>

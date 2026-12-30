@@ -186,4 +186,14 @@
     <string name="move_down">Aşağı taşı</string>
     <string name="move_left">Sola taşı</string>
     <string name="move_right">Sağa taşı</string>
+
+    <!-- Backup -->
+    <string name="backup">Yedekleme</string>
+    <string name="create_backup">Yedek oluştur</string>
+    <string name="restore_backup">Yedeği geri yükle</string>
+    <string name="restore">Geri yükle</string>
+    <string name="backup_created">Yedek oluşturuldu</string>
+    <string name="backup_invalid">Bu dosya bir LokiLike yedeği değil.</string>
+    <string name="backup_too_new">Bu yedek, LokiLike uygulamasının daha yeni bir sürümüyle oluşturuldu.</string>
+    <string name="restore_backup_text">Mevcut ayarların değiştirilecek ve LokiLike yeniden başlatılacak. Widget sayfasını açtığında widget’lar geri gelir. Android izin isteyebilir.</string>
 </resources>

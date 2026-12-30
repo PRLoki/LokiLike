@@ -186,4 +186,14 @@
     <string name="move_down">Mover hacia abajo</string>
     <string name="move_left">Mover a la izquierda</string>
     <string name="move_right">Mover a la derecha</string>
+
+    <!-- Backup -->
+    <string name="backup">Copia de seguridad</string>
+    <string name="create_backup">Crear copia de seguridad</string>
+    <string name="restore_backup">Restaurar copia de seguridad</string>
+    <string name="restore">Restaurar</string>
+    <string name="backup_created">Copia de seguridad creada</string>
+    <string name="backup_invalid">Este archivo no es una copia de seguridad de LokiLike.</string>
+    <string name="backup_too_new">Esta copia de seguridad se creó con una versión más reciente de LokiLike.</string>
+    <string name="restore_backup_text">Tus ajustes actuales se reemplazarán y LokiLike se reiniciará. Los widgets volverán cuando abras su página. Es posible que Android te pida permiso.</string>
 </resources>

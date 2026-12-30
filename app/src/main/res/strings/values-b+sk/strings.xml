@@ -186,4 +186,14 @@
     <string name="move_down">Posunúť nadol</string>
     <string name="move_left">Posunúť doľava</string>
     <string name="move_right">Posunúť doprava</string>
+
+    <!-- Backup -->
+    <string name="backup">Záloha</string>
+    <string name="create_backup">Vytvoriť zálohu</string>
+    <string name="restore_backup">Obnoviť zálohu</string>
+    <string name="restore">Obnoviť</string>
+    <string name="backup_created">Záloha vytvorená</string>
+    <string name="backup_invalid">Tento súbor nie je záloha LokiLike.</string>
+    <string name="backup_too_new">Táto záloha bola vytvorená v novšej verzii LokiLike.</string>
+    <string name="restore_backup_text">Tvoje súčasné nastavenia sa nahradia a LokiLike sa reštartuje. Widgety sa vrátia, keď otvoríš ich stránku. Android môže požiadať o povolenie.</string>
 </resources>

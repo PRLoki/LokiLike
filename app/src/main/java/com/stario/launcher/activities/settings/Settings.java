@@ -22,6 +22,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.ActivityOptions;
 import android.app.role.RoleManager;
+import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
@@ -34,16 +35,19 @@ import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.PowerManager;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.AnimationUtils;
 import android.widget.CompoundButton;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.core.app.ActivityOptionsCompat;
 import androidx.core.widget.NestedScrollView;
 
@@ -55,6 +59,7 @@ import com.stario.launcher.R;
 import com.stario.launcher.Stario;
 import com.stario.launcher.activities.pages.PageManager;
 import com.stario.launcher.activities.settings.dialogs.HomeScreenDialog;
+import com.stario.launcher.activities.settings.dialogs.RestoreBackupDialog;
 import com.stario.launcher.activities.settings.dialogs.hide.HideApplicationsDialog;
 import com.stario.launcher.activities.settings.dialogs.icons.IconsDialog;
 import com.stario.launcher.activities.settings.dialogs.license.LicensesDialog;
@@ -64,6 +69,7 @@ import com.stario.launcher.apps.IconPackManager;
 import com.stario.launcher.apps.LauncherApplication;
 import com.stario.launcher.apps.ProfileApplicationManager;
 import com.stario.launcher.apps.ProfileManager;
+import com.stario.launcher.preferences.Backup;
 import com.stario.launcher.preferences.Entry;
 import com.stario.launcher.preferences.Vibrations;
 import com.stario.launcher.sheet.drawer.search.SearchEngine;
@@ -73,8 +79,13 @@ import com.stario.launcher.ui.Measurements;
 import com.stario.launcher.ui.dialogs.DialogBackgroundDimmingController;
 import com.stario.launcher.ui.utils.LayoutSizeObserver;
 import com.stario.launcher.ui.utils.UiUtils;
+import com.stario.launcher.utils.Utils;
+
+import java.time.LocalDate;
 
 public class Settings extends ThemedActivity {
+    private static final String TAG = "Settings";
+
     private static int pendingTarget;
 
     // Data
@@ -103,6 +114,8 @@ public class Settings extends ThemedActivity {
 
     // Misc
     private ActivityResultLauncher<Intent> homeRoleLauncher;
+    private ActivityResultLauncher<String> createBackupLauncher;
+    private ActivityResultLauncher<String[]> openBackupLauncher;
     private BroadcastReceiver batterySaverReceiver;
 
     public Settings() {
@@ -131,6 +144,7 @@ public class Settings extends ThemedActivity {
         initDisplaySection();
         initSearchSection();
         initMiscSection();
+        initBackupSection();
         initFooterLinks();
 
         handleOrientation();
@@ -210,6 +224,7 @@ public class Settings extends ThemedActivity {
                 targetId == R.id.theme || targetId == R.id.hidden_apps ||
                 targetId == R.id.icons || targetId == R.id.search_engine ||
                 targetId == R.id.restart || targetId == R.id.def_launcher ||
+                targetId == R.id.create_backup || targetId == R.id.restore_backup ||
                 targetId == R.id.about || targetId == R.id.licenses;
     }
 
@@ -229,6 +244,22 @@ public class Settings extends ThemedActivity {
                 result -> {
                     if (result.getResultCode() == Activity.RESULT_OK) {
                         finishAfterTransition();
+                    }
+                });
+
+        createBackupLauncher = registerForActivityResult(
+                new ActivityResultContracts.CreateDocument("application/json"),
+                target -> {
+                    if (target != null) {
+                        createBackup(target);
+                    }
+                });
+
+        openBackupLauncher = registerForActivityResult(
+                new ActivityResultContracts.OpenDocument(),
+                source -> {
+                    if (source != null) {
+                        new RestoreBackupDialog(this, () -> restoreBackup(source)).show();
                     }
                 });
     }
@@ -465,6 +496,60 @@ public class Settings extends ThemedActivity {
 
         findViewById(R.id.restart).setOnClickListener(view -> restart());
         findViewById(R.id.def_launcher).setOnClickListener(view -> requestDefaultLauncherRole());
+    }
+
+    private void initBackupSection() {
+        findViewById(R.id.create_backup).setOnClickListener(view ->
+                launchPicker(() -> createBackupLauncher.launch("LokiLike-" + LocalDate.now() + ".json")));
+
+        // Not every file manager knows the type of the file, the content is checked anyway
+        findViewById(R.id.restore_backup).setOnClickListener(view ->
+                launchPicker(() -> openBackupLauncher.launch(new String[]{"*/*"})));
+    }
+
+    private void launchPicker(Runnable launch) {
+        try {
+            launch.run();
+        } catch (ActivityNotFoundException exception) {
+            showMessage(R.string.something_went_wrong);
+        }
+    }
+
+    private void createBackup(Uri target) {
+        Stario stario = getApplicationContext();
+
+        Utils.submitTask(() -> {
+            int message = R.string.backup_created;
+
+            try {
+                Backup.create(stario, target);
+            } catch (Exception exception) {
+                Log.e(TAG, "createBackup: ", exception);
+                message = R.string.something_went_wrong;
+            }
+
+            showMessage(message);
+        });
+    }
+
+    private void restoreBackup(Uri source) {
+        Stario stario = getApplicationContext();
+
+        Utils.submitTask(() -> {
+            try {
+                Backup.restore(stario, source);
+                restart();
+            } catch (Backup.InvalidBackupException exception) {
+                showMessage(exception.isTooNew ? R.string.backup_too_new : R.string.backup_invalid);
+            } catch (Exception exception) {
+                Log.e(TAG, "restoreBackup: ", exception);
+                showMessage(R.string.something_went_wrong);
+            }
+        });
+    }
+
+    private void showMessage(@StringRes int message) {
+        runOnUiThread(() -> Toast.makeText(this, message, Toast.LENGTH_LONG).show());
     }
 
     private void initFooterLinks() {

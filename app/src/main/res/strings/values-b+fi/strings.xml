@@ -185,4 +185,14 @@
     <string name="move_down">Siirrä alas</string>
     <string name="move_left">Siirrä vasemmalle</string>
     <string name="move_right">Siirrä oikealle</string>
+
+    <!-- Backup -->
+    <string name="backup">Varmuuskopio</string>
+    <string name="create_backup">Luo varmuuskopio</string>
+    <string name="restore_backup">Palauta varmuuskopio</string>
+    <string name="restore">Palauta</string>
+    <string name="backup_created">Varmuuskopio luotu</string>
+    <string name="backup_invalid">Tämä tiedosto ei ole LokiLike-varmuuskopio.</string>
+    <string name="backup_too_new">Tämä varmuuskopio on luotu LokiLiken uudemmalla versiolla.</string>
+    <string name="restore_backup_text">Nykyiset asetuksesi korvataan ja LokiLike käynnistyy uudelleen. Widgetit palaavat, kun avaat niiden sivun. Android saattaa pyytää lupaa.</string>
 </resources>

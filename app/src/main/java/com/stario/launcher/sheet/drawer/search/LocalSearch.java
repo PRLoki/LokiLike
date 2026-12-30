@@ -53,6 +53,8 @@ public final class LocalSearch {
             {R.string.vibrations, R.id.vibrations_container},
             {R.string.restart, R.id.restart},
             {R.string.system_launcher, R.id.def_launcher},
+            {R.string.create_backup, R.id.create_backup},
+            {R.string.restore_backup, R.id.restore_backup},
             {R.string.about, R.id.about},
             {R.string.licenses, R.id.licenses},
             {R.string.media_player, R.id.home},

@@ -186,4 +186,14 @@
     <string name="move_down">Flytt ned</string>
     <string name="move_left">Flytt til venstre</string>
     <string name="move_right">Flytt til høyre</string>
+
+    <!-- Backup -->
+    <string name="backup">Sikkerhetskopi</string>
+    <string name="create_backup">Opprett sikkerhetskopi</string>
+    <string name="restore_backup">Gjenopprett sikkerhetskopi</string>
+    <string name="restore">Gjenopprett</string>
+    <string name="backup_created">Sikkerhetskopi opprettet</string>
+    <string name="backup_invalid">Denne filen er ikke en sikkerhetskopi fra LokiLike.</string>
+    <string name="backup_too_new">Denne sikkerhetskopien er laget med en nyere versjon av LokiLike.</string>
+    <string name="restore_backup_text">De nåværende innstillingene dine erstattes, og LokiLike starter på nytt. Widgetene kommer tilbake når du åpner siden deres. Android kan be om tillatelse.</string>
 </resources>

@@ -186,4 +186,14 @@
 
 
     <string name="accessibility_service_description">Dieser Dienst dient ausschließlich dazu, die Bildschirmsperre-Geste auf dem Startbildschirm zu ermöglichen. Er sammelt oder teilt keine Daten mit Dritten.</string>
+
+    <!-- Backup -->
+    <string name="backup">Sicherung</string>
+    <string name="create_backup">Sicherung erstellen</string>
+    <string name="restore_backup">Sicherung einspielen</string>
+    <string name="restore">Einspielen</string>
+    <string name="backup_created">Sicherung erstellt</string>
+    <string name="backup_invalid">Diese Datei ist keine LokiLike-Sicherung.</string>
+    <string name="backup_too_new">Diese Sicherung stammt aus einer neueren Version von LokiLike.</string>
+    <string name="restore_backup_text">Deine jetzigen Einstellungen werden ersetzt und LokiLike startet neu. Die Widgets kommen zurück, sobald du ihre Seite öffnest. Android fragt dabei eventuell um Erlaubnis.</string>
 </resources>

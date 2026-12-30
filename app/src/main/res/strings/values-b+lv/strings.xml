@@ -186,4 +186,14 @@
     <string name="move_down">Pārvietot uz leju</string>
     <string name="move_left">Pārvietot pa kreisi</string>
     <string name="move_right">Pārvietot pa labi</string>
+
+    <!-- Backup -->
+    <string name="backup">Dublējums</string>
+    <string name="create_backup">Izveidot dublējumu</string>
+    <string name="restore_backup">Atjaunot dublējumu</string>
+    <string name="restore">Atjaunot</string>
+    <string name="backup_created">Dublējums izveidots</string>
+    <string name="backup_invalid">Šis fails nav LokiLike dublējums.</string>
+    <string name="backup_too_new">Šis dublējums ir izveidots ar jaunāku LokiLike versiju.</string>
+    <string name="restore_backup_text">Pašreizējie iestatījumi tiks aizstāti, un LokiLike restartēsies. Logrīki atgriezīsies, kad atvērsi to lapu. Android var lūgt atļauju.</string>
 </resources>

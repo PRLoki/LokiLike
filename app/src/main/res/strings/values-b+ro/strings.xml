@@ -186,4 +186,14 @@
     <string name="move_down">Mută în jos</string>
     <string name="move_left">Mută la stânga</string>
     <string name="move_right">Mută la dreapta</string>
+
+    <!-- Backup -->
+    <string name="backup">Copie de rezervă</string>
+    <string name="create_backup">Creează o copie de rezervă</string>
+    <string name="restore_backup">Restaurează copia de rezervă</string>
+    <string name="restore">Restaurează</string>
+    <string name="backup_created">Copie de rezervă creată</string>
+    <string name="backup_invalid">Acest fișier nu este o copie de rezervă LokiLike.</string>
+    <string name="backup_too_new">Această copie de rezervă a fost creată cu o versiune mai nouă de LokiLike.</string>
+    <string name="restore_backup_text">Setările actuale vor fi înlocuite, iar LokiLike va reporni. Widgeturile revin când le deschizi pagina. Android îți poate cere permisiunea.</string>
 </resources>

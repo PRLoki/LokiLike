@@ -186,4 +186,14 @@
     <string name="move_down">Mozgatás lefelé</string>
     <string name="move_left">Mozgatás balra</string>
     <string name="move_right">Mozgatás jobbra</string>
+
+    <!-- Backup -->
+    <string name="backup">Biztonsági mentés</string>
+    <string name="create_backup">Biztonsági mentés készítése</string>
+    <string name="restore_backup">Biztonsági mentés visszaállítása</string>
+    <string name="restore">Visszaállítás</string>
+    <string name="backup_created">A biztonsági mentés elkészült</string>
+    <string name="backup_invalid">Ez a fájl nem LokiLike biztonsági mentés.</string>
+    <string name="backup_too_new">Ez a biztonsági mentés a LokiLike újabb verziójával készült.</string>
+    <string name="restore_backup_text">A jelenlegi beállításaid lecserélődnek, és a LokiLike újraindul. A widgetek az oldaluk megnyitásakor térnek vissza. Az Android engedélyt kérhet.</string>
 </resources>

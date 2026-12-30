@@ -207,4 +207,14 @@
     <string name="move_down">Перемістити вниз</string>
     <string name="move_left">Перемістити ліворуч</string>
     <string name="move_right">Перемістити праворуч</string>
+
+    <!-- Backup -->
+    <string name="backup">Резервна копія</string>
+    <string name="create_backup">Створити резервну копію</string>
+    <string name="restore_backup">Відновити з копії</string>
+    <string name="restore">Відновити</string>
+    <string name="backup_created">Резервну копію створено</string>
+    <string name="backup_invalid">Цей файл не є резервною копією LokiLike.</string>
+    <string name="backup_too_new">Цю резервну копію створено в новішій версії LokiLike.</string>
+    <string name="restore_backup_text">Поточні налаштування буде замінено, і LokiLike перезапуститься. Віджети повернуться, коли ви відкриєте їхню сторінку. Android може попросити дозвіл.</string>
 </resources>

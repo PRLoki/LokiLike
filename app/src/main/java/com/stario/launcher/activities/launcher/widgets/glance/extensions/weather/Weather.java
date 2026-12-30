@@ -65,7 +65,7 @@ public final class Weather implements GlanceViewExtension {
     public static final String EXTERNAL_APP_KEY = "com.stario.WEATHER_EXTERNAL_APP";
 
     private static final String TAG = "com.stario.launcher.Weather";
-    private static final String PERMISSION_REQUESTED_KEY = "com.stario.WEATHER_PERMISSION_REQUESTED";
+    public static final String PERMISSION_REQUESTED_KEY = "com.stario.WEATHER_PERMISSION_REQUESTED";
     private static final int UPDATE_INTERVAL = 600_000;
     private static final int RETRY_INTERVAL = 30_000;
 

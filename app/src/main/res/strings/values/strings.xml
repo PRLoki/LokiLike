@@ -209,4 +209,14 @@
 
     <!-- Accessibility service -->
     <string name="accessibility_service_description">The service has the soul purpose of enabling lock screen gesture on the home screen. It does not collect or share data with any third party.</string>
+
+    <!-- Backup -->
+    <string name="backup">Backup</string>
+    <string name="create_backup">Create backup</string>
+    <string name="restore_backup">Restore backup</string>
+    <string name="restore">Restore</string>
+    <string name="backup_created">Backup created</string>
+    <string name="backup_invalid">This file is not a LokiLike backup.</string>
+    <string name="backup_too_new">This backup was made with a newer version of LokiLike.</string>
+    <string name="restore_backup_text">Your current settings will be replaced and LokiLike will restart. Widgets return when you open their page. Android may ask for your permission.</string>
 </resources>

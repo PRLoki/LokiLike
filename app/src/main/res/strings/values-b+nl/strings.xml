@@ -186,4 +186,14 @@
     <string name="move_down">Omlaag verplaatsen</string>
     <string name="move_left">Naar links verplaatsen</string>
     <string name="move_right">Naar rechts verplaatsen</string>
+
+    <!-- Backup -->
+    <string name="backup">Back-up</string>
+    <string name="create_backup">Back-up maken</string>
+    <string name="restore_backup">Back-up terugzetten</string>
+    <string name="restore">Terugzetten</string>
+    <string name="backup_created">Back-up gemaakt</string>
+    <string name="backup_invalid">Dit bestand is geen back-up van LokiLike.</string>
+    <string name="backup_too_new">Deze back-up is gemaakt met een nieuwere versie van LokiLike.</string>
+    <string name="restore_backup_text">Je huidige instellingen worden vervangen en LokiLike start opnieuw. Widgets komen terug zodra je hun pagina opent. Android kan om toestemming vragen.</string>
 </resources>
