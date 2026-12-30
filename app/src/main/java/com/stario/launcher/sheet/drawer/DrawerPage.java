@@ -149,12 +149,12 @@ public abstract class DrawerPage extends Fragment implements ScrollToTop {
         });
 
         titleContainer.getLayoutParams().height =
-                Measurements.dpToPx(Measurements.HEADER_SIZE_DP) + Measurements.spToPx(8);
+                Measurements.dpToPx(getHeaderSize()) + Measurements.spToPx(8);
 
         Measurements.addStatusBarListener(value -> {
             drawer.setPadding(drawer.getPaddingLeft(),
                     value + (Measurements.isLandscape() ? Measurements.getDefaultPadding() :
-                            Measurements.dpToPx(Measurements.HEADER_SIZE_DP) + Measurements.getDefaultPadding()),
+                            Measurements.dpToPx(getHeaderSize()) + Measurements.getDefaultPadding()),
                     drawer.getPaddingRight(),
                     drawer.getPaddingBottom());
 
@@ -165,12 +165,14 @@ public abstract class DrawerPage extends Fragment implements ScrollToTop {
 
         drawer.setPadding(drawer.getPaddingLeft(),
                 drawer.getPaddingTop(), drawer.getPaddingRight(),
-                searchContainer.getPaddingBottom() + (search.getBottom() - search.getTop()));
+                searchContainer.getPaddingBottom() + (search.getBottom() - search.getTop()) +
+                        Measurements.dpToPx(getBottomSpacing()));
 
         search.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
                 drawer.setPadding(drawer.getPaddingLeft(),
                         drawer.getPaddingTop(), drawer.getPaddingRight(),
-                        searchContainer.getPaddingBottom() + (bottom - top)));
+                        searchContainer.getPaddingBottom() + (bottom - top) +
+                                Measurements.dpToPx(getBottomSpacing())));
 
         updateTitleTransforms(drawer);
 
@@ -179,6 +181,20 @@ public abstract class DrawerPage extends Fragment implements ScrollToTop {
 
     public boolean hideInflatedLayout() {
         return true;
+    }
+
+    /**
+     * @return Height of the title area in dp
+     */
+    protected int getHeaderSize() {
+        return Measurements.HEADER_SIZE_DP;
+    }
+
+    /**
+     * @return Additional space between the content and the search bar in dp
+     */
+    protected int getBottomSpacing() {
+        return 0;
     }
 
     protected void showLayout() {
@@ -205,7 +221,7 @@ public abstract class DrawerPage extends Fragment implements ScrollToTop {
 
             titleContainer.setTranslationY(-translation / 2f);
 
-            float alpha = 1f - translation / (Measurements.dpToPx(Measurements.HEADER_SIZE_DP) / 2f);
+            float alpha = 1f - translation / (Measurements.dpToPx(getHeaderSize()) / 2f);
             if (alpha > 0 && !Measurements.isLandscape()) {
                 titleContainer.setAlpha(alpha);
                 titleContainer.setVisibility(View.VISIBLE);

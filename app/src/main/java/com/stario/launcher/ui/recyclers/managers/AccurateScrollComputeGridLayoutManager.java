@@ -21,9 +21,11 @@ import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.stario.launcher.ui.recyclers.async.AsyncRecyclerAdapter;
 
 /**
  * A custom GridLayoutManager that provides more accurate vertical scroll offset calculation.
@@ -33,12 +35,51 @@ import androidx.recyclerview.widget.RecyclerView;
  * @see GridLayoutManager
  */
 public class AccurateScrollComputeGridLayoutManager extends GridLayoutManager {
+    private boolean centerLastRow;
     private boolean canScroll;
 
     public AccurateScrollComputeGridLayoutManager(Context context, int spanCount) {
         super(context, spanCount, RecyclerView.VERTICAL, false);
 
+        this.centerLastRow = false;
         this.canScroll = true;
+    }
+
+    /**
+     * Center the items of the last row if they do not fill it. Every item has to span one column.
+     */
+    public void setCenterLastRow(boolean centerLastRow) {
+        this.centerLastRow = centerLastRow;
+        requestLayout();
+    }
+
+    @Override
+    public void layoutDecoratedWithMargins(@NonNull View child,
+                                           int left, int top, int right, int bottom) {
+        int offset = centerLastRow ? getLastRowOffset(child, right - left) : 0;
+
+        super.layoutDecoratedWithMargins(child, left + offset, top, right + offset, bottom);
+    }
+
+    private int getLastRowOffset(View child, int columnWidth) {
+        int count = getItemCount();
+
+        if (child.getParent() instanceof RecyclerView) {
+            RecyclerView.Adapter<?> adapter = ((RecyclerView) child.getParent()).getAdapter();
+
+            // Async adapters add their items one by one, but the final position is already known
+            if (adapter instanceof AsyncRecyclerAdapter) {
+                count = ((AsyncRecyclerAdapter<?>) adapter).getTotalItemCount();
+            }
+        }
+
+        int lastRowCount = count % getSpanCount();
+
+        if (lastRowCount == 0 || getPosition(child) < count - lastRowCount) {
+            return 0;
+        }
+
+        return (getSpanCount() - lastRowCount) * columnWidth / 2;
     }
 
     @Override

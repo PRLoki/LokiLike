@@ -22,10 +22,6 @@
         <attr name="looseClipping" format="boolean" />
     </declare-styleable>
 
-    <declare-styleable name="WaveUnderlineTextView">
-        <attr name="waveColor" format="color" />
-    </declare-styleable>
-
     <declare-styleable name="GlanceConstraintLayout">
         <attr name="strokeColor" format="color" />
         <attr name="strokeWidth" format="dimension" />

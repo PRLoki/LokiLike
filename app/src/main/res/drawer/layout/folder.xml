@@ -24,7 +24,7 @@
     android:paddingLeft="10dp"
     android:paddingTop="5dp"
     android:paddingRight="10dp"
-    android:paddingBottom="5dp">
+    android:paddingBottom="14dp">
 
     <com.stario.launcher.ui.recyclers.ClickableRecyclerView
         android:id="@+id/items"
@@ -48,8 +48,7 @@
         android:ellipsize="end"
         android:fontFamily="@font/dm_sans_medium"
         android:gravity="center_horizontal"
-        android:lines="2"
-        android:maxLines="2"
+        android:lines="1"
         android:textColor="?attr/colorOnSurface"
         android:textSize="16sp"
         app:layout_constraintTop_toBottomOf="@id/items" />

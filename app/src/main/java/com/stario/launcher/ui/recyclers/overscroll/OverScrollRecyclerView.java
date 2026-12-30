@@ -244,16 +244,29 @@ public class OverScrollRecyclerView extends RecyclerView implements OverScroll {
         return super.dispatchTouchEvent(event);
     }
 
+    // Item decorations are drawn here and have to move together with the items
+    @Override
+    public void onDraw(@NonNull Canvas canvas) {
+        int save = canvas.save();
+
+        prepareOverScroll(canvas);
+        super.onDraw(canvas);
+
+        canvas.restoreToCount(save);
+    }
+
     @Override
     protected void dispatchDraw(@NonNull Canvas canvas) {
-        if (!contracts.isEmpty()) {
-            for (OverScrollContract contract : contracts) {
-                if (contract.prepare(canvas)) {
-                    break;
-                }
-            }
-        }
+        prepareOverScroll(canvas);
 
         super.dispatchDraw(canvas);
+    }
+
+    private void prepareOverScroll(@NonNull Canvas canvas) {
+        for (OverScrollContract contract : contracts) {
+            if (contract.prepare(canvas)) {
+                break;
+            }
+        }
     }
 }

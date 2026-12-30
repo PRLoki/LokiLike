@@ -190,6 +190,30 @@ public class FolderListAdapter extends AsyncRecyclerAdapter<FolderListAdapter.Vi
                 public boolean supportsPredictiveItemAnimations() {
                     return false;
                 }
+
+                // The icons are square and take up half of the width. A single row is centered
+                @Override
+                public int getPaddingTop() {
+                    int iconSize = (getWidth() - getPaddingLeft() - getPaddingRight()) / 2;
+
+                    return getCount() <= 2 ? Math.max(super.getPaddingTop(),
+                            (getHeight() - iconSize) / 2) : super.getPaddingTop();
+                }
+
+                @Override
+                public void layoutDecoratedWithMargins(@NonNull View child,
+                                                       int left, int top, int right, int bottom) {
+                    int count = getCount();
+                    boolean isAlone = (count == 1 || count == 3) && getPosition(child) == count - 1;
+                    int offset = isAlone ? (right - left) / 2 : 0;
+
+                    super.layoutDecoratedWithMargins(child,
+                            left + offset, top, right + offset, bottom);
+                }
+
+                private int getCount() {
+                    return adapter != null ? adapter.getTotalItemCount() : 0;
+                }
             };
 
             gridLayoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {

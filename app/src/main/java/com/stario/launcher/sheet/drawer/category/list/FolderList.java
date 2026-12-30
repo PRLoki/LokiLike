@@ -50,6 +50,7 @@ public class FolderList extends DrawerPage {
         View rootView = super.onCreateView(inflater, container, savedInstanceState);
 
         AutoGridLayoutManager manager = new AutoGridLayoutManager(activity, 1);
+        manager.setCenterLastRow(true);
         LayoutSizeObserver.attach(rootView, LayoutSizeObserver.WIDTH, new LayoutSizeObserver.OnChange() {
             @Override
             public void onChange(View view, int watchFlags, Rect rect) {
