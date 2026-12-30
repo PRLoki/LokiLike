@@ -28,7 +28,6 @@ import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
 import android.graphics.Point;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.DragEvent;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -57,15 +56,12 @@ import com.stario.launcher.ui.common.DragShadowBuilder;
 import com.stario.launcher.ui.utils.UiUtils;
 import com.stario.launcher.ui.utils.animation.Animation;
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Hashtable;
 import java.util.List;
 import java.util.Map;
 
 public class PageManager extends ThemedActivity {
-    private static final String TAG = "PageManager";
     private static final float ADD_BUTTON_ANIMATION_SCALE_FACTOR = 0.5f;
 
     private final Hashtable<View, Class<? extends SheetDialogFragment>> pages;
@@ -375,27 +371,8 @@ public class PageManager extends ThemedActivity {
             }
         });
 
-        String name = null;
-        try {
-            Method method = clazz.getMethod("getName");
-            name = (String) method.invoke(null);
-        } catch (NoSuchMethodException | InvocationTargetException exception) {
-            Log.e(TAG, "inflatePage: " + clazz.getName() +
-                    " does not implement getName(). Defaulting to class name...");
-        } catch (IllegalAccessException exception) {
-            Log.e(TAG, "inflatePage: " + clazz.getName() +
-                    " getName() method is not publicly visible. Defaulting to class name...");
-        } catch (ClassCastException exception) {
-            Log.e(TAG, "inflatePage: " + clazz.getName() +
-                    " getName() return type is not " + String.class.getName() + ". Defaulting to class name...");
-        } finally {
-            if (name == null) {
-                name = clazz.getSimpleName();
-            }
-
-            ((TextView) page.findViewById(R.id.name))
-                    .setText(name.replace(" ", System.lineSeparator()));
-        }
+        ((TextView) page.findViewById(R.id.name))
+                .setText(SheetType.getName(this, clazz).replace(" ", System.lineSeparator()));
 
         View pageContainer = page.findViewById(R.id.page_container);
         pageContainer.setOnDragListener(new View.OnDragListener() {

@@ -86,10 +86,6 @@ public class ApplicationsDialog extends SheetDialogFragment {
         super(type);
     }
 
-    public static String getName() {
-        return "Application Drawer";
-    }
-
     @Override
     public boolean requiresEagerInitialization() {
         return true;

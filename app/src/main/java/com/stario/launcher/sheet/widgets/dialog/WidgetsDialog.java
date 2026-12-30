@@ -131,10 +131,6 @@ public class WidgetsDialog extends SheetDialogFragment {
         this.isConfiguratorVisible = false;
     }
 
-    public static String getName() {
-        return "Widgets";
-    }
-
     @Override
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);

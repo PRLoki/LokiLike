@@ -17,6 +17,7 @@
 
 package com.stario.launcher.sheet;
 
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;
 import android.view.View;
@@ -24,6 +25,7 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.core.util.Pair;
 
+import com.stario.launcher.R;
 import com.stario.launcher.preferences.Entry;
 import com.stario.launcher.sheet.briefing.dialog.BriefingDialog;
 import com.stario.launcher.sheet.drawer.dialog.ApplicationsDialog;
@@ -170,6 +172,22 @@ public enum SheetType {
         }
 
         return type;
+    }
+
+    /**
+     * @return The name of the page in the language of the user.
+     */
+    @NonNull
+    public static String getName(Context context, Class<? extends SheetDialogFragment> clazz) {
+        if (clazz == ApplicationsDialog.class) {
+            return context.getString(R.string.apps);
+        } else if (clazz == BriefingDialog.class) {
+            return context.getString(R.string.briefing);
+        } else if (clazz == WidgetsDialog.class) {
+            return context.getString(R.string.widgets);
+        }
+
+        return clazz.getSimpleName();
     }
 
     @NonNull

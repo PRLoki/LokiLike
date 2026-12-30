@@ -19,7 +19,6 @@ package com.stario.launcher.activities.pages.insert;
 
 import android.annotation.SuppressLint;
 import android.content.res.Resources;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -34,14 +33,10 @@ import com.stario.launcher.sheet.SheetDialogFragment;
 import com.stario.launcher.sheet.SheetType;
 import com.stario.launcher.themes.ThemedActivity;
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
 public class InsertPageRecyclerAdapter extends RecyclerView.Adapter<InsertPageRecyclerAdapter.ViewHolder> {
-    private static final String TAG = "InsertPageRecyclerAdapter";
-
     private final List<Pair<SheetType, Class<? extends SheetDialogFragment>>> items;
     private final InsertPageDialog.OnItemSelected listener;
     private final ThemedActivity activity;
@@ -79,26 +74,7 @@ public class InsertPageRecyclerAdapter extends RecyclerView.Adapter<InsertPageRe
         Pair<SheetType, Class<? extends SheetDialogFragment>> item = items.get(position);
         Class<? extends SheetDialogFragment> clazz = item.second;
 
-        String name = null;
-        try {
-            Method method = clazz.getMethod("getName");
-            name = (String) method.invoke(null);
-        } catch (NoSuchMethodException | InvocationTargetException exception) {
-            Log.e(TAG, "inflatePage: " + clazz.getName() +
-                    " does not implement getName(). Defaulting to class name...");
-        } catch (IllegalAccessException exception) {
-            Log.e(TAG, "inflatePage: " + clazz.getName() +
-                    " getName() method is not publicly visible. Defaulting to class name...");
-        } catch (ClassCastException exception) {
-            Log.e(TAG, "inflatePage: " + clazz.getName() +
-                    " getName() return type is not " + String.class.getName() + ". Defaulting to class name...");
-        } finally {
-            if (name == null) {
-                name = clazz.getSimpleName();
-            }
-
-            viewHolder.label.setText(name);
-        }
+        viewHolder.label.setText(SheetType.getName(activity, clazz));
 
         Resources resources = activity.getResources();
         viewHolder.position.setText(resources.getText(R.string.default_position) + ": ");
