@@ -121,6 +121,10 @@
     <string name="nothing_here_yet">Hier gibt es noch nichts!</string>
     <string name="create_a_widget">Widget hinzufügen</string>
     <string name="configure_widget">Widget konfigurieren</string>
+    <string name="move_left">Nach links</string>
+    <string name="move_right">Nach rechts</string>
+    <string name="move_up">Nach oben</string>
+    <string name="move_down">Nach unten</string>
     <string name="lock_widgets">Widgets sperren</string>
     <string name="unlock_widgets">Widgets entsperren</string>
     <string name="widgets_locked">Gesperrt</string>

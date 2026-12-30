@@ -58,7 +58,6 @@ import com.stario.launcher.preferences.Vibrations;
 import com.stario.launcher.sheet.SheetDialogFragment;
 import com.stario.launcher.sheet.SheetType;
 import com.stario.launcher.sheet.widgets.Widget;
-import com.stario.launcher.sheet.widgets.WidgetSize;
 import com.stario.launcher.sheet.widgets.configurator.WidgetConfigurator;
 import com.stario.launcher.themes.ThemedActivity;
 import com.stario.launcher.ui.Measurements;
@@ -69,8 +68,10 @@ import com.stario.launcher.ui.widgets.WidgetContainer;
 import com.stario.launcher.ui.widgets.WidgetGrid;
 import com.stario.launcher.ui.widgets.WidgetHost;
 import com.stario.launcher.ui.widgets.WidgetScroller;
+import com.stario.launcher.utils.Utils;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.PriorityQueue;
@@ -88,13 +89,18 @@ public class WidgetsDialog extends SheetDialogFragment {
     private static final float UNLOCK_PROGRESS_ALPHA = 0.4f;
     private static final float LOCKED_LABEL_ALPHA = 0.6f;
     private static final int MAX_DRAWABLE_LEVEL = 10000;
-    private static int columnSize = 0;
+    private static final int MIN_START_SPAN = 2;
+    private static final int MAX_START_ROWS = 12;
+    private static final int DEFAULT_START_SPAN = 4;
+    private static final int CELLS_PER_TARGET_CELL = 2;
+    private static final int WIDGET_PADDING_DP = 20;
 
     private ActivityResultLauncher<Intent> bindWidgetRequest;
     private WidgetConfigurator configurator;
     private boolean isConfiguratorVisible;
     private SharedPreferences widgetStore;
-    private WidgetSize pendingWidgetSize;
+    private AppWidgetProviderInfo pendingWidget;
+    private WidgetContainer resizedWidget;
     private AppWidgetManager manager;
     private WidgetScroller scroller;
     private SharedPreferences settings;
@@ -148,13 +154,13 @@ public class WidgetsDialog extends SheetDialogFragment {
                         if (data != null) {
                             int identifier = data.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, -1);
 
-                            if (identifier != -1 && pendingWidgetSize != null) {
-                                setupWidget(manager, identifier, pendingWidgetSize);
+                            if (identifier != -1 && pendingWidget != null) {
+                                setupWidget(manager, identifier, pendingWidget);
                             }
                         }
                     }
 
-                    pendingWidgetSize = null;
+                    pendingWidget = null;
                 });
     }
 
@@ -219,6 +225,12 @@ public class WidgetsDialog extends SheetDialogFragment {
         });
 
         setOnBackPressed(() -> {
+            if (resizedWidget != null) {
+                stopResize();
+
+                return false;
+            }
+
             hide(true);
 
             return false;
@@ -259,8 +271,15 @@ public class WidgetsDialog extends SheetDialogFragment {
             }
         }
 
-        grid.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
-                columnSize = grid.computeCellSize());
+        scroller.setTouchDownListener(event -> {
+            if (resizedWidget == null || isInside(resizedWidget, event)) {
+                return false;
+            }
+
+            stopResize();
+
+            return true;
+        });
 
         return view;
     }
@@ -414,6 +433,10 @@ public class WidgetsDialog extends SheetDialogFragment {
     private void updateLockState() {
         boolean locked = isLocked();
 
+        if (locked) {
+            stopResize();
+        }
+
         // The button stays invisible instead of gone to keep the lock in place
         addWidgetSlot.setVisibility(Measurements.isLandscape() ? View.GONE : View.VISIBLE);
         addWidgetButton.setVisibility(locked ? View.INVISIBLE : View.VISIBLE);
@@ -426,10 +449,6 @@ public class WidgetsDialog extends SheetDialogFragment {
         for (int index = 0; index < grid.getChildCount(); index++) {
             ((WidgetContainer) grid.getChildAt(index)).setEditable(!locked);
         }
-    }
-
-    public static int getWidgetCellSize() {
-        return columnSize;
     }
 
     private void showWidgetPicker() {
@@ -445,7 +464,37 @@ public class WidgetsDialog extends SheetDialogFragment {
         }
     }
 
-    private void addWidget(AppWidgetProviderInfo info, WidgetSize size) {
+    private int getStartWidth(AppWidgetProviderInfo info) {
+        int targetCells = Utils.isMinimumSDK(Build.VERSION_CODES.S) ? info.targetCellWidth : 0;
+
+        return getStartSpan(targetCells, info.minWidth, WidgetGrid.MIN_COLUMNS);
+    }
+
+    private int getStartHeight(AppWidgetProviderInfo info) {
+        int targetCells = Utils.isMinimumSDK(Build.VERSION_CODES.S) ? info.targetCellHeight : 0;
+
+        return getStartSpan(targetCells, info.minHeight, MAX_START_ROWS);
+    }
+
+    /**
+     * @param targetCells size recommended by the widget in cells of a common launcher
+     * @param minSize     minimum size of the widget in pixels
+     */
+    private int getStartSpan(int targetCells, int minSize, int max) {
+        int cellSize = grid.computeCellSize();
+        int span = DEFAULT_START_SPAN;
+
+        if (targetCells > 0) {
+            span = targetCells * CELLS_PER_TARGET_CELL;
+        } else if (minSize > 0 && cellSize > 0) {
+            span = (int) Math.ceil((float) (minSize +
+                    Measurements.dpToPx(WIDGET_PADDING_DP)) / cellSize);
+        }
+
+        return Math.max(MIN_START_SPAN, Math.min(max, span));
+    }
+
+    private void addWidget(AppWidgetProviderInfo info) {
         if (grid.getChildCount() <= MAX_COUNT) {
             int identifier = requireWidgetHost().allocateAppWidgetId();
             boolean allowed = manager.bindAppWidgetIdIfAllowed(identifier, info.getProfile(), info.provider, null);
@@ -457,19 +506,20 @@ public class WidgetsDialog extends SheetDialogFragment {
                     intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, identifier);
                     intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER, info.provider);
 
-                    pendingWidgetSize = size;
+                    pendingWidget = info;
                     bindWidgetRequest.launch(intent);
                 }
             } else {
-                setupWidget(manager, identifier, size);
+                setupWidget(manager, identifier, info);
             }
         }
 
         configurator.dismiss();
     }
 
-    private void setupWidget(AppWidgetManager manager, int identifier, WidgetSize size) {
-        Widget widget = new Widget(identifier, grid.allocatePosition(), size);
+    private void setupWidget(AppWidgetManager manager, int identifier, AppWidgetProviderInfo info) {
+        Widget widget = new Widget(identifier, grid.allocatePosition(),
+                getStartWidth(info), getStartHeight(info));
         AppWidgetHostView host = createWidgetView(manager, widget);
 
         if (host.getAppWidgetInfo().configure == null) {
@@ -515,6 +565,56 @@ public class WidgetsDialog extends SheetDialogFragment {
         // Widgets can only be added while unlocked, drop any stale state
         setLocked(false);
         updatePlaceholderVisibility(View.GONE);
+
+        // Offer to change the size right away
+        host.post(() -> startResize(host, widget));
+    }
+
+    private void startResize(AppWidgetHostView host, Widget widget) {
+        if (isLocked() || !(host.getParent() instanceof WidgetContainer)) {
+            return;
+        }
+
+        stopResize();
+
+        resizedWidget = (WidgetContainer) host.getParent();
+        resizedWidget.startResize(
+                activity.getAttributeData(com.google.android.material.R.attr.colorTertiary),
+                activity.getAttributeData(com.google.android.material.R.attr.colorOnTertiary),
+                new WidgetContainer.ResizeListener() {
+                    @Override
+                    public void onMenuRequested() {
+                        stopResize();
+                        showWidgetMenu(host, widget);
+                    }
+
+                    @Override
+                    public void onStep() {
+                        Vibrations.getInstance().vibrate();
+                    }
+
+                    @Override
+                    public void onResized() {
+                        widgetStore.edit()
+                                .putString(String.valueOf(widget.id), widget.serialize())
+                                .apply();
+                    }
+                });
+    }
+
+    private void stopResize() {
+        if (resizedWidget != null) {
+            resizedWidget.stopResize();
+            resizedWidget = null;
+        }
+    }
+
+    private static boolean isInside(View view, MotionEvent event) {
+        int[] location = new int[2];
+        view.getLocationOnScreen(location);
+
+        return event.getRawX() >= location[0] && event.getRawX() < location[0] + view.getWidth() &&
+                event.getRawY() >= location[1] && event.getRawY() < location[1] + view.getHeight();
     }
 
     private AppWidgetHostView createWidgetView(AppWidgetManager manager, Widget widget) {
@@ -529,62 +629,12 @@ public class WidgetsDialog extends SheetDialogFragment {
 
             Vibrations.getInstance().vibrate();
 
-            PopupMenu menu = new PopupMenu(activity);
-            Resources resources = getResources();
-
-            menu.add(new PopupMenu.Item(resources.getString(R.string.remove),
-                    AppCompatResources.getDrawable(activity, R.drawable.ic_delete),
-                    view -> deleteWidget(host))
-            );
-
-            menu.add(new PopupMenu.Item(resources.getString(R.string.create_a_widget),
-                    AppCompatResources.getDrawable(activity, R.drawable.ic_add),
-                    view -> showWidgetPicker())
-            );
-
-            if (info.configure != null) {
-                menu.add(new PopupMenu.Item(resources.getString(R.string.configure_widget),
-                        AppCompatResources.getDrawable(activity, R.drawable.ic_edit),
-                        view -> {
-                            if (activity.addOnActivityResultListener(CONFIGURATION_CODE,
-                                    (resultCode, intent) -> {
-                                        host.forceLayout();
-                                        activity.removeOnActivityResultListener(CONFIGURATION_CODE);
-                                    })) {
-                                requireWidgetHost()
-                                        .startAppWidgetConfigureActivityForResult(activity, widget.id,
-                                                Intent.FLAG_ACTIVITY_RETAIN_IN_RECENTS
-                                                        | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED,
-                                                CONFIGURATION_CODE, getActivityOptionsBundle());
-                            }
-                        })
-                );
-            }
-
-            if (widget.size == WidgetSize.SMALL) {
-                menu.add(new PopupMenu.Item(resources.getString(R.string.move_left),
-                        AppCompatResources.getDrawable(activity, R.drawable.ic_move_left),
-                        view -> moveWidgetLeftRight(widget, +1)));
-
-                menu.add(new PopupMenu.Item(resources.getString(R.string.move_right),
-                        AppCompatResources.getDrawable(activity, R.drawable.ic_move_right),
-                        view -> moveWidgetLeftRight(widget, -1)));
-            }
-
-            menu.add(new PopupMenu.Item(resources.getString(R.string.move_up),
-                    AppCompatResources.getDrawable(activity, R.drawable.ic_move_up),
-                    view -> moveWidgetUpDown(widget, +1)));
-
-            menu.add(new PopupMenu.Item(resources.getString(R.string.move_down),
-                    AppCompatResources.getDrawable(activity, R.drawable.ic_move_down),
-                    view -> moveWidgetUpDown(widget, -1)));
-
-            menu.setOnDismissListener(() -> host.animate().scaleY(1)
+            host.animate().scaleY(1)
                     .scaleX(1)
                     .alpha(1)
-                    .setDuration(Animation.SHORT.getDuration()));
+                    .setDuration(Animation.SHORT.getDuration());
 
-            menu.show(activity, host, PopupMenu.PIVOT_CENTER_HORIZONTAL, true);
+            startResize(host, widget);
 
             return true;
         });
@@ -592,151 +642,183 @@ public class WidgetsDialog extends SheetDialogFragment {
         return host;
     }
 
-    private void moveWidgetLeftRight(Widget widget, int direction) {
-        if (widget.size != WidgetSize.SMALL) return;
+    private void showWidgetMenu(AppWidgetHostView host, Widget widget) {
+        PopupMenu menu = new PopupMenu(activity);
+        Resources resources = getResources();
 
-        List<WidgetContainer> list = new ArrayList<>();
-        for (int i = 0; i < grid.getChildCount(); i++) {
-            list.add((WidgetContainer) grid.getChildAt(i));
+        menu.add(new PopupMenu.Item(resources.getString(R.string.remove),
+                AppCompatResources.getDrawable(activity, R.drawable.ic_delete),
+                view -> deleteWidget(host))
+        );
+
+        menu.add(new PopupMenu.Item(resources.getString(R.string.create_a_widget),
+                AppCompatResources.getDrawable(activity, R.drawable.ic_add),
+                view -> showWidgetPicker())
+        );
+
+        if (host.getAppWidgetInfo() != null && host.getAppWidgetInfo().configure != null) {
+            menu.add(new PopupMenu.Item(resources.getString(R.string.configure_widget),
+                    AppCompatResources.getDrawable(activity, R.drawable.ic_edit),
+                    view -> {
+                        if (activity.addOnActivityResultListener(CONFIGURATION_CODE,
+                                (resultCode, intent) -> {
+                                    host.forceLayout();
+                                    activity.removeOnActivityResultListener(CONFIGURATION_CODE);
+                                })) {
+                            requireWidgetHost()
+                                    .startAppWidgetConfigureActivityForResult(activity, widget.id,
+                                            Intent.FLAG_ACTIVITY_RETAIN_IN_RECENTS
+                                                    | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED,
+                                            CONFIGURATION_CODE, getActivityOptionsBundle());
+                        }
+                    })
+            );
         }
-        list.sort(Comparator.comparingInt(WidgetContainer::getPosition));
 
-        int targetIndex = -1;
-        for (int i = 0; i < list.size(); i++) {
-            if (list.get(i).getWidget().id == widget.id) {
-                targetIndex = i;
-                break;
-            }
-        }
-        if (targetIndex == -1) return;
+        addMoveItem(menu, host, 1, 0, R.string.move_left, R.drawable.ic_move_left);
+        addMoveItem(menu, host, -1, 0, R.string.move_right, R.drawable.ic_move_right);
+        addMoveItem(menu, host, 0, 1, R.string.move_up, R.drawable.ic_move_up);
+        addMoveItem(menu, host, 0, -1, R.string.move_down, R.drawable.ic_move_down);
 
-        WidgetContainer wc = list.get(targetIndex);
-        int swapIndex = targetIndex + direction;
+        menu.show(activity, host, PopupMenu.PIVOT_CENTER_HORIZONTAL, true);
+    }
 
-        if (swapIndex >= 0 && swapIndex < list.size()) {
-            WidgetContainer swapWc = list.get(swapIndex);
-            if (swapWc.getSize() == WidgetSize.SMALL && swapWc.getOriginRow() == wc.getOriginRow()) {
-                Widget swapWidget = swapWc.getWidget();
-                int tempPos = widget.position;
-                widget.position = swapWidget.position;
-                swapWidget.position = tempPos;
+    /**
+     * @param columns 1 to move the widget to the left, -1 to move it to the right
+     * @param rows    1 to move the widget up, -1 to move it down
+     */
+    private void addMoveItem(PopupMenu menu, AppWidgetHostView host,
+                             int columns, int rows, int label, int icon) {
+        WidgetContainer container = (WidgetContainer) host.getParent();
+        List<WidgetContainer> order = getOrderAfterMove(container, columns, rows);
 
-                widgetStore.edit()
-                        .putString(String.valueOf(widget.id), widget.serialize())
-                        .putString(String.valueOf(swapWidget.id), swapWidget.serialize())
-                        .apply();
-
-                grid.reorder();
-            }
+        if (order != null) {
+            menu.add(new PopupMenu.Item(getResources().getString(label),
+                    AppCompatResources.getDrawable(activity, icon),
+                    view -> applyOrder(order)));
         }
     }
 
-    private void moveWidgetUpDown(Widget widget, int direction) {
-        List<WidgetContainer> list = new ArrayList<>();
-        for (int i = 0; i < grid.getChildCount(); i++) {
-            list.add((WidgetContainer) grid.getChildAt(i));
-        }
-        list.sort(Comparator.comparingInt(WidgetContainer::getPosition));
+    /**
+     * @return the widgets in their new order or {@code null} if there is nothing to swap with
+     */
+    @Nullable
+    private List<WidgetContainer> getOrderAfterMove(WidgetContainer container, int columns, int rows) {
+        List<List<WidgetContainer>> bands = getBands();
+        int bandIndex = 0;
 
-        int targetIndex = -1;
-        for (int i = 0; i < list.size(); i++) {
-            if (list.get(i).getWidget().id == widget.id) {
-                targetIndex = i;
-                break;
+        while (bandIndex < bands.size() && !bands.get(bandIndex).contains(container)) {
+            bandIndex++;
+        }
+
+        if (bandIndex == bands.size()) {
+            return null;
+        }
+
+        WidgetContainer neighbor = getNeighbor(bands.get(bandIndex), container, columns, rows);
+
+        if (neighbor != null) {
+            List<WidgetContainer> order = flatten(bands);
+            Collections.swap(order, order.indexOf(container), order.indexOf(neighbor));
+
+            return order;
+        }
+
+        int targetIndex = bandIndex + rows;
+
+        if (rows == 0 || targetIndex < 0 || targetIndex >= bands.size()) {
+            return null;
+        }
+
+        Collections.swap(bands, bandIndex, targetIndex);
+
+        return flatten(bands);
+    }
+
+    /**
+     * Groups the widgets into bands that can be swapped without tearing apart widgets
+     * that are next to each other, starting at the bottom of the page.
+     */
+    private List<List<WidgetContainer>> getBands() {
+        List<WidgetContainer> containers = new ArrayList<>();
+
+        for (int index = 0; index < grid.getChildCount(); index++) {
+            containers.add((WidgetContainer) grid.getChildAt(index));
+        }
+
+        containers.sort(Comparator.comparingInt(WidgetContainer::getOriginRow));
+
+        List<List<WidgetContainer>> bands = new ArrayList<>();
+        int bandEnd = 0;
+
+        for (WidgetContainer container : containers) {
+            if (bands.isEmpty() || container.getOriginRow() >= bandEnd) {
+                bands.add(new ArrayList<>());
+            }
+
+            bands.get(bands.size() - 1).add(container);
+            bandEnd = Math.max(bandEnd, container.getOriginRow() + container.getSpanHeight());
+        }
+
+        for (List<WidgetContainer> band : bands) {
+            band.sort(Comparator.comparingInt(WidgetContainer::getPosition));
+        }
+
+        return bands;
+    }
+
+    private static List<WidgetContainer> flatten(List<List<WidgetContainer>> bands) {
+        List<WidgetContainer> result = new ArrayList<>();
+
+        for (List<WidgetContainer> band : bands) {
+            result.addAll(band);
+        }
+
+        return result;
+    }
+
+    @Nullable
+    private static WidgetContainer getNeighbor(List<WidgetContainer> band, WidgetContainer container,
+                                               int columns, int rows) {
+        WidgetContainer result = null;
+        int resultDistance = Integer.MAX_VALUE;
+
+        for (WidgetContainer other : band) {
+            boolean sharesRow = other.getOriginRow() < container.getOriginRow() + container.getSpanHeight() &&
+                    container.getOriginRow() < other.getOriginRow() + other.getSpanHeight();
+            boolean sharesColumn = other.getOriginColumn() < container.getOriginColumn() + container.getSpanWidth() &&
+                    container.getOriginColumn() < other.getOriginColumn() + other.getSpanWidth();
+
+            int distance = columns != 0 ?
+                    (other.getOriginColumn() - container.getOriginColumn()) * columns :
+                    (other.getOriginRow() - container.getOriginRow()) * rows;
+
+            if ((columns != 0 ? sharesRow : sharesColumn) && distance > 0 && distance < resultDistance) {
+                result = other;
+                resultDistance = distance;
             }
         }
-        if (targetIndex == -1) return;
 
-        int chunkStart = targetIndex;
-        int chunkEnd = targetIndex;
+        return result;
+    }
 
-        WidgetContainer wc = list.get(targetIndex);
-        if (wc.getSize() == WidgetSize.SMALL) {
-            int row = wc.getOriginRow();
-            while (chunkStart > 0) {
-                WidgetContainer prev = list.get(chunkStart - 1);
-                if (prev.getSize() == WidgetSize.SMALL && prev.getOriginRow() == row) {
-                    chunkStart--;
-                } else {
-                    break;
-                }
-            }
-            while (chunkEnd < list.size() - 1) {
-                WidgetContainer next = list.get(chunkEnd + 1);
-                if (next.getSize() == WidgetSize.SMALL && next.getOriginRow() == row) {
-                    chunkEnd++;
-                } else {
-                    break;
-                }
-            }
-        }
-
-        int swapStart = -1;
-        int swapEnd = -1;
-
-        if (direction == -1) { // UP
-            if (chunkStart == 0) return;
-            swapEnd = chunkStart - 1;
-            swapStart = swapEnd;
-            WidgetContainer prevWc = list.get(swapEnd);
-            if (prevWc.getSize() == WidgetSize.SMALL) {
-                int row = prevWc.getOriginRow();
-                while (swapStart > 0) {
-                    WidgetContainer p = list.get(swapStart - 1);
-                    if (p.getSize() == WidgetSize.SMALL && p.getOriginRow() == row) {
-                        swapStart--;
-                    } else {
-                        break;
-                    }
-                }
-            }
-        } else { // DOWN
-            if (chunkEnd == list.size() - 1) return;
-            swapStart = chunkEnd + 1;
-            swapEnd = swapStart;
-            WidgetContainer nextWc = list.get(swapStart);
-            if (nextWc.getSize() == WidgetSize.SMALL) {
-                int row = nextWc.getOriginRow();
-                while (swapEnd < list.size() - 1) {
-                    WidgetContainer n = list.get(swapEnd + 1);
-                    if (n.getSize() == WidgetSize.SMALL && n.getOriginRow() == row) {
-                        swapEnd++;
-                    } else {
-                        break;
-                    }
-                }
-            }
-        }
-
-        int rangeStart = Math.min(chunkStart, swapStart);
-        int rangeEnd = Math.max(chunkEnd, swapEnd);
-
-        List<Integer> positions = new ArrayList<>();
-        for (int i = rangeStart; i <= rangeEnd; i++) {
-            positions.add(list.get(i).getPosition());
-        }
-
-        List<WidgetContainer> newOrder = new ArrayList<>();
-        if (direction == -1) {
-            for (int i = chunkStart; i <= chunkEnd; i++) newOrder.add(list.get(i));
-            for (int i = swapStart; i <= swapEnd; i++) newOrder.add(list.get(i));
-        } else {
-            for (int i = swapStart; i <= swapEnd; i++) newOrder.add(list.get(i));
-            for (int i = chunkStart; i <= chunkEnd; i++) newOrder.add(list.get(i));
-        }
-
+    private void applyOrder(List<WidgetContainer> order) {
         SharedPreferences.Editor editor = widgetStore.edit();
-        for (int i = 0; i < newOrder.size(); i++) {
-            Widget w = newOrder.get(i).getWidget();
-            w.position = positions.get(i);
-            editor.putString(String.valueOf(w.id), w.serialize());
-        }
-        editor.apply();
 
+        for (int index = 0; index < order.size(); index++) {
+            Widget widget = order.get(index).getWidget();
+
+            widget.position = index;
+            editor.putString(String.valueOf(widget.id), widget.serialize());
+        }
+
+        editor.apply();
         grid.reorder();
     }
 
     private void deleteWidget(AppWidgetHostView host) {
+        stopResize();
+
         String identifier = String.valueOf(host.getAppWidgetId());
 
         if (widgetStore.contains(identifier)) {
@@ -771,6 +853,7 @@ public class WidgetsDialog extends SheetDialogFragment {
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
 
+        stopResize();
         updatePlaceholderVisibility(placeholder.getVisibility());
     }
 
@@ -787,6 +870,7 @@ public class WidgetsDialog extends SheetDialogFragment {
     public void onStop() {
         scroller.scrollTo(0, 0);
         cancelUnlock();
+        stopResize();
 
         if (host != null) {
             try {

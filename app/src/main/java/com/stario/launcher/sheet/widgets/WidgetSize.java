@@ -17,14 +17,17 @@
 
 package com.stario.launcher.sheet.widgets;
 
-public enum WidgetSize {
-    SMALL(1, 1),
-    MEDIUM(2, 1),
-    LARGE(2, 2),
-    XLARGE(2, 3);
+/**
+ * The fixed sizes of previous versions in grid cells. Only used to migrate stored widgets.
+ */
+enum WidgetSize {
+    SMALL(4, 4),
+    MEDIUM(8, 4),
+    LARGE(8, 8),
+    XLARGE(8, 12);
 
-    public final int width;
-    public final int height;
+    final int width;
+    final int height;
 
     WidgetSize(int width, int height) {
         this.width = width;

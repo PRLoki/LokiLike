@@ -19,6 +19,7 @@ package com.stario.launcher.ui.widgets;
 
 import android.content.Context;
 import android.util.AttributeSet;
+import android.view.MotionEvent;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -27,6 +28,9 @@ import androidx.annotation.Nullable;
 import com.stario.launcher.ui.common.scrollers.BottomNestedScrollView;
 
 public class WidgetScroller extends BottomNestedScrollView {
+    private TouchDownListener touchDownListener;
+    private boolean ignoreGesture;
+
     public WidgetScroller(@NonNull Context context) {
         super(context);
     }
@@ -42,5 +46,25 @@ public class WidgetScroller extends BottomNestedScrollView {
     @Override
     public boolean onNestedFling(@NonNull View target, float velocityX, float velocityY, boolean consumed) {
         return super.onNestedFling(target, velocityX, -velocityY, consumed);
+    }
+
+    public void setTouchDownListener(@Nullable TouchDownListener listener) {
+        this.touchDownListener = listener;
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+            ignoreGesture = touchDownListener != null && touchDownListener.onTouchDown(event);
+        }
+
+        return ignoreGesture || super.dispatchTouchEvent(event);
+    }
+
+    public interface TouchDownListener {
+        /**
+         * @return {@code true} to ignore the whole gesture
+         */
+        boolean onTouchDown(MotionEvent event);
     }
 }

@@ -32,60 +32,35 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.stario.launcher.R;
-import com.stario.launcher.sheet.widgets.WidgetSize;
-import com.stario.launcher.sheet.widgets.dialog.WidgetsDialog;
 import com.stario.launcher.themes.ThemedActivity;
 import com.stario.launcher.ui.Measurements;
 import com.stario.launcher.ui.icons.AdaptiveIconView;
 import com.stario.launcher.ui.widgets.RoundedWidgetHost;
 import com.stario.launcher.utils.Casing;
 import com.stario.launcher.utils.Utils;
-import com.stario.launcher.ui.utils.animation.Animation;
 
 public class WidgetItemAdapter extends RecyclerView.Adapter<WidgetItemAdapter.ViewHolder> {
     private static final String TAG = "WidgetItemAdapter";
     private final WidgetListAdapter.WidgetGroupEntry entry;
     private final WidgetConfigurator.Request requestListener;
     private final ThemedActivity activity;
-    private ViewHolder targetHolder;
 
     public WidgetItemAdapter(ThemedActivity activity, WidgetListAdapter.WidgetGroupEntry entry,
                              WidgetConfigurator.Request requestListener) {
         this.requestListener = requestListener;
         this.activity = activity;
         this.entry = entry;
-        this.targetHolder = null;
-    }
-
-    void reset() {
-        if (targetHolder != null) {
-            targetHolder.preview.animate().alpha(1)
-                    .setDuration(Animation.SHORT.getDuration());
-            targetHolder.options.setVisibility(View.INVISIBLE);
-
-            targetHolder = null;
-        }
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
         private final ConstraintLayout preview;
         private final TextView label;
-        private final View options;
-        private final View small;
-        private final View medium;
-        private final View large;
-        private final View xlarge;
 
         public ViewHolder(View itemView) {
             super(itemView);
 
             preview = itemView.findViewById(R.id.preview);
             label = itemView.findViewById(R.id.label);
-            options = itemView.findViewById(R.id.options);
-            small = itemView.findViewById(R.id.small);
-            medium = itemView.findViewById(R.id.medium);
-            large = itemView.findViewById(R.id.large);
-            xlarge = itemView.findViewById(R.id.xlarge);
         }
     }
 
@@ -107,75 +82,10 @@ public class WidgetItemAdapter extends RecyclerView.Adapter<WidgetItemAdapter.Vi
                     info.loadLabel(activity.getPackageManager())));
 
             holder.itemView.setOnClickListener(view -> {
-                if (holder.options.getVisibility() != View.VISIBLE) {
-                    holder.preview.animate().alpha(0.3f)
-                            .setDuration(Animation.SHORT.getDuration());
-
-                    holder.options.setVisibility(View.VISIBLE);
-
-                    holder.small.setOnClickListener(v -> {
-                        if (requestListener != null) {
-                            requestListener.requestAddition(info, WidgetSize.SMALL);
-                        }
-                    });
-
-                    holder.medium.setOnClickListener(v -> {
-                        if (requestListener != null) {
-                            requestListener.requestAddition(info, WidgetSize.MEDIUM);
-                        }
-                    });
-
-                    holder.large.setOnClickListener(v -> {
-                        if (requestListener != null) {
-                            requestListener.requestAddition(info, WidgetSize.LARGE);
-                        }
-                    });
-
-                    holder.xlarge.setOnClickListener(v -> {
-                        if (requestListener != null) {
-                            requestListener.requestAddition(info, WidgetSize.XLARGE);
-                        }
-                    });
-
-                    if (!holder.equals(targetHolder)) {
-                        reset();
-                    }
-
-                    targetHolder = holder;
-                } else {
-                    holder.preview.animate().alpha(1)
-                            .setDuration(Animation.SHORT.getDuration());
-
-                    holder.options.setVisibility(View.INVISIBLE);
+                if (requestListener != null) {
+                    requestListener.requestAddition(info);
                 }
             });
-
-            holder.small.setVisibility(View.VISIBLE);
-            holder.medium.setVisibility(View.VISIBLE);
-            holder.large.setVisibility(View.VISIBLE);
-            holder.xlarge.setVisibility(View.VISIBLE);
-
-            if (Utils.isMinimumSDK(Build.VERSION_CODES.S) &&
-                    info.targetCellHeight > 0 &&
-                    info.targetCellWidth > 0) {
-                if (info.targetCellHeight > 3) {
-                    holder.small.setVisibility(View.GONE);
-                    holder.medium.setVisibility(View.GONE);
-                }
-
-                if (info.targetCellWidth > 3) {
-                    holder.small.setVisibility(View.GONE);
-                }
-            }
-
-            if (info.minHeight > WidgetsDialog.getWidgetCellSize()) {
-                holder.small.setVisibility(View.GONE);
-                holder.medium.setVisibility(View.GONE);
-            }
-
-            if (info.minWidth > WidgetsDialog.getWidgetCellSize()) {
-                holder.small.setVisibility(View.GONE);
-            }
 
             ConstraintLayout.LayoutParams params = new ConstraintLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT);

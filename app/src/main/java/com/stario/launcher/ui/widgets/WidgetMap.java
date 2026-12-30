@@ -19,8 +19,6 @@ package com.stario.launcher.ui.widgets;
 
 import androidx.annotation.Nullable;
 
-import com.stario.launcher.sheet.widgets.WidgetSize;
-
 import java.util.HashSet;
 import java.util.Set;
 
@@ -38,15 +36,15 @@ public class WidgetMap {
         this.columns = columns;
     }
 
-    void add(Cell origin, WidgetSize size) {
-        for (int row = origin.row; row < origin.row + size.height; row++) {
-            for (int column = origin.column; column < origin.column + size.width; column++) {
+    void add(Cell origin, int width, int height) {
+        for (int row = origin.row; row < origin.row + height; row++) {
+            for (int column = origin.column; column < origin.column + width; column++) {
                 set.add(new Cell(row, column));
             }
         }
     }
 
-    Cell getAvailableOrigin(WidgetSize size) {
+    Cell getAvailableOrigin(int width, int height) {
         int column = 0;
         int row = 0;
 
@@ -61,19 +59,19 @@ public class WidgetMap {
                 column = 0;
                 row++;
             }
-        } while (!checkFreeSpace(testedCell, size));
+        } while (!checkFreeSpace(testedCell, width, height));
 
         return testedCell;
     }
 
 
-    boolean checkFreeSpace(Cell origin, WidgetSize size) {
-        if (origin.column + size.width > columns) {
+    boolean checkFreeSpace(Cell origin, int width, int height) {
+        if (origin.column + width > columns) {
             return false;
         }
 
-        for (int row = origin.row; row < origin.row + size.height; row++) {
-            for (int column = origin.column; column < origin.column + size.width; column++) {
+        for (int row = origin.row; row < origin.row + height; row++) {
+            for (int column = origin.column; column < origin.column + width; column++) {
                 if (set.contains(new Cell(row, column))) {
                     return false;
                 }

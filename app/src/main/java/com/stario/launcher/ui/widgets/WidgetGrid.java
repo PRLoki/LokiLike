@@ -40,6 +40,9 @@ import com.stario.launcher.utils.objects.ObservableObject;
 import java.util.PriorityQueue;
 
 public class WidgetGrid extends GridLayout {
+    public static final int MIN_COLUMNS = 8;
+
+    private static final int CELLS_PER_BLOCK = MIN_COLUMNS / 2;
     private static final String TAG = "com.stario.WidgetGrid";
 
     private Runnable onDispatchDrawReorderRunnable;
@@ -65,7 +68,7 @@ public class WidgetGrid extends GridLayout {
     }
 
     private void init() {
-        this.map = new WidgetMap(2);
+        this.map = new WidgetMap(MIN_COLUMNS);
         this.onDispatchDrawReorderRunnable = null;
         this.columnCount = new ObservableObject<>(0,
                 object -> {
@@ -114,7 +117,8 @@ public class WidgetGrid extends GridLayout {
         LayoutSizeObserver.attach(this, LayoutSizeObserver.WIDTH, new LayoutSizeObserver.OnChange() {
             @Override
             public void onChange(View view, int watchFlags, Rect rect) {
-                columnCount.updateObject(Math.max(2, (rect.width() / Measurements.dpToPx(160) / 2) * 2));
+                columnCount.updateObject(CELLS_PER_BLOCK *
+                        Math.max(2, (rect.width() / Measurements.dpToPx(160) / 2) * 2));
             }
         });
     }
@@ -157,15 +161,21 @@ public class WidgetGrid extends GridLayout {
         }
     }
 
+    public int getColumns() {
+        return Math.max(MIN_COLUMNS, columnCount.getObject());
+    }
+
     int getCellSize() {
-        return getMeasuredWidth() / columnCount.getObject();
+        return getMeasuredWidth() / getColumns();
     }
 
     public void attach(AppWidgetHostView host, Widget widget) {
-        WidgetMap.Cell cell = map.getAvailableOrigin(widget.size);
+        // Wider than the grid if it was resized in landscape
+        int width = Math.min(widget.width, getColumns());
+        WidgetMap.Cell cell = map.getAvailableOrigin(width, widget.height);
 
         super.addView(new WidgetContainer(getContext(), host, widget, cell));
-        map.add(cell, widget.size);
+        map.add(cell, width, widget.height);
     }
 
     public void reorder() {
@@ -181,11 +191,12 @@ public class WidgetGrid extends GridLayout {
             WidgetContainer container = containers.poll();
 
             if (container != null) {
-                WidgetMap.Cell cell = map.getAvailableOrigin(container.getSize());
+                WidgetMap.Cell cell = map.getAvailableOrigin(
+                        container.getSpanWidth(), container.getSpanHeight());
 
                 container.updateOrigin(cell);
 
-                map.add(cell, container.getSize());
+                map.add(cell, container.getSpanWidth(), container.getSpanHeight());
             }
         }
     }
@@ -203,6 +214,6 @@ public class WidgetGrid extends GridLayout {
     }
 
     public int computeCellSize() {
-        return getWidth() / columnCount.getObject();
+        return getWidth() / getColumns();
     }
 }

@@ -24,8 +24,15 @@ import com.google.gson.annotations.SerializedName;
 import com.stario.launcher.utils.Utils;
 
 public class Widget implements Comparable<Widget> {
+    // Only present in data stored by previous versions
     @SerializedName("size")
-    public WidgetSize size;
+    private WidgetSize legacySize;
+
+    @SerializedName("width")
+    public int width; // in grid cells
+
+    @SerializedName("height")
+    public int height; // in grid cells
 
     @SerializedName("id")
     public final int id;
@@ -33,17 +40,25 @@ public class Widget implements Comparable<Widget> {
     @SerializedName("position")
     public int position; // up-down
 
-    public Widget(int id, int position, WidgetSize size) {
+    public Widget(int id, int position, int width, int height) {
         this.id = id;
         this.position = position;
-        this.size = size;
+        this.width = width;
+        this.height = height;
     }
 
     public static Widget deserialize(String data) {
         try {
             Widget holder = Utils.getGsonInstance().fromJson(data, Widget.class);
 
-            if (holder.size == null || holder.id == -1 || holder.position == -1) {
+            if (holder.legacySize != null) {
+                holder.width = holder.legacySize.width;
+                holder.height = holder.legacySize.height;
+                holder.legacySize = null;
+            }
+
+            if (holder.width <= 0 || holder.height <= 0 ||
+                    holder.id == -1 || holder.position == -1) {
                 return null;
             }
 

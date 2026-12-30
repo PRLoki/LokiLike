@@ -135,10 +135,6 @@ public class WidgetListAdapter extends RecyclerView.Adapter<WidgetListAdapter.Vi
 
     private void reset() {
         if (targetHolder != null) {
-            if (targetHolder.adapter != null) {
-                targetHolder.adapter.reset();
-            }
-
             targetHolder.widgets.setVisibility(View.GONE);
 
             targetHolder = null;
