@@ -16,7 +16,6 @@
   -->
 
 <resources>
-    <string name="unavailable">無法使用</string>
     <string name="default_text">預設</string>
     <string name="about">關於</string>
     <string name="remove">移除</string>
@@ -57,18 +56,10 @@
     <string name="lock_gesture">雙擊鎖定</string>
     <string name="legacy_lock_animation">舊版鎖定動畫</string>
     <string name="imperial_units">英制單位</string>
-    <string name="weather_forecast">天氣預報</string>
-    <string name="weather_location">位置</string>
-    <string name="app_starter">應用程式啟動器</string>
-    <string name="weather_app">應用程式</string>
-    <string name="weather_app_builtin">內建天氣</string>
-    <string name="location_ip_based">IP 地理位置 (概略)</string>
-    <string name="precise_location">當前位置 (精確)</string>
     <string name="search_shortcut">搜尋捷徑</string>
     <string name="clock">時鐘</string>
     <string name="seconds_as_number">秒數以數字顯示</string>
     <string name="background">背景</string>
-    <string name="weather">天氣</string>
     <string name="lock">鎖定</string>
 
     <string name="default_position">預設位置</string>
@@ -84,7 +75,6 @@
     <string name="read_notifications">讀取通知</string>
     <string name="notifications_access">LokiLike 需要通知存取權限才能使用此功能。</string>
 
-    <string name="location_reasoning">請從系統設定中允許位置存取。</string>
 
     <string name="use_accessibility">使用輔助功能</string>
     <string name="accessibility_notice">LokiLike 需要輔助功能權限才能使用此功能。</string>
@@ -177,48 +167,6 @@
 
     <string name="done">完成</string>
 
-    <string name="clear_sky">晴朗</string>
-    <string name="cloudy">多雲</string>
-    <string name="fair">晴</string>
-    <string name="fog">霧</string>
-    <string name="heavy_rain">大雨</string>
-    <string name="heavy_rain_and_thunder">大雷雨</string>
-    <string name="heavy_rain_showers">大陣雨</string>
-    <string name="heavy_rain_showers_and_thunder">大雷陣雨</string>
-    <string name="heavy_sleet">強雨夾雪</string>
-    <string name="heavy_sleet_and_thunder">強雷雨夾雪</string>
-    <string name="heavy_sleet_showers">強陣雨夾雪</string>
-    <string name="heavy_sleet_showers_and_thunder">強雷陣雨夾雪</string>
-    <string name="heavy_snow">大雪</string>
-    <string name="heavy_snow_and_thunder">大雪伴雷</string>
-    <string name="heavy_snow_showers">強陣雪</string>
-    <string name="heavy_snow_showers_and_thunder">強雷陣雪</string>
-    <string name="light_rain">小雨</string>
-    <string name="light_rain_and_thunder">小雷雨</string>
-    <string name="light_rain_showers">小陣雨</string>
-    <string name="light_rain_showers_and_thunder">小雷陣雨</string>
-    <string name="light_sleet">輕度雨夾雪</string>
-    <string name="light_sleet_and_thunder">輕度雷雨夾雪</string>
-    <string name="light_sleet_showers">輕度陣雨夾雪</string>
-    <string name="light_snow">小雪</string>
-    <string name="light_snow_and_thunder">小雪伴雷</string>
-    <string name="light_snow_showers">輕度陣雪</string>
-    <string name="light_sleet_showers_and_thunder">輕度雷陣雨夾雪</string>
-    <string name="light_snow_showers_and_thunder">輕度雷陣雪</string>
-    <string name="partly_cloudy">部份多雲</string>
-    <string name="rain">降雨</string>
-    <string name="rain_and_thunder">雷雨</string>
-    <string name="rain_showers">陣雨</string>
-    <string name="rain_showers_and_thunder">雷陣雨</string>
-    <string name="sleet">雨夾雪</string>
-    <string name="sleet_and_thunder">雷雨夾雪</string>
-    <string name="sleet_showers">陣雨夾雪</string>
-    <string name="sleet_showers_and_thunder">雷陣雨夾雪</string>
-    <string name="snow">雪</string>
-    <string name="snow_and_thunder">雪伴雷</string>
-    <string name="snow_showers">陣雪</string>
-    <string name="snow_showers_and_thunder">雷陣雪</string>
-    <string name="weather_source">來源：met.no</string>
 
     <string name="accessibility_service_description">此服務唯一的目的是在主螢幕上啟用鎖定手勢。它不會收集或與任何第三方共享數據。</string>
 </resources>

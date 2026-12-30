@@ -16,7 +16,6 @@
   -->
 
 <resources>
-    <string name="unavailable">Inte tillgänglig</string>
     <string name="default_text">Standard</string>
     <string name="about">Info</string>
     <string name="remove">Ta bort</string>
@@ -57,18 +56,10 @@
     <string name="lock_gesture">Dubbeltryck för att låsa</string>
     <string name="legacy_lock_animation">Gammal låsanimering</string>
     <string name="imperial_units">Imperialenheter</string>
-    <string name="weather_forecast">Väderprognos</string>
-    <string name="weather_location">Plats</string>
-    <string name="app_starter">App-startare</string>
-    <string name="weather_app">App</string>
-    <string name="weather_app_builtin">Inbyggt väder</string>
-    <string name="location_ip_based">IP-geolokaliserad (ungefärlig)</string>
-    <string name="precise_location">Nuvarande plats (exakt)</string>
     <string name="search_shortcut">Sökgenväg</string>
     <string name="clock">Klocka</string>
     <string name="seconds_as_number">Sekunder som siffra</string>
     <string name="background">Bakgrund</string>
-    <string name="weather">Väder</string>
     <string name="lock">lås</string>
 
     <string name="default_position">Standardposition</string>
@@ -84,7 +75,6 @@
     <string name="read_notifications">Läs aviseringar</string>
     <string name="notifications_access">LokiLike behöver åtkomst till aviseringar för att denna funktion ska fungera.</string>
 
-    <string name="location_reasoning">Tillåt platsåtkomst från systeminställningarna.</string>
 
     <string name="use_accessibility">Använd tillgänglighetstjänster</string>
     <string name="accessibility_notice">LokiLike behöver åtkomst till tillgänglighetstjänster för att denna funktion ska fungera.</string>
@@ -177,48 +167,6 @@
 
     <string name="done">Klar</string>
 
-    <string name="clear_sky">Klart</string>
-    <string name="cloudy">Mulet</string>
-    <string name="fair">Klart</string>
-    <string name="fog">Dimma</string>
-    <string name="heavy_rain">Kraftigt regn</string>
-    <string name="heavy_rain_and_thunder">Kraftigt regn och åska</string>
-    <string name="heavy_rain_showers">Kraftiga regnskurar</string>
-    <string name="heavy_rain_showers_and_thunder">Kraftiga regnskurar och åska</string>
-    <string name="heavy_sleet">Kraftigt småspik</string>
-    <string name="heavy_sleet_and_thunder">Kraftigt småspik och åska</string>
-    <string name="heavy_sleet_showers">Kraftiga skurar med småspik</string>
-    <string name="heavy_sleet_showers_and_thunder">Kraftiga skurar med småspik och åska</string>
-    <string name="heavy_snow">Kraftigt snöfall</string>
-    <string name="heavy_snow_and_thunder">Kraftigt snöfall och åska</string>
-    <string name="heavy_snow_showers">Kraftiga snöbyar</string>
-    <string name="heavy_snow_showers_and_thunder">Kraftiga snöbyar och åska</string>
-    <string name="light_rain">Lätt regn</string>
-    <string name="light_rain_and_thunder">Lätt regn och åska</string>
-    <string name="light_rain_showers">Lätta regnskurar</string>
-    <string name="light_rain_showers_and_thunder">Lätta regnskurar och åska</string>
-    <string name="light_sleet">Lätt småspik</string>
-    <string name="light_sleet_and_thunder">Lätt småspik och åska</string>
-    <string name="light_sleet_showers">Lätta skurar med småspik</string>
-    <string name="light_snow">Lätt snöfall</string>
-    <string name="light_snow_and_thunder">Lätt snöfall och åska</string>
-    <string name="light_snow_showers">Lätta snöbyar</string>
-    <string name="light_sleet_showers_and_thunder">Lätta skurar med småspik och åska</string>
-    <string name="light_snow_showers_and_thunder">Lätta snöbyar och åska</string>
-    <string name="partly_cloudy">Växlande molnighet</string>
-    <string name="rain">Regn</string>
-    <string name="rain_and_thunder">Regn och åska</string>
-    <string name="rain_showers">Regnskurar</string>
-    <string name="rain_showers_and_thunder">Regnskurar och åska</string>
-    <string name="sleet">Småspik</string>
-    <string name="sleet_and_thunder">Småspik och åska</string>
-    <string name="sleet_showers">Skurar med småspik</string>
-    <string name="sleet_showers_and_thunder">Skurar med småspik och åska</string>
-    <string name="snow">Snö</string>
-    <string name="snow_and_thunder">Snöfall och åska</string>
-    <string name="snow_showers">Snöbyar</string>
-    <string name="snow_showers_and_thunder">Snöbyar och åska</string>
-    <string name="weather_source">Källa: met.no</string>
 
     <string name="accessibility_service_description">Tjänstens enda syfte är att möjliggöra låsskärmsgesten på hemskärmen. Den samlar inte in eller delar data med någon tredje part.</string>
 </resources>

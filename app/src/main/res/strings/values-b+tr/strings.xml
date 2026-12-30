@@ -16,7 +16,6 @@
   -->
 
 <resources>
-    <string name="unavailable">Kullanılamıyor</string>
     <string name="default_text">Varsayılan</string>
     <string name="about">Bilgi</string>
     <string name="remove">Kaldır</string>
@@ -57,18 +56,10 @@
     <string name="lock_gesture">Kilitlemek için çift dokunun</string>
     <string name="legacy_lock_animation">Eski kilit animasyonu</string>
     <string name="imperial_units">İngiliz ölçü birimleri</string>
-    <string name="weather_forecast">Hava tahmini</string>
-    <string name="weather_location">Konum</string>
-    <string name="app_starter">Uygulama başlatıcı</string>
-    <string name="weather_app">Uygulama</string>
-    <string name="weather_app_builtin">Dahili hava durumu</string>
-    <string name="location_ip_based">IP Coğrafi Konum (Yaklaşık)</string>
-    <string name="precise_location">Mevcut Konum (Tam)</string>
     <string name="search_shortcut">Arama kısayolu</string>
     <string name="clock">Saat</string>
     <string name="seconds_as_number">Saniyeler sayı olarak</string>
     <string name="background">Arka plan</string>
-    <string name="weather">Hava Durumu</string>
     <string name="lock">kilit</string>
 
     <string name="default_position">Varsayılan konum</string>
@@ -84,7 +75,6 @@
     <string name="read_notifications">Bildirimleri oku</string>
     <string name="notifications_access">Bu özelliğin çalışması için LokiLike\'nun bildirimlere erişmesi gerekir.</string>
 
-    <string name="location_reasoning">Sistem ayarlarından konum erişimine izin verin.</string>
 
     <string name="use_accessibility">Erişilebilirliği kullan</string>
     <string name="accessibility_notice">Bu özelliğin çalışması için LokiLike\'nun erişilebilirlik hizmetlerine erişmesi gerekir.</string>
@@ -177,48 +167,6 @@
 
     <string name="done">Bitti</string>
 
-    <string name="clear_sky">Açık</string>
-    <string name="cloudy">Bulutlu</string>
-    <string name="fair">Açık</string>
-    <string name="fog">Sis</string>
-    <string name="heavy_rain">Şiddetli yağmur</string>
-    <string name="heavy_rain_and_thunder">Şiddetli yağmur ve gök gürültüsü</string>
-    <string name="heavy_rain_showers">Şiddetli sağanak yağış</string>
-    <string name="heavy_rain_showers_and_thunder">Şiddetli sağanak yağış ve gök gürültüsü</string>
-    <string name="heavy_sleet">Şiddetli sulu kar</string>
-    <string name="heavy_sleet_and_thunder">Şiddetli sulu kar ve gök gürültüsü</string>
-    <string name="heavy_sleet_showers">Şiddetli sulu kar sağanağı</string>
-    <string name="heavy_sleet_showers_and_thunder">Şiddetli sulu kar sağanağı ve gök gürültüsü</string>
-    <string name="heavy_snow">Yoğun kar yağışı</string>
-    <string name="heavy_snow_and_thunder">Yoğun kar yağışı ve gök gürültüsü</string>
-    <string name="heavy_snow_showers">Yoğun kar sağanağı</string>
-    <string name="heavy_snow_showers_and_thunder">Yoğun kar sağanağı ve gök gürültüsü</string>
-    <string name="light_rain">Hafif yağmur</string>
-    <string name="light_rain_and_thunder">Hafif yağmur ve gök gürültüsü</string>
-    <string name="light_rain_showers">Hafif sağanak yağış</string>
-    <string name="light_rain_showers_and_thunder">Hafif sağanak yağış ve gök gürültüsü</string>
-    <string name="light_sleet">Hafif sulu kar</string>
-    <string name="light_sleet_and_thunder">Hafif sulu kar ve gök gürültüsü</string>
-    <string name="light_sleet_showers">Hafif sulu kar sağanağı</string>
-    <string name="light_snow">Hafif kar yağışı</string>
-    <string name="light_snow_and_thunder">Hafif kar yağışı ve gök gürültüsü</string>
-    <string name="light_snow_showers">Hafif kar sağanağı</string>
-    <string name="light_sleet_showers_and_thunder">Hafif sulu kar sağanağı ve gök gürültüsü</string>
-    <string name="light_snow_showers_and_thunder">Hafif kar sağanağı ve gök gürültüsü</string>
-    <string name="partly_cloudy">Parçalı bulutlu</string>
-    <string name="rain">Yağmur</string>
-    <string name="rain_and_thunder">Yağmur ve gök gürültüsü</string>
-    <string name="rain_showers">Sağanak yağış</string>
-    <string name="rain_showers_and_thunder">Gök gürültülü sağanak yağış</string>
-    <string name="sleet">Sulu kar</string>
-    <string name="sleet_and_thunder">Sulu kar ve gök gürültüsü</string>
-    <string name="sleet_showers">Sulu kar sağanağı</string>
-    <string name="sleet_showers_and_thunder">Sulu kar sağanağı ve gök gürültüsü</string>
-    <string name="snow">Kar</string>
-    <string name="snow_and_thunder">Kar yağışı ve gök gürültüsü</string>
-    <string name="snow_showers">Kar sağanağı</string>
-    <string name="snow_showers_and_thunder">Kar sağanağı ve gök gürültüsü</string>
-    <string name="weather_source">Kaynak: met.no</string>
 
     <string name="accessibility_service_description">Hizmetin tek amacı, ana ekranda ekran kilitleme hareketini etkinleştirmektir. Herhangi bir veriyi toplamaz veya üçüncü taraflarla paylaşmaz.</string>
 </resources>

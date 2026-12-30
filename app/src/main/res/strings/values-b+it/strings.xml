@@ -16,7 +16,6 @@
   -->
 
 <resources>
-    <string name="unavailable">Non disponibile</string>
     <string name="default_text">Predefinito</string>
     <string name="about">Informazioni</string>
     <string name="remove">Rimuovi</string>
@@ -57,18 +56,10 @@
     <string name="lock_gesture">Doppio tocco per bloccare</string>
     <string name="legacy_lock_animation">Animazione di blocco classica</string>
     <string name="imperial_units">Unità imperiali</string>
-    <string name="weather_forecast">Previsioni meteo</string>
-    <string name="weather_location">Posizione</string>
-    <string name="app_starter">Avviatore di app</string>
-    <string name="weather_app">App</string>
-    <string name="weather_app_builtin">Meteo integrata</string>
-    <string name="location_ip_based">Geolocalizzazione IP (Approssimativa)</string>
-    <string name="precise_location">Posizione attuale (Esatta)</string>
     <string name="search_shortcut">Scorciatoia di ricerca</string>
     <string name="clock">Orologio</string>
     <string name="seconds_as_number">Secondi come numero</string>
     <string name="background">Sfondo</string>
-    <string name="weather">Meteo</string>
     <string name="lock">blocca</string>
 
     <string name="default_position">Posizione predefinita</string>
@@ -84,7 +75,6 @@
     <string name="read_notifications">Leggi notifiche</string>
     <string name="notifications_access">LokiLike richiede l’accesso alle notifiche per funzionare.</string>
 
-    <string name="location_reasoning">Consenti l’accesso alla posizione nelle impostazioni di sistema.</string>
 
     <string name="use_accessibility">Usa accessibilità</string>
     <string name="accessibility_notice">LokiLike richiede l’accesso ai servizi di accessibilità per funzionare.</string>
@@ -177,48 +167,6 @@
 
     <string name="done">Fatto</string>
 
-    <string name="clear_sky">Sereno</string>
-    <string name="cloudy">Nuvoloso</string>
-    <string name="fair">Bello</string>
-    <string name="fog">Nebbia</string>
-    <string name="heavy_rain">Pioggia forte</string>
-    <string name="heavy_rain_and_thunder">Pioggia forte e tuoni</string>
-    <string name="heavy_rain_showers">Rovescio forte</string>
-    <string name="heavy_rain_showers_and_thunder">Rovescio forte e tuoni</string>
-    <string name="heavy_sleet">Nevischio forte</string>
-    <string name="heavy_sleet_and_thunder">Nevischio forte e tuoni</string>
-    <string name="heavy_sleet_showers">Rovesci di nevischio forti</string>
-    <string name="heavy_sleet_showers_and_thunder">Rovesci di nevischio forti e tuoni</string>
-    <string name="heavy_snow">Neve forte</string>
-    <string name="heavy_snow_and_thunder">Neve forte e tuoni</string>
-    <string name="heavy_snow_showers">Rovesci di neve forti</string>
-    <string name="heavy_snow_showers_and_thunder">Rovesci di neve forti e tuoni</string>
-    <string name="light_rain">Pioggia leggera</string>
-    <string name="light_rain_and_thunder">Pioggia leggera e tuoni</string>
-    <string name="light_rain_showers">Rovescio leggero</string>
-    <string name="light_rain_showers_and_thunder">Rovescio leggero e tuoni</string>
-    <string name="light_sleet">Nevischio leggero</string>
-    <string name="light_sleet_and_thunder">Nevischio leggero e tuoni</string>
-    <string name="light_sleet_showers">Rovesci di nevischio leggeri</string>
-    <string name="light_snow">Neve leggera</string>
-    <string name="light_snow_and_thunder">Neve leggera e tuoni</string>
-    <string name="light_snow_showers">Rovesci di neve leggeri</string>
-    <string name="light_sleet_showers_and_thunder">Rovesci di nevischio leggeri e tuoni</string>
-    <string name="light_snow_showers_and_thunder">Rovesci di neve leggeri e tuoni</string>
-    <string name="partly_cloudy">Parzialmente nuvoloso</string>
-    <string name="rain">Pioggia</string>
-    <string name="rain_and_thunder">Pioggia e tuoni</string>
-    <string name="rain_showers">Rovesci</string>
-    <string name="rain_showers_and_thunder">Rovesci e tuoni</string>
-    <string name="sleet">Nevischio</string>
-    <string name="sleet_and_thunder">Nevischio e tuoni</string>
-    <string name="sleet_showers">Rovesci di nevischio</string>
-    <string name="sleet_showers_and_thunder">Rovesci di nevischio e tuoni</string>
-    <string name="snow">Neve</string>
-    <string name="snow_and_thunder">Neve e tuoni</string>
-    <string name="snow_showers">Rovesci di neve</string>
-    <string name="snow_showers_and_thunder">Rovesci di neve e tuoni</string>
-    <string name="weather_source">Fonte: met.no</string>
 
     <string name="accessibility_service_description">Questo servizio ha il solo scopo di abilitare la gesture di blocco dello schermo nella home. Non raccoglie né condivide dati con terze parti.</string>
 </resources>

@@ -168,7 +168,6 @@ dependencies {
     implementation 'dev.rikka.tools.refine:runtime:4.4.0'
     implementation 'com.github.ChickenHook:RestrictionBypass:c59bd6a680'
 
-    implementation 'com.luckycatlabs:SunriseSunsetCalculator:1.2'
     implementation('com.github.sisyphsu:dateparser:1.0.11') {
         exclude group: 'org.projectlombok'
     }

@@ -16,7 +16,6 @@
   -->
 
 <resources>
-    <string name="unavailable">Niet beschikbaar</string>
     <string name="default_text">Standaard</string>
     <string name="about">Info</string>
     <string name="remove">Verwijderen</string>
@@ -57,18 +56,10 @@
     <string name="lock_gesture">Dubbeltik om te vergrendelen</string>
     <string name="legacy_lock_animation">Klassieke vergrendelanimatie</string>
     <string name="imperial_units">Imperiale eenheden</string>
-    <string name="weather_forecast">Weersverwachting</string>
-    <string name="weather_location">Locatie</string>
-    <string name="app_starter">App-starter</string>
-    <string name="weather_app">App</string>
-    <string name="weather_app_builtin">Ingebouwd weer</string>
-    <string name="location_ip_based">IP-geolocatie (Bij benadering)</string>
-    <string name="precise_location">Huidige locatie (Exact)</string>
     <string name="search_shortcut">Zoeksnelkoppeling</string>
     <string name="clock">Klok</string>
     <string name="seconds_as_number">Seconden als getal</string>
     <string name="background">Achtergrond</string>
-    <string name="weather">Weer</string>
     <string name="lock">vergrendelen</string>
 
     <string name="default_position">Standaardpositie</string>
@@ -84,7 +75,6 @@
     <string name="read_notifications">Meldingen lezen</string>
     <string name="notifications_access">LokiLike heeft toegang tot meldingen nodig om deze functie te laten werken.</string>
 
-    <string name="location_reasoning">Sta locatietoegang toe in de systeeminstellingen.</string>
 
     <string name="use_accessibility">Toegankelijkheid gebruiken</string>
     <string name="accessibility_notice">LokiLike heeft toegang tot toegankelijkheidsservices nodig om deze functie te laten werken.</string>
@@ -177,48 +167,6 @@
 
     <string name="done">Gereed</string>
 
-    <string name="clear_sky">Helder</string>
-    <string name="cloudy">Bewolkt</string>
-    <string name="fair">Licht bewolkt</string>
-    <string name="fog">Mist</string>
-    <string name="heavy_rain">Zware regen</string>
-    <string name="heavy_rain_and_thunder">Zware regen en onweer</string>
-    <string name="heavy_rain_showers">Zware regenbuien</string>
-    <string name="heavy_rain_showers_and_thunder">Zware regenbuien en onweer</string>
-    <string name="heavy_sleet">Zware natte sneeuw</string>
-    <string name="heavy_sleet_and_thunder">Zware natte sneeuw en onweer</string>
-    <string name="heavy_sleet_showers">Zware natte sneeuwbuien</string>
-    <string name="heavy_sleet_showers_and_thunder">Zware natte sneeuwbuien en onweer</string>
-    <string name="heavy_snow">Zware sneeuwval</string>
-    <string name="heavy_snow_and_thunder">Zware sneeuwval en onweer</string>
-    <string name="heavy_snow_showers">Zware sneeuwbuien</string>
-    <string name="heavy_snow_showers_and_thunder">Zware sneeuwbuien en onweer</string>
-    <string name="light_rain">Lichte regen</string>
-    <string name="light_rain_and_thunder">Lichte regen en onweer</string>
-    <string name="light_rain_showers">Lichte regenbuien</string>
-    <string name="light_rain_showers_and_thunder">Lichte regenbuien en onweer</string>
-    <string name="light_sleet">Lichte natte sneeuw</string>
-    <string name="light_sleet_and_thunder">Lichte natte sneeuw en onweer</string>
-    <string name="light_sleet_showers">Lichte natte sneeuwbuien</string>
-    <string name="light_snow">Lichte sneeuwval</string>
-    <string name="light_snow_and_thunder">Lichte sneeuwval en onweer</string>
-    <string name="light_snow_showers">Lichte sneeuwbuien</string>
-    <string name="light_sleet_showers_and_thunder">Lichte natte sneeuwbuien en onweer</string>
-    <string name="light_snow_showers_and_thunder">Lichte sneeuwbuien en onweer</string>
-    <string name="partly_cloudy">Gedeeltelijk bewolkt</string>
-    <string name="rain">Regen</string>
-    <string name="rain_and_thunder">Regen en onweer</string>
-    <string name="rain_showers">Regenbuien</string>
-    <string name="rain_showers_and_thunder">Regenbuien en onweer</string>
-    <string name="sleet">Natte sneeuw</string>
-    <string name="sleet_and_thunder">Natte sneeuw en onweer</string>
-    <string name="sleet_showers">Natte sneeuwbuien</string>
-    <string name="sleet_showers_and_thunder">Natte sneeuwbuien en onweer</string>
-    <string name="snow">Sneeuw</string>
-    <string name="snow_and_thunder">Sneeuw en onweer</string>
-    <string name="snow_showers">Sneeuwbuien</string>
-    <string name="snow_showers_and_thunder">Sneeuwbuien en onweer</string>
-    <string name="weather_source">Bron: met.no</string>
 
     <string name="accessibility_service_description">De service heeft als enig doel het inschakelen van het vergrendelgebaar op het startscherm. Er worden geen gegevens verzameld of gedeeld met derden.</string>
 </resources>

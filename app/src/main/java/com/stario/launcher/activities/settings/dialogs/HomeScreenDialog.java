@@ -17,12 +17,15 @@
 
 package com.stario.launcher.activities.settings.dialogs;
 
-import android.Manifest;
 import android.annotation.SuppressLint;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
+import android.net.Uri;
+import android.provider.Settings;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -43,10 +46,11 @@ import com.stario.launcher.Stario;
 import com.stario.launcher.activities.launcher.widgets.ClockWidget;
 import com.stario.launcher.activities.launcher.widgets.SearchWidget;
 import com.stario.launcher.activities.launcher.widgets.glance.extensions.media.Media;
+import com.stario.launcher.activities.launcher.widgets.glance.extensions.weather.BreezyWeather;
 import com.stario.launcher.activities.launcher.widgets.glance.extensions.weather.Weather;
+import com.stario.launcher.activities.launcher.widgets.glance.extensions.weather.WeatherApp;
 import com.stario.launcher.activities.launcher.widgets.pins.PinnedCategory;
 import com.stario.launcher.activities.settings.dialogs.app.AppPickerDialog;
-import com.stario.launcher.activities.settings.dialogs.location.LocationDialog;
 import com.stario.launcher.activities.settings.dialogs.pin.PinnedCategoryDialog;
 import com.stario.launcher.apps.CategoryManager;
 import com.stario.launcher.preferences.Entry;
@@ -232,6 +236,21 @@ public class HomeScreenDialog extends ActionDialog {
     }
 
     private void initWeatherSection() {
+        root.findViewById(R.id.weather_info).setOnClickListener(new View.OnClickListener() {
+            private boolean showing = false;
+
+            @Override
+            public void onClick(View view) {
+                if (!showing) {
+                    WeatherInfoDialog dialog = new WeatherInfoDialog(activity);
+
+                    dialog.setOnDismissListener(d -> showing = false);
+                    dialog.show();
+                    showing = true;
+                }
+            }
+        });
+
         // Weather
         setupSwitch(root.findViewById(R.id.weather), root.findViewById(R.id.weather_container),
                 weatherPrefs.getBoolean(Weather.FORECAST_KEY, true),
@@ -240,56 +259,14 @@ public class HomeScreenDialog extends ActionDialog {
                             .putBoolean(Weather.FORECAST_KEY, checked)
                             .apply();
 
-                    //noinspection deprecation
-                    LocalBroadcastManager.getInstance(activity)
-                            .sendBroadcastSync(new Intent(Weather.ACTION_REQUEST_UPDATE));
+                    requestWeatherUpdate();
                 });
 
-        // Location
-        TextView locationName = root.findViewById(R.id.location_name);
-        locationName.setText(getLocationString());
+        // App
+        TextView appName = root.findViewById(R.id.weather_app_name);
+        updateWeatherAppName(appName);
 
-        root.findViewById(R.id.location).setOnClickListener(new View.OnClickListener() {
-            private LocationDialog dialog;
-            private boolean showing = false;
-
-            @Override
-            public void onClick(View view) {
-                if (dialog == null) {
-                    dialog = new LocationDialog(activity);
-
-                    dialog.setOnLocationUpdateListener(() ->
-                            locationName.setText(getLocationString()));
-                    dialog.setOnDismissListener(dialog -> showing = false);
-                }
-
-                if (!showing) {
-                    dialog.show();
-                    showing = true;
-                }
-            }
-        });
-
-        // App starter
-        View weatherAppContainer = root.findViewById(R.id.weather_app_container);
-        TextView weatherAppName = root.findViewById(R.id.weather_app_name);
-
-        boolean appStarterEnabled = weatherPrefs.getBoolean(
-                Weather.APP_STARTER_ENABLED_KEY, false);
-
-        weatherAppContainer.setVisibility(appStarterEnabled ? View.VISIBLE : View.GONE);
-        updateWeatherAppName(weatherAppName);
-
-        setupSwitch(root.findViewById(R.id.app_starter), root.findViewById(R.id.app_starter_container),
-                appStarterEnabled, (button, checked) -> {
-                    weatherPrefs.edit()
-                            .putBoolean(Weather.APP_STARTER_ENABLED_KEY, checked)
-                            .apply();
-
-                    weatherAppContainer.setVisibility(checked ? View.VISIBLE : View.GONE);
-                });
-
-        weatherAppContainer.setOnClickListener(v -> {
+        root.findViewById(R.id.weather_app_container).setOnClickListener(v -> {
             AppPickerDialog dialog = new AppPickerDialog(activity);
 
             dialog.setOnAppSelectedListener(packageName -> {
@@ -301,34 +278,79 @@ public class HomeScreenDialog extends ActionDialog {
                             .apply();
                 }
 
-                updateWeatherAppName(weatherAppName);
+                updateWeatherAppName(appName);
+                updateWeatherAccess();
+                requestWeatherUpdate();
             });
 
             dialog.show();
         });
 
-        setupSwitch(root.findViewById(R.id.imperial_weather), root.findViewById(R.id.imperial_weather_container),
-                weatherPrefs.getBoolean(Weather.IMPERIAL_KEY, Utils.isSystemUsingImperial(activity)),
-                (button, checked) ->
-                        weatherPrefs.edit()
-                                .putBoolean(Weather.IMPERIAL_KEY, checked)
-                                .apply());
+        // Access to the data of Breezy Weather
+        updateWeatherAccess();
+
+        root.findViewById(R.id.weather_access_container).setOnClickListener(v -> {
+            if (BreezyWeather.isAccessible(activity)) {
+                openAppInfo();
+
+                return;
+            }
+
+            activity.requestPermissions(new String[]{BreezyWeather.PERMISSION}, results -> {
+                updateWeatherAccess();
+                requestWeatherUpdate();
+
+                if (!BreezyWeather.isAccessible(activity)) {
+                    openAppInfo();
+                }
+            });
+        });
+    }
+
+    private void requestWeatherUpdate() {
+        //noinspection deprecation
+        LocalBroadcastManager.getInstance(activity)
+                .sendBroadcastSync(new Intent(Weather.ACTION_REQUEST_UPDATE));
+    }
+
+    private void updateWeatherAccess() {
+        boolean isBreezy = BreezyWeather.PACKAGE.equals(WeatherApp.resolve(activity, weatherPrefs));
+
+        root.findViewById(R.id.weather_access_container)
+                .setVisibility(isBreezy ? View.VISIBLE : View.GONE);
+        ((TextView) root.findViewById(R.id.weather_access_state))
+                .setText(BreezyWeather.isAccessible(activity) ?
+                        R.string.weather_access_granted : R.string.weather_access_denied);
+    }
+
+    private void openAppInfo() {
+        try {
+            activity.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.fromParts("package", activity.getPackageName(), null)));
+        } catch (ActivityNotFoundException exception) {
+            Log.e("HomeScreenDialog", "openAppInfo: ", exception);
+        }
     }
 
     private void updateWeatherAppName(TextView view) {
-        String packageName = weatherPrefs.getString(Weather.EXTERNAL_APP_KEY, null);
+        String packageName = WeatherApp.resolve(activity, weatherPrefs);
 
-        if (packageName == null || packageName.isEmpty()) {
-            view.setText(R.string.weather_app_builtin);
+        if (packageName == null) {
+            view.setText(R.string.weather_app_none);
             return;
         }
 
         try {
-            view.setText(activity.getPackageManager()
+            String label = activity.getPackageManager()
                     .getApplicationLabel(activity.getPackageManager()
-                            .getApplicationInfo(packageName, 0)));
+                            .getApplicationInfo(packageName, 0)).toString();
+            boolean isSelected = packageName.equals(
+                    weatherPrefs.getString(Weather.EXTERNAL_APP_KEY, null));
+
+            view.setText(isSelected ? label :
+                    resources.getString(R.string.weather_app_detected, label));
         } catch (PackageManager.NameNotFoundException exception) {
-            view.setText(R.string.weather_app_builtin);
+            view.setText(R.string.weather_app_none);
         }
     }
 
@@ -364,6 +386,7 @@ public class HomeScreenDialog extends ActionDialog {
 
         checkNotificationPermission();
         checkAccessibilityPermission();
+        updateWeatherAccess();
 
         scroller.scrollTo(0, 0);
     }
@@ -416,18 +439,6 @@ public class HomeScreenDialog extends ActionDialog {
         } else {
             pinnedCategoryName.setVisibility(View.GONE);
         }
-    }
-
-    private String getLocationString() {
-        String location = weatherPrefs.getString(Weather.LOCATION_NAME,
-                resources.getString(R.string.location_ip_based));
-
-        if (activity.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                && weatherPrefs.getBoolean(Weather.PRECISE_LOCATION, false)) {
-            location = resources.getString(R.string.precise_location);
-        }
-
-        return location;
     }
 
     // Permission Dialogs

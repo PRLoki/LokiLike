@@ -25,6 +25,7 @@
         android:layout_height="match_parent" />
 
     <LinearLayout
+        android:id="@+id/weather_content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
@@ -35,7 +36,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:scaleType="centerInside" />
+            android:scaleType="fitCenter" />
 
         <TextView
             android:id="@+id/temperature"
@@ -46,5 +47,12 @@
             android:textSize="14sp" />
 
     </LinearLayout>
+
+    <com.stario.launcher.ui.icons.AdaptiveIconView
+        android:id="@+id/app_icon"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:layout_gravity="center"
+        android:visibility="gone" />
 
 </FrameLayout>

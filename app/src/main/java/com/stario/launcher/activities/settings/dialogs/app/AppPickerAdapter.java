@@ -52,7 +52,7 @@ public class AppPickerAdapter extends RecyclerView.Adapter<AppPickerAdapter.View
         PackageManager packageManager = activity.getPackageManager();
 
         entries.add(new AppEntry(
-                activity.getString(R.string.weather_app_builtin),
+                activity.getString(R.string.weather_app_automatic),
                 "",
                 AppCompatResources.getDrawable(activity, R.drawable.ic_weather)));
 

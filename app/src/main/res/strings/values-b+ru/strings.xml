@@ -16,7 +16,6 @@
   -->
 
 <resources>
-    <string name="unavailable">Недоступно</string>
     <string name="default_text">По умолчанию</string>
     <string name="about">Инфо</string>
     <string name="remove">Удалить</string>
@@ -57,18 +56,10 @@
     <string name="lock_gesture">Двойное касание для блокировки</string>
     <string name="legacy_lock_animation">Устаревшая анимация блокировки</string>
     <string name="imperial_units">Имперские единицы</string>
-    <string name="weather_forecast">Прогноз погоды</string>
-    <string name="weather_location">Местоположение</string>
-    <string name="app_starter">Запуск приложений</string>
-    <string name="weather_app">Приложение</string>
-    <string name="weather_app_builtin">Встроенный прогноз погоды</string>
-    <string name="location_ip_based">IP-геолокация (приблизительно)</string>
-    <string name="precise_location">Текущее местоположение (точно)</string>
     <string name="search_shortcut">Ярлык поиска</string>
     <string name="clock">Часы</string>
     <string name="seconds_as_number">Секунды числом</string>
     <string name="background">Фон</string>
-    <string name="weather">Погода</string>
     <string name="lock">заблокировать</string>
 
     <string name="default_position">Позиция по умолчанию</string>
@@ -84,7 +75,6 @@
     <string name="read_notifications">Чтение уведомлений</string>
     <string name="notifications_access">Для работы этой функции LokiLike требуется доступ к уведомлениям.</string>
 
-    <string name="location_reasoning">Разрешите доступ к местоположению в системных настройках.</string>
 
     <string name="use_accessibility">Использовать специальные возможности</string>
     <string name="accessibility_notice">Для работы этой функции LokiLike требуется доступ к службам специальных возможностей.</string>
@@ -181,48 +171,6 @@
 
     <string name="done">Готово</string>
 
-    <string name="clear_sky">Ясно</string>
-    <string name="cloudy">Облачно</string>
-    <string name="fair">Ясно</string>
-    <string name="fog">Туман</string>
-    <string name="heavy_rain">Сильный дождь</string>
-    <string name="heavy_rain_and_thunder">Сильный дождь с грозой</string>
-    <string name="heavy_rain_showers">Сильный ливень</string>
-    <string name="heavy_rain_showers_and_thunder">Сильный ливень с грозой</string>
-    <string name="heavy_sleet">Сильный мокрый снег</string>
-    <string name="heavy_sleet_and_thunder">Сильный мокрый снег с грозой</string>
-    <string name="heavy_sleet_showers">Сильный ливень с мокрым снегом</string>
-    <string name="heavy_sleet_showers_and_thunder">Сильный ливень с мокрым снегом и грозой</string>
-    <string name="heavy_snow">Сильный снегопад</string>
-    <string name="heavy_snow_and_thunder">Сильный снегопад с грозой</string>
-    <string name="heavy_snow_showers">Сильные заряды снега</string>
-    <string name="heavy_snow_showers_and_thunder">Сильные заряды снега с грозой</string>
-    <string name="light_rain">Небольшой дождь</string>
-    <string name="light_rain_and_thunder">Небольшой дождь с грозой</string>
-    <string name="light_rain_showers">Небольшой ливень</string>
-    <string name="light_rain_showers_and_thunder">Небольшой ливень с грозой</string>
-    <string name="light_sleet">Небольшой мокрый снег</string>
-    <string name="light_sleet_and_thunder">Небольшой мокрый снег с грозой</string>
-    <string name="light_sleet_showers">Небольшой ливень с мокрым снегом</string>
-    <string name="light_snow">Небольшой снег</string>
-    <string name="light_snow_and_thunder">Небольшой снег с грозой</string>
-    <string name="light_snow_showers">Небольшие заряды снега</string>
-    <string name="light_sleet_showers_and_thunder">Небольшой ливень с мокрым снегом и грозой</string>
-    <string name="light_snow_showers_and_thunder">Небольшие заряды снега с грозой</string>
-    <string name="partly_cloudy">Переменная облачность</string>
-    <string name="rain">Дождь</string>
-    <string name="rain_and_thunder">Дождь с грозой</string>
-    <string name="rain_showers">Ливень</string>
-    <string name="rain_showers_and_thunder">Ливень с грозой</string>
-    <string name="sleet">Мокрый снег</string>
-    <string name="sleet_and_thunder">Мокрый снег с грозой</string>
-    <string name="sleet_showers">Ливень с мокрым снегом</string>
-    <string name="sleet_showers_and_thunder">Ливень с мокрым снегом и грозой</string>
-    <string name="snow">Снег</string>
-    <string name="snow_and_thunder">Снегопад с грозой</string>
-    <string name="snow_showers">Заряды снега</string>
-    <string name="snow_showers_and_thunder">Заряды снега с грозой</string>
-    <string name="weather_source">Источник: met.no</string>
 
     <string name="accessibility_service_description">Служба предназначена исключительно для включения жеста блокировки экрана на главном экране. Она не собирает и не передает данные третьим лицам.</string>
 </resources>

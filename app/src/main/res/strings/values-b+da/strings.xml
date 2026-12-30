@@ -16,7 +16,6 @@
   -->
 
 <resources>
-    <string name="unavailable">Utilgængelig</string>
     <string name="default_text">Standard</string>
     <string name="about">Info</string>
     <string name="remove">Fjern</string>
@@ -57,18 +56,10 @@
     <string name="lock_gesture">Dobbelttryk for at låse</string>
     <string name="legacy_lock_animation">Gammeldags låseanimation</string>
     <string name="imperial_units"> britiske enheder</string>
-    <string name="weather_forecast">Vejrudsigt</string>
-    <string name="weather_location">Lokation</string>
-    <string name="app_starter">App-start</string>
-    <string name="weather_app">App</string>
-    <string name="weather_app_builtin">Indbygget vejr</string>
-    <string name="location_ip_based">IP Geolokalisering (Anslået)</string>
-    <string name="precise_location">Nuværende lokation (Præcis)</string>
     <string name="search_shortcut">Søgegenvej</string>
     <string name="clock">Ur</string>
     <string name="seconds_as_number">Sekunder som tal</string>
     <string name="background">Baggrund</string>
-    <string name="weather">Vejr</string>
     <string name="lock">lås</string>
 
     <string name="default_position">Standardposition</string>
@@ -84,7 +75,6 @@
     <string name="read_notifications">Læs notifikationer</string>
     <string name="notifications_access">LokiLike skal have adgang til notifikationer for at denne funktion kan virke.</string>
 
-    <string name="location_reasoning">Tillad adgang til lokation i systemindstillingerne.</string>
 
     <string name="use_accessibility">Brug tilgængelighed</string>
     <string name="accessibility_notice">LokiLike skal have adgang til tilgængelighedstjenester for at denne funktion kan virke.</string>
@@ -177,48 +167,6 @@
 
     <string name="done">Færdig</string>
 
-    <string name="clear_sky">Klart vejr</string>
-    <string name="cloudy">Skyet</string>
-    <string name="fair">Nogen sol</string>
-    <string name="fog">Tåge</string>
-    <string name="heavy_rain">Kraftig regn</string>
-    <string name="heavy_rain_and_thunder">Kraftig regn og torden</string>
-    <string name="heavy_rain_showers">Kraftige regnbyger</string>
-    <string name="heavy_rain_showers_and_thunder">Kraftige regnbyger og torden</string>
-    <string name="heavy_sleet">Kraftig slud</string>
-    <string name="heavy_sleet_and_thunder">Kraftig slud og torden</string>
-    <string name="heavy_sleet_showers">Kraftige sludbyger</string>
-    <string name="heavy_sleet_showers_and_thunder">Kraftige sludbyger og torden</string>
-    <string name="heavy_snow">Kraftig sne</string>
-    <string name="heavy_snow_and_thunder">Kraftig sne og torden</string>
-    <string name="heavy_snow_showers">Kraftige snebyger</string>
-    <string name="heavy_snow_showers_and_thunder">Kraftige snebyger og torden</string>
-    <string name="light_rain">Let regn</string>
-    <string name="light_rain_and_thunder">Let regn og torden</string>
-    <string name="light_rain_showers">Lette regnbyger</string>
-    <string name="light_rain_showers_and_thunder">Lette regnbyger og torden</string>
-    <string name="light_sleet">Let slud</string>
-    <string name="light_sleet_and_thunder">Let slud og torden</string>
-    <string name="light_sleet_showers">Lette sludbyger</string>
-    <string name="light_snow">Let sne</string>
-    <string name="light_snow_and_thunder">Let sne og torden</string>
-    <string name="light_snow_showers">Lette snebyger</string>
-    <string name="light_sleet_showers_and_thunder">Lette sludbyger og torden</string>
-    <string name="light_snow_showers_and_thunder">Lette snebyger og torden</string>
-    <string name="partly_cloudy">Delvist skyet</string>
-    <string name="rain">Regn</string>
-    <string name="rain_and_thunder">Regn og torden</string>
-    <string name="rain_showers">Regnbyger</string>
-    <string name="rain_showers_and_thunder">Regnbyger og torden</string>
-    <string name="sleet">Slud</string>
-    <string name="sleet_and_thunder">Slud og torden</string>
-    <string name="sleet_showers">Sludbyger</string>
-    <string name="sleet_showers_and_thunder">Sludbyger og torden</string>
-    <string name="snow">Sne</string>
-    <string name="snow_and_thunder">Sne og torden</string>
-    <string name="snow_showers">Snebyger</string>
-    <string name="snow_showers_and_thunder">Snebyger og torden</string>
-    <string name="weather_source">Kilde: met.no</string>
 
     <string name="accessibility_service_description">Denne tjeneste har udelukkende til formål at muliggøre låseskærms-bevægelser på startskærmen. Den indsamler eller deler ikke data med nogen tredjepart.</string>
 </resources>

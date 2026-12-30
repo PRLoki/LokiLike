@@ -63,10 +63,8 @@ public final class LocalSearch {
             {R.string.background, R.id.home},
             {R.string.imperial_units, R.id.home},
             {R.string.seconds_as_number, R.id.home},
-            {R.string.weather_forecast, R.id.home},
-            {R.string.weather_location, R.id.home},
-            {R.string.app_starter, R.id.home},
-            {R.string.weather_app, R.id.home},
+            {R.string.weather_section, R.id.home},
+            {R.string.weather_tap_action, R.id.home},
             {R.string.lock, R.id.home},
             {R.string.lock_gesture, R.id.home},
             {R.string.legacy_lock_animation, R.id.home}

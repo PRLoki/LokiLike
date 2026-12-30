@@ -47,8 +47,6 @@ public class LicensesRecyclerAdapter extends RecyclerView.Adapter<LicensesRecycl
             {"RSS Parser", "Marco Gomiero", "Apache 2.0"},
             {"Smart Tab Layout", "ogaclejapan", "Apache 2.0"},
             {"Squiggly Slider", "Saket Narayan", "Apache 2.0"},
-            {"Sunrise Sunset Calculator", "Mike Reedell", "Apache 2.0"},
-            {"Weather Data", "MET Norway", "NLOD 2.0 and CC 4.0"},
     };
 
     private final LayoutInflater inflater;

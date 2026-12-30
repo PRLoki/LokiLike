@@ -339,16 +339,34 @@
 
                 </carbon.widget.LinearLayout>
 
-                <TextView
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginBottom="10dp"
-                    android:fontFamily="@font/dm_sans_regular"
-                    android:paddingTop="40dp"
-                    android:text="@string/weather"
-                    android:textColor="?attr/colorSecondary"
-                    android:textSize="16sp" />
+                    android:layout_marginStart="10dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="26dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/dm_sans_regular"
+                        android:text="@string/weather_section"
+                        android:textColor="?attr/colorSecondary"
+                        android:textSize="16sp" />
+
+                    <ImageButton
+                        android:id="@+id/weather_info"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/weather_info"
+                        android:padding="14dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_info"
+                        app:tint="?attr/colorSecondary" />
+
+                </LinearLayout>
 
                 <carbon.widget.LinearLayout
                     android:layout_width="match_parent"
@@ -378,98 +396,11 @@
                             android:letterSpacing="-0.03"
                             android:paddingStart="8dp"
                             android:paddingEnd="8dp"
-                            android:text="@string/weather_forecast"
+                            android:text="@string/weather_show"
                             android:textColor="?attr/colorOnSurface"
                             android:textSize="20sp" />
 
                     </carbon.widget.RelativeLayout>
-
-                    <carbon.widget.LinearLayout
-                        android:id="@+id/location"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/ripple"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="15dp"
-                        android:paddingTop="7dp"
-                        android:paddingEnd="15dp"
-                        android:paddingBottom="7dp"
-                        android:transitionGroup="true"
-                        app:carbon_cornerRadius="5dp">
-
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_location" />
-
-                        <Space
-                            android:layout_width="10dp"
-                            android:layout_height="0px" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/dm_sans_medium"
-                                android:letterSpacing="-0.03"
-                                android:paddingTop="10dp"
-                                android:text="@string/weather_location"
-                                android:textColor="?attr/colorOnSurface"
-                                android:textSize="20sp" />
-
-                            <TextView
-                                android:id="@+id/location_name"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/dm_sans_regular"
-                                android:paddingBottom="10dp"
-                                android:textColor="?attr/colorOnSurface"
-                                android:textSize="16sp" />
-
-                        </LinearLayout>
-
-                    </carbon.widget.LinearLayout>
-
-                    <carbon.widget.RelativeLayout
-                        android:id="@+id/app_starter_container"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/ripple"
-                        android:padding="7dp"
-                        app:carbon_cornerRadius="5dp">
-
-                        <com.google.android.material.materialswitch.MaterialSwitch
-                            android:id="@+id/app_starter"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:clickable="false"
-                            android:drawableStart="@drawable/ic_weather"
-                            android:drawablePadding="10dp"
-                            android:fontFamily="@font/dm_sans_medium"
-                            android:letterSpacing="-0.03"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
-                            android:text="@string/app_starter"
-                            android:textColor="?attr/colorOnSurface"
-                            android:textSize="20sp" />
-
-                    </carbon.widget.RelativeLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/dm_sans_regular"
-                        android:paddingStart="15dp"
-                        android:paddingEnd="15dp"
-                        android:paddingBottom="7dp"
-                        android:text="@string/app_starter_hint"
-                        android:textColor="?attr/colorSecondary"
-                        android:textSize="14sp" />
 
                     <carbon.widget.LinearLayout
                         android:id="@+id/weather_app_container"
@@ -505,7 +436,7 @@
                                 android:fontFamily="@font/dm_sans_medium"
                                 android:letterSpacing="-0.03"
                                 android:paddingTop="10dp"
-                                android:text="@string/weather_app"
+                                android:text="@string/weather_tap_action"
                                 android:textColor="?attr/colorOnSurface"
                                 android:textSize="20sp" />
 
@@ -522,30 +453,68 @@
 
                     </carbon.widget.LinearLayout>
 
-                    <carbon.widget.RelativeLayout
-                        android:id="@+id/imperial_weather_container"
+                    <carbon.widget.LinearLayout
+                        android:id="@+id/weather_access_container"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/ripple"
-                        android:padding="7dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="15dp"
+                        android:paddingTop="7dp"
+                        android:paddingEnd="15dp"
+                        android:paddingBottom="7dp"
+                        android:transitionGroup="true"
                         app:carbon_cornerRadius="5dp">
 
-                        <com.google.android.material.materialswitch.MaterialSwitch
-                            android:id="@+id/imperial_weather"
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_weather" />
+
+                        <Space
+                            android:layout_width="10dp"
+                            android:layout_height="0px" />
+
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:clickable="false"
-                            android:drawableStart="@drawable/ic_ruler"
-                            android:drawablePadding="10dp"
-                            android:fontFamily="@font/dm_sans_medium"
-                            android:letterSpacing="-0.03"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
-                            android:text="@string/imperial_units"
-                            android:textColor="?attr/colorOnSurface"
-                            android:textSize="20sp" />
+                            android:orientation="vertical">
 
-                    </carbon.widget.RelativeLayout>
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/dm_sans_medium"
+                                android:letterSpacing="-0.03"
+                                android:paddingTop="10dp"
+                                android:text="@string/weather_access"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="20sp" />
+
+                            <TextView
+                                android:id="@+id/weather_access_state"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/dm_sans_regular"
+                                android:paddingBottom="10dp"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="16sp" />
+
+                        </LinearLayout>
+
+                    </carbon.widget.LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/dm_sans_regular"
+                        android:paddingStart="15dp"
+                        android:paddingTop="7dp"
+                        android:paddingEnd="15dp"
+                        android:paddingBottom="7dp"
+                        android:text="@string/weather_hint"
+                        android:textColor="?attr/colorSecondary"
+                        android:textSize="14sp" />
 
                 </carbon.widget.LinearLayout>
 

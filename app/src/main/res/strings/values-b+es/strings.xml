@@ -16,7 +16,6 @@
   -->
 
 <resources>
-    <string name="unavailable">No disponible</string>
     <string name="default_text">Predeterminado</string>
     <string name="about">Información</string>
     <string name="remove">Eliminar</string>
@@ -57,18 +56,10 @@
     <string name="lock_gesture">Doble toque para bloquear</string>
     <string name="legacy_lock_animation">Animación de bloqueo clásica</string>
     <string name="imperial_units">Unidades imperiales</string>
-    <string name="weather_forecast">Pronóstico del tiempo</string>
-    <string name="weather_location">Ubicación</string>
-    <string name="app_starter">Iniciador de apps</string>
-    <string name="weather_app">Aplicación</string>
-    <string name="weather_app_builtin">Tiempo integrado</string>
-    <string name="location_ip_based">Geolocalización por IP (Aproximada)</string>
-    <string name="precise_location">Ubicación actual (Exacta)</string>
     <string name="search_shortcut">Atajo de búsqueda</string>
     <string name="clock">Reloj</string>
     <string name="seconds_as_number">Segundos como número</string>
     <string name="background">Fondo</string>
-    <string name="weather">Tiempo</string>
     <string name="lock">bloquear</string>
 
     <string name="default_position">Posición por defecto</string>
@@ -84,7 +75,6 @@
     <string name="read_notifications">Leer notificaciones</string>
     <string name="notifications_access">LokiLike necesita acceso a las notificaciones para que esta función funcione.</string>
 
-    <string name="location_reasoning">Permita el acceso a la ubicación en los ajustes del sistema.</string>
 
     <string name="use_accessibility">Usar accesibilidad</string>
     <string name="accessibility_notice">LokiLike necesita acceso a los servicios de accesibilidad para que esta función funcione.</string>
@@ -177,48 +167,6 @@
 
     <string name="done">Hecho</string>
 
-    <string name="clear_sky">Despejado</string>
-    <string name="cloudy">Nublado</string>
-    <string name="fair">Buen tiempo</string>
-    <string name="fog">Niebla</string>
-    <string name="heavy_rain">Lluvia intensa</string>
-    <string name="heavy_rain_and_thunder">Lluvia intensa y truenos</string>
-    <string name="heavy_rain_showers">Chubascos intensos</string>
-    <string name="heavy_rain_showers_and_thunder">Chubascos intensos y truenos</string>
-    <string name="heavy_sleet">Aguanieve intensa</string>
-    <string name="heavy_sleet_and_thunder">Aguanieve intensa y truenos</string>
-    <string name="heavy_sleet_showers">Chubascos de aguanieve intensos</string>
-    <string name="heavy_sleet_showers_and_thunder">Chubascos de aguanieve intensos y truenos</string>
-    <string name="heavy_snow">Nieve intensa</string>
-    <string name="heavy_snow_and_thunder">Nieve intensa y truenos</string>
-    <string name="heavy_snow_showers">Chubascos de nieve intensos</string>
-    <string name="heavy_snow_showers_and_thunder">Chubascos de nieve intensos y truenos</string>
-    <string name="light_rain">Lluvia ligera</string>
-    <string name="light_rain_and_thunder">Lluvia ligera y truenos</string>
-    <string name="light_rain_showers">Chubascos ligeros</string>
-    <string name="light_rain_showers_and_thunder">Chubascos ligeros y truenos</string>
-    <string name="light_sleet">Aguanieve ligera</string>
-    <string name="light_sleet_and_thunder">Aguanieve ligera y truenos</string>
-    <string name="light_sleet_showers">Chubascos de aguanieve ligeros</string>
-    <string name="light_snow">Nieve ligera</string>
-    <string name="light_snow_and_thunder">Nieve ligera y truenos</string>
-    <string name="light_snow_showers">Chubascos de nieve ligeros</string>
-    <string name="light_sleet_showers_and_thunder">Chubascos de aguanieve ligeros y truenos</string>
-    <string name="light_snow_showers_and_thunder">Chubascos de nieve ligeros y truenos</string>
-    <string name="partly_cloudy">Parcialmente nublado</string>
-    <string name="rain">Lluvia</string>
-    <string name="rain_and_thunder">Lluvia y truenos</string>
-    <string name="rain_showers">Chubascos</string>
-    <string name="rain_showers_and_thunder">Chubascos y truenos</string>
-    <string name="sleet">Aguanieve</string>
-    <string name="sleet_and_thunder">Aguanieve y truenos</string>
-    <string name="sleet_showers">Chubascos de aguanieve</string>
-    <string name="sleet_showers_and_thunder">Chubascos de aguanieve y truenos</string>
-    <string name="snow">Nieve</string>
-    <string name="snow_and_thunder">Nieve y truenos</string>
-    <string name="snow_showers">Chubascos de nieve</string>
-    <string name="snow_showers_and_thunder">Chubascos de nieve y truenos</string>
-    <string name="weather_source">Fuente: met.no</string>
 
     <string name="accessibility_service_description">Este servicio tiene el único propósito de permitir el gesto de bloqueo de pantalla en la pantalla de inicio. No recopila ni comparte datos con terceros.</string>
 </resources>

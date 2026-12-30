@@ -42,7 +42,6 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.net.URL;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
@@ -63,12 +62,6 @@ public class Utils {
 
     private static final String TAG = "com.stario.Utils";
     private static final ExecutorService executorPool = Executors.newCachedThreadPool();
-    private static final String[] IPV4_APIS = {
-            "https://checkip.amazonaws.com/",
-            "https://ipv4.icanhazip.com/",
-            "https://ipv4.seeip.org",
-            "https://api.ipify.org/"
-    };
     private static final Set<String> IMPERIAL_COUNTRIES = new HashSet<>(Arrays.asList(
             "US", // United States
             "PW", // Palau
@@ -133,14 +126,6 @@ public class Utils {
         return Build.VERSION.SDK_INT >= SDK;
     }
 
-    public static double toFahrenheit(double celsius) {
-        return (celsius * 1.8d) + 32;
-    }
-
-    public static double msToMph(double speed) {
-        return speed * 2.237d;
-    }
-
     public static UUID intToUUID(int value) {
         return UUID.nameUUIDFromBytes(ByteBuffer.allocate(Integer.SIZE / Byte.SIZE)
                 .putInt(value).array());
@@ -178,22 +163,6 @@ public class Utils {
         NetworkInfo activeNetworkInfo = connectivityManager != null ? connectivityManager.getActiveNetworkInfo() : null;
 
         return activeNetworkInfo != null && activeNetworkInfo.isConnected();
-    }
-
-    public static String getPublicIPAddress() {
-        for (String api : IPV4_APIS) {
-            try {
-                BufferedReader reader = new BufferedReader(
-                        new InputStreamReader(new URL(api).openStream(),
-                                StandardCharsets.UTF_8));
-
-                return reader.readLine();
-            } catch (Exception exception) {
-                Log.e(TAG, "getPublicIPAddress: ", exception);
-            }
-        }
-
-        return null;
     }
 
     public static String readStream(InputStream inputStream) throws IOException {

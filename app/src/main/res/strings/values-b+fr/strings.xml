@@ -16,7 +16,6 @@
   -->
 
 <resources>
-    <string name="unavailable">Indisponible</string>
     <string name="default_text">Par défaut</string>
     <string name="about">À propos</string>
     <string name="remove">Supprimer</string>
@@ -57,18 +56,10 @@
     <string name="lock_gesture">Double-clic pour verrouiller</string>
     <string name="legacy_lock_animation">Animation de verrouillage classique</string>
     <string name="imperial_units">Unités impériales</string>
-    <string name="weather_forecast">Prévisions météo</string>
-    <string name="weather_location">Lieu</string>
-    <string name="app_starter">Lanceur d\'apps</string>
-    <string name="weather_app">Application</string>
-    <string name="weather_app_builtin">Météo intégrée</string>
-    <string name="location_ip_based">Géolocalisation IP (Approximative)</string>
-    <string name="precise_location">Position actuelle (Précise)</string>
     <string name="search_shortcut">Raccourci de recherche</string>
     <string name="clock">Horloge</string>
     <string name="seconds_as_number">Secondes en chiffres</string>
     <string name="background">Arrière-plan</string>
-    <string name="weather">Météo</string>
     <string name="lock">verrouiller</string>
 
     <string name="default_position">Position par défaut</string>
@@ -84,7 +75,6 @@
     <string name="read_notifications">Lire les notifications</string>
     <string name="notifications_access">LokiLike nécessite l’accès aux notifications pour fonctionner.</string>
 
-    <string name="location_reasoning">Veuillez autoriser l’accès à la localisation dans les paramètres système.</string>
 
     <string name="use_accessibility">Utiliser l’accessibilité</string>
     <string name="accessibility_notice">LokiLike nécessite l’accès aux services d’accessibilité pour fonctionner.</string>
@@ -177,48 +167,6 @@
 
     <string name="done">Terminé</string>
 
-    <string name="clear_sky">Ciel dégagé</string>
-    <string name="cloudy">Nuageux</string>
-    <string name="fair">Beau temps</string>
-    <string name="fog">Brouillard</string>
-    <string name="heavy_rain">Pluie forte</string>
-    <string name="heavy_rain_and_thunder">Pluie forte et orages</string>
-    <string name="heavy_rain_showers">Averses fortes</string>
-    <string name="heavy_rain_showers_and_thunder">Averses fortes et orages</string>
-    <string name="heavy_sleet">Neige fondue forte</string>
-    <string name="heavy_sleet_and_thunder">Neige fondue forte et orages</string>
-    <string name="heavy_sleet_showers">Averses de neige fondue fortes</string>
-    <string name="heavy_sleet_showers_and_thunder">Averses de neige fondue fortes et orages</string>
-    <string name="heavy_snow">Neige forte</string>
-    <string name="heavy_snow_and_thunder">Neige forte et orages</string>
-    <string name="heavy_snow_showers">Averses de neige fortes</string>
-    <string name="heavy_snow_showers_and_thunder">Averses de neige fortes et orages</string>
-    <string name="light_rain">Pluie légère</string>
-    <string name="light_rain_and_thunder">Pluie légère et orages</string>
-    <string name="light_rain_showers">Averses légères</string>
-    <string name="light_rain_showers_and_thunder">Averses légères et orages</string>
-    <string name="light_sleet">Neige fondue légère</string>
-    <string name="light_sleet_and_thunder">Neige fondue légère et orages</string>
-    <string name="light_sleet_showers">Averses de neige fondue légères</string>
-    <string name="light_snow">Neige légère</string>
-    <string name="light_snow_and_thunder">Neige légère et orages</string>
-    <string name="light_snow_showers">Averses de neige légères</string>
-    <string name="light_sleet_showers_and_thunder">Averses de neige fondue légères et orages</string>
-    <string name="light_snow_showers_and_thunder">Averses de neige légères et orages</string>
-    <string name="partly_cloudy">Partiellement nuageux</string>
-    <string name="rain">Pluie</string>
-    <string name="rain_and_thunder">Pluie et orages</string>
-    <string name="rain_showers">Averses</string>
-    <string name="rain_showers_and_thunder">Averses et orages</string>
-    <string name="sleet">Neige fondue</string>
-    <string name="sleet_and_thunder">Neige fondue et orages</string>
-    <string name="sleet_showers">Averses de neige fondue</string>
-    <string name="sleet_showers_and_thunder">Averses de neige fondue et orages</string>
-    <string name="snow">Neige</string>
-    <string name="snow_and_thunder">Neige et orages</string>
-    <string name="snow_showers">Averses de neige</string>
-    <string name="snow_showers_and_thunder">Averses de neige et orages</string>
-    <string name="weather_source">Source : met.no</string>
 
     <string name="accessibility_service_description">Ce service a pour seul but de permettre le geste de verrouillage de l’écran sur l’écran d’accueil. Il ne collecte ni ne partage aucune donnée avec des tiers.</string>
 </resources>

@@ -16,7 +16,6 @@
   -->
 
 <resources>
-    <string name="unavailable">Ei saatavilla</string>
     <string name="default_text">Oletus</string>
     <string name="about">Tietoja</string>
     <string name="remove">Poista</string>
@@ -57,18 +56,10 @@
     <string name="lock_gesture">Kaksoisnapautus lukitaksesi</string>
     <string name="legacy_lock_animation">Vanha lukitusanimaatio</string>
     <string name="imperial_units">Brittiläiset yksiköt</string>
-    <string name="weather_forecast">Sääennuste</string>
-    <string name="weather_location">Sijainti</string>
-    <string name="app_starter">Sovelluksen käynnistin</string>
-    <string name="weather_app">Sovellus</string>
-    <string name="weather_app_builtin">Sisäänrakennettu sää</string>
-    <string name="location_ip_based">IP-geosijainti (arvioitu)</string>
-    <string name="precise_location">Nykyinen sijainti (tarkka)</string>
     <string name="search_shortcut">Haun pikakuvake</string>
     <string name="clock">Kello</string>
     <string name="seconds_as_number">Sekunnit numeroina</string>
     <string name="background">Tausta</string>
-    <string name="weather">Sää</string>
     <string name="lock">lukitus</string>
 
     <string name="default_position">Oletusasento</string>
@@ -84,7 +75,6 @@
     <string name="read_notifications">Lue ilmoitukset</string>
     <string name="notifications_access">LokiLike tarvitsee pääsyn ilmoituksiin, jotta tämä ominaisuus toimii.</string>
 
-    <string name="location_reasoning">Salli sijainnin käyttö järjestelmäasetuksista.</string>
 
     <string name="use_accessibility">Käytä helppokäyttöisyyttä</string>
     <string name="accessibility_notice">LokiLike tarvitsee pääsyn helppokäyttöisyyspalveluihin, jotta tämä ominaisuus toimii.</string>
@@ -176,48 +166,6 @@
 
     <string name="done">Valmis</string>
 
-    <string name="clear_sky">Selkeää</string>
-    <string name="cloudy">Pilvistä</string>
-    <string name="fair">Poutaa</string>
-    <string name="fog">Sumua</string>
-    <string name="heavy_rain">Rankkasadetta</string>
-    <string name="heavy_rain_and_thunder">Rankkasadetta ja ukkosta</string>
-    <string name="heavy_rain_showers">Voimakkaita sadekuuroja</string>
-    <string name="heavy_rain_showers_and_thunder">Voimakkaita ukkoskuuroja</string>
-    <string name="heavy_sleet">Voimakasta räntäsadetta</string>
-    <string name="heavy_sleet_and_thunder">Voimakasta räntäsadetta ja ukkosta</string>
-    <string name="heavy_sleet_showers">Voimakkaita räntäkuuroja</string>
-    <string name="heavy_sleet_showers_and_thunder">Voimakkaita räntä- ja ukkoskuuroja</string>
-    <string name="heavy_snow">Runsasta lumisadetta</string>
-    <string name="heavy_snow_and_thunder">Runsasta lumisadetta ja ukkosta</string>
-    <string name="heavy_snow_showers">Voimakkaita lumikuuroja</string>
-    <string name="heavy_snow_showers_and_thunder">Voimakkaita lumi- ja ukkoskuuroja</string>
-    <string name="light_rain">Heikkoa sadetta</string>
-    <string name="light_rain_and_thunder">Heikkoa sadetta ja ukkosta</string>
-    <string name="light_rain_showers">Heikkoja sadekuuroja</string>
-    <string name="light_rain_showers_and_thunder">Heikkoja ukkoskuuroja</string>
-    <string name="light_sleet">Heikkoa räntäsadetta</string>
-    <string name="light_sleet_and_thunder">Heikkoa räntäsadetta ja ukkosta</string>
-    <string name="light_sleet_showers">Heikkoja räntäkuuroja</string>
-    <string name="light_snow">Heikkoa lumisadetta</string>
-    <string name="light_snow_and_thunder">Heikkoa lumisadetta ja ukkosta</string>
-    <string name="light_snow_showers">Heikkoja lumikuuroja</string>
-    <string name="light_sleet_showers_and_thunder">Heikkoja räntä- ja ukkoskuuroja</string>
-    <string name="light_snow_showers_and_thunder">Heikkoja lumi- ja ukkoskuuroja</string>
-    <string name="partly_cloudy">Puolipilvistä</string>
-    <string name="rain">Sadetta</string>
-    <string name="rain_and_thunder">Sadetta ja ukkosta</string>
-    <string name="rain_showers">Sadekuuroja</string>
-    <string name="rain_showers_and_thunder">Ukkoskuuroja</string>
-    <string name="sleet">Räntäsadetta</string>
-    <string name="sleet_and_thunder">Räntäsadetta ja ukkosta</string>
-    <string name="sleet_showers">Räntäkuuroja</string>
-    <string name="sleet_showers_and_thunder">Räntä- ja ukkoskuuroja</string>
-    <string name="snow">Lumisadetta</string>
-    <string name="snow_and_thunder">Lumisadetta ja ukkosta</string>
-    <string name="snow_showers">Lumikuuroja</string>
-    <string name="snow_showers_and_thunder">Lumi- ja ukkoskuuroja</string>
-    <string name="weather_source">Lähde: met.no</string>
 
     <string name="accessibility_service_description">Palvelun ainoa tarkoitus on mahdollistaa näytön lukitusele aloitusnäytöllä. Se ei kerää tai jaa tietoja kolmansille osapuolille.</string>
 </resources>

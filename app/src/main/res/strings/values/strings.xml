@@ -21,7 +21,6 @@
     <string name="affinity" translatable="false">com.stario</string>
 
     <!-- General -->
-    <string name="unavailable">Unavailable</string>
     <string name="default_text">Default</string>
     <string name="about">Info</string>
     <string name="remove">Remove</string>
@@ -66,19 +65,22 @@
     <string name="lock_gesture">Double tap to lock</string>
     <string name="legacy_lock_animation">Legacy lock animation</string>
     <string name="imperial_units">Imperial units</string>
-    <string name="weather_forecast">Weather forecast</string>
-    <string name="weather_location">Location</string>
-    <string name="weather_app">App</string>
-    <string name="app_starter">App starter</string>
-    <string name="app_starter_hint">Opens the selected app when tapping the weather icon instead of the built-in weather overview.</string>
-    <string name="weather_app_builtin">Built-in weather</string>
-    <string name="location_ip_based">IP Geolocation (Approximated)</string>
-    <string name="precise_location">Current Location (Exact)</string>
+    <string name="weather_section">Weather / App shortcut</string>
+    <string name="weather_show">Show on home screen</string>
+    <string name="weather_tap_action">Open on tap</string>
+    <string name="weather_app_automatic">Automatic</string>
+    <string name="weather_app_detected">Automatic (%1$s)</string>
+    <string name="weather_app_none">No weather app found</string>
+    <string name="weather_access">Show weather from Breezy</string>
+    <string name="weather_access_granted">Allowed</string>
+    <string name="weather_access_denied">Tap to allow</string>
+    <string name="weather_hint">Weather and temperature are only available with Breezy Weather.</string>
+    <string name="weather_info">How it works</string>
+    <string name="weather_info_text">The round icon on the home screen opens an app of your choice.\n\n• With Breezy Weather, it shows the current weather and temperature. You need to allow access once.\n\n• With any other app, it shows the icon of that app.\n\n• With “Automatic”, LokiLike looks for an installed weather app. If there is none, no icon is shown.\n\nLokiLike does not request any weather data from the internet and does not need access to your location.</string>
     <string name="search_shortcut">Search shortcut</string>
     <string name="clock">Clock</string>
     <string name="seconds_as_number">Seconds as number</string>
     <string name="background">Background</string>
-    <string name="weather">Weather</string>
     <string name="lock">lock</string>
 
     <!-- Page Manager -->
@@ -96,9 +98,6 @@
     <!-- Notifications pop-up -->
     <string name="read_notifications">Read notifications</string>
     <string name="notifications_access">LokiLike needs access to notifications for this feature to work.</string>
-
-    <!-- Location pop-up -->
-    <string name="location_reasoning">Allow location access from system settings.</string>
 
     <!-- Accessibility pop-up -->
     <string name="use_accessibility">Use accessibility</string>
@@ -211,50 +210,6 @@
 
     <!-- Keyboard -->
     <string name="done">Done</string>
-
-    <!-- Weather -->
-    <string name="clear_sky">Clear</string>
-    <string name="cloudy">Cloudy</string>
-    <string name="fair">Fair</string>
-    <string name="fog">Fog</string>
-    <string name="heavy_rain">Heavy rain</string>
-    <string name="heavy_rain_and_thunder">Heavy rain and thunder</string>
-    <string name="heavy_rain_showers">Heavy rain showers</string>
-    <string name="heavy_rain_showers_and_thunder">Heavy rain showers and thunder</string>
-    <string name="heavy_sleet">Heavy sleet</string>
-    <string name="heavy_sleet_and_thunder">Heavy sleet and thunder</string>
-    <string name="heavy_sleet_showers">Heavy sleet showers</string>
-    <string name="heavy_sleet_showers_and_thunder">Heavy sleet showers and thunder</string>
-    <string name="heavy_snow">Heavy snow</string>
-    <string name="heavy_snow_and_thunder">Heavy snow and thunder</string>
-    <string name="heavy_snow_showers">Heavy snow showers</string>
-    <string name="heavy_snow_showers_and_thunder">Heavy snow showers and thunder</string>
-    <string name="light_rain">Light rain</string>
-    <string name="light_rain_and_thunder">Light rain and thunder</string>
-    <string name="light_rain_showers">Light rain showers</string>
-    <string name="light_rain_showers_and_thunder">Light rain showers and thunder</string>
-    <string name="light_sleet">Light sleet</string>
-    <string name="light_sleet_and_thunder">Light sleet and thunder</string>
-    <string name="light_sleet_showers">Light sleet showers</string>
-    <string name="light_snow">Light snow</string>
-    <string name="light_snow_and_thunder">Light snow and thunder</string>
-    <string name="light_snow_showers">Light snow showers</string>
-    <string name="light_sleet_showers_and_thunder">Light sleet showers and thunder</string>
-    <string name="light_snow_showers_and_thunder">Light snow showers and thunder</string>
-    <string name="partly_cloudy">Partly cloudy</string>
-    <string name="rain">Rain</string>
-    <string name="rain_and_thunder">Rain and thunder</string>
-    <string name="rain_showers">Rain showers</string>
-    <string name="rain_showers_and_thunder">Rain showers and thunder</string>
-    <string name="sleet">Sleet</string>
-    <string name="sleet_and_thunder">Sleet and thunder</string>
-    <string name="sleet_showers">Sleet showers</string>
-    <string name="sleet_showers_and_thunder">Sleet showers and thunder</string>
-    <string name="snow">Snow</string>
-    <string name="snow_and_thunder">Snow and thunder</string>
-    <string name="snow_showers">Snow showers</string>
-    <string name="snow_showers_and_thunder">Snow showers and thunder</string>
-    <string name="weather_source">Source: met.no</string>
 
     <!-- Accessibility service -->
     <string name="accessibility_service_description">The service has the soul purpose of enabling lock screen gesture on the home screen. It does not collect or share data with any third party.</string>

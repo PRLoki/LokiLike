@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026 Răzvan Albu
+ * Copyright (C) 2026 PRLoki
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -17,817 +18,302 @@
 
 package com.stario.launcher.activities.launcher.widgets.glance.extensions.weather;
 
-import android.annotation.SuppressLint;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.location.Address;
-import android.location.LocationManager;
+import android.os.SystemClock;
 import android.util.Log;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.webkit.WebSettings;
+import android.view.animation.LinearInterpolator;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.annotation.FloatRange;
 import androidx.annotation.NonNull;
-import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.lifecycle.DefaultLifecycleObserver;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
-import com.luckycatlabs.sunrisesunset.SunriseSunsetCalculator;
-import com.luckycatlabs.sunrisesunset.dto.Location;
 import com.stario.launcher.R;
-import com.stario.launcher.Stario;
-import com.stario.launcher.activities.launcher.widgets.glance.GlanceDialogExtension;
 import com.stario.launcher.activities.launcher.widgets.glance.GlanceViewExtension;
+import com.stario.launcher.apps.LauncherApplication;
+import com.stario.launcher.apps.ProfileApplicationManager;
+import com.stario.launcher.apps.ProfileManager;
+import com.stario.launcher.apps.interfaces.LauncherApplicationListener;
 import com.stario.launcher.preferences.Entry;
-import com.stario.launcher.ui.common.glance.GlanceConstraintLayout;
+import com.stario.launcher.preferences.Vibrations;
+import com.stario.launcher.themes.ThemedActivity;
+import com.stario.launcher.ui.icons.AdaptiveIconView;
+import com.stario.launcher.ui.utils.LayoutSizeObserver;
 import com.stario.launcher.ui.utils.UiUtils;
 import com.stario.launcher.utils.Utils;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.Future;
-
-public class Weather extends GlanceDialogExtension {
+/**
+ * Opens the installed weather app or any other app chosen by the user. Shows the
+ * current weather if the app shares it and the icon of the app otherwise. The
+ * launcher itself never requests any weather data or location.
+ */
+public final class Weather implements GlanceViewExtension {
     public static final String ACTION_REQUEST_UPDATE = "com.stario.REQUEST_UPDATE";
-    public static final String PRECISE_LOCATION = "com.stario.PRECISE_LOCATION";
     public static final String FORECAST_KEY = "com.stario.WEATHER_FORECAST";
-    public static final String IMPERIAL_KEY = "com.stario.IMPERIAL";
     public static final String EXTERNAL_APP_KEY = "com.stario.WEATHER_EXTERNAL_APP";
-    public static final String APP_STARTER_ENABLED_KEY = "com.stario.APP_STARTER_ENABLED";
-    public static final String LOCATION_NAME = "com.stario.LOCATION";
-    public static final String LATITUDE_KEY = "com.stario.LATITUDE";
-    public static final String LONGITUDE_KEY = "com.stario.LONGITUDE";
 
     private static final String TAG = "com.stario.launcher.Weather";
+    private static final String PERMISSION_REQUESTED_KEY = "com.stario.WEATHER_PERMISSION_REQUESTED";
+    private static final int UPDATE_INTERVAL = 600_000;
+    private static final int RETRY_INTERVAL = 30_000;
 
-    private static final int FORECAST_MAX_ENTRIES = 20;
-    private static final int DEFAULT_UPDATE_INTERVAL = 3_600_000;
-    private static final int FALLBACK_UPDATE_INTERVAL = 300_000;
-    private static final int REQUEST_TIMEOUT = 10_000;
-    private static final int DAY = 0;
-    private static final int NIGHT = 1;
-    private static final int SUMMARY = 2;
-    private static final String LOCATION_API_IP_WILDCARD = "$";
-    private static final IpApiEntry[] LOCATION_APIS = new IpApiEntry[]{
-            new IpApiEntry("https://ip-api.com/json/$", new IpApiEntry.Callback[]{
-                    new IpApiEntry.Callback("lat") {
-                        @Override
-                        void assign(double value) {
-                            lat = value;
-                        }
-                    },
-                    new IpApiEntry.Callback("lon") {
-                        @Override
-                        void assign(double value) {
-                            lon = value;
-                        }
-                    }
-            }),
-            new IpApiEntry("https://freeipapi.com/api/json/$", new IpApiEntry.Callback[]{
-                    new IpApiEntry.Callback("latitude") {
-                        @Override
-                        void assign(double value) {
-                            lat = value;
-                        }
-                    },
-                    new IpApiEntry.Callback("longitude") {
-                        @Override
-                        void assign(double value) {
-                            lon = value;
-                        }
-                    }
-            }),
-            new IpApiEntry("https://ipapi.co/$/json/", new IpApiEntry.Callback[]{
-                    new IpApiEntry.Callback("latitude") {
-                        @Override
-                        void assign(double value) {
-                            lat = value;
-                        }
-                    },
-                    new IpApiEntry.Callback("longitude") {
-                        @Override
-                        void assign(double value) {
-                            lon = value;
-                        }
-                    }
-            })
+    // Left behind by the former built-in weather, some of them hold the location
+    private static final String[] OBSOLETE_KEYS = {
+            "com.stario.PRECISE_LOCATION",
+            "com.stario.IMPERIAL",
+            "com.stario.APP_STARTER_ENABLED",
+            "com.stario.LOCATION",
+            "com.stario.LATITUDE",
+            "com.stario.LONGITUDE"
     };
-    private static final HashMap<String, HashMap<Integer, Integer>> WEATHER_RESOURCES = new HashMap<>() {{
-        put("clearsky", new HashMap<>() {{
-            put(DAY, R.drawable.clear_day);
-            put(NIGHT, R.drawable.clear_night);
-            put(SUMMARY, R.string.clear_sky);
-        }});
-        put("cloudy", new HashMap<>() {{
-            put(DAY, R.drawable.cloudy);
-            put(NIGHT, R.drawable.cloudy);
-            put(SUMMARY, R.string.cloudy);
-        }});
-        put("fair", new HashMap<>() {{
-            put(DAY, R.drawable.mostly_clear_day);
-            put(NIGHT, R.drawable.mostly_clear_night);
-            put(SUMMARY, R.string.fair);
-        }});
-        put("fog", new HashMap<>() {{
-            put(DAY, R.drawable.haze_fog_dust_smoke);
-            put(NIGHT, R.drawable.haze_fog_dust_smoke);
-            put(SUMMARY, R.string.fog);
-        }});
-        put("heavyrain", new HashMap<>() {{
-            put(DAY, R.drawable.heavy_rain);
-            put(NIGHT, R.drawable.heavy_rain);
-            put(SUMMARY, R.string.heavy_rain);
-        }});
-        put("heavyrainandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.strong_thunderstorms);
-            put(NIGHT, R.drawable.strong_thunderstorms);
-            put(SUMMARY, R.string.heavy_rain_and_thunder);
-        }});
-        put("heavyrainshowers", new HashMap<>() {{
-            put(DAY, R.drawable.scattered_showers_day);
-            put(NIGHT, R.drawable.scattered_showers_night);
-            put(SUMMARY, R.string.heavy_rain_showers);
-        }});
-        put("heavyrainshowersandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.isolated_scattered_thunderstorms_day);
-            put(NIGHT, R.drawable.isolated_scattered_thunderstorms_night);
-            put(SUMMARY, R.string.heavy_rain_showers_and_thunder);
-        }});
-        put("heavysleet", new HashMap<>() {{
-            put(DAY, R.drawable.sleet_hail);
-            put(NIGHT, R.drawable.sleet_hail);
-            put(SUMMARY, R.string.heavy_sleet);
-        }});
-        put("heavysleetandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.sleet_hail);
-            put(NIGHT, R.drawable.sleet_hail);
-            put(SUMMARY, R.string.heavy_sleet_and_thunder);
-        }});
-        put("heavysleetshowers", new HashMap<>() {{
-            put(DAY, R.drawable.sleet_hail);
-            put(NIGHT, R.drawable.sleet_hail);
-            put(SUMMARY, R.string.heavy_sleet_showers);
-        }});
-        put("heavysleetshowersandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.sleet_hail);
-            put(NIGHT, R.drawable.sleet_hail);
-            put(SUMMARY, R.string.heavy_sleet_showers_and_thunder);
-        }});
-        put("heavysnow", new HashMap<>() {{
-            put(DAY, R.drawable.heavy_snow);
-            put(NIGHT, R.drawable.heavy_snow);
-            put(SUMMARY, R.string.heavy_snow);
-        }});
-        put("heavysnowandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.blowing_snow);
-            put(NIGHT, R.drawable.blowing_snow);
-            put(SUMMARY, R.string.heavy_snow_and_thunder);
-        }});
-        put("heavysnowshowers", new HashMap<>() {{
-            put(DAY, R.drawable.scattered_snow_showers_day);
-            put(NIGHT, R.drawable.scattered_snow_showers_night);
-            put(SUMMARY, R.string.heavy_snow_showers);
-        }});
-        put("heavysnowshowersandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.heavy_snow);
-            put(NIGHT, R.drawable.heavy_snow);
-            put(SUMMARY, R.string.heavy_snow_showers_and_thunder);
-        }});
-        put("lightrain", new HashMap<>() {{
-            put(DAY, R.drawable.drizzle);
-            put(NIGHT, R.drawable.drizzle);
-            put(SUMMARY, R.string.light_rain);
-        }});
-        put("lightrainandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.isolated_scattered_thunderstorms_day);
-            put(NIGHT, R.drawable.isolated_scattered_thunderstorms_night);
-            put(SUMMARY, R.string.light_rain_and_thunder);
-        }});
-        put("lightrainshowers", new HashMap<>() {{
-            put(DAY, R.drawable.scattered_showers_day);
-            put(NIGHT, R.drawable.scattered_showers_night);
-            put(SUMMARY, R.string.light_rain_showers);
-        }});
-        put("lightrainshowersandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.isolated_scattered_thunderstorms_day);
-            put(NIGHT, R.drawable.isolated_scattered_thunderstorms_night);
-            put(SUMMARY, R.string.light_rain_showers_and_thunder);
-        }});
-        put("lightsleet", new HashMap<>() {{
-            put(DAY, R.drawable.flurries);
-            put(NIGHT, R.drawable.flurries);
-            put(SUMMARY, R.string.light_sleet);
-        }});
-        put("lightsleetandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.flurries);
-            put(NIGHT, R.drawable.flurries);
-            put(SUMMARY, R.string.light_sleet_and_thunder);
-        }});
-        put("lightsleetshowers", new HashMap<>() {{
-            put(DAY, R.drawable.flurries);
-            put(NIGHT, R.drawable.flurries);
-            put(SUMMARY, R.string.light_sleet_showers);
-        }});
-        put("lightsnow", new HashMap<>() {{
-            put(DAY, R.drawable.flurries);
-            put(NIGHT, R.drawable.flurries);
-            put(SUMMARY, R.string.light_snow);
-        }});
-        put("lightsnowandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.scattered_snow_showers_day);
-            put(NIGHT, R.drawable.scattered_snow_showers_night);
-            put(SUMMARY, R.string.light_snow_and_thunder);
-        }});
-        put("lightsnowshowers", new HashMap<>() {{
-            put(DAY, R.drawable.flurries);
-            put(NIGHT, R.drawable.flurries);
-            put(SUMMARY, R.string.light_snow_showers);
-        }});
-        put("lightssleetshowersandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.flurries);
-            put(NIGHT, R.drawable.flurries);
-            put(SUMMARY, R.string.light_sleet_showers_and_thunder);
-        }});
-        put("lightssnowshowersandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.flurries);
-            put(NIGHT, R.drawable.flurries);
-            put(SUMMARY, R.string.light_snow_showers_and_thunder);
-        }});
-        put("partlycloudy", new HashMap<>() {{
-            put(DAY, R.drawable.partly_cloudy_day);
-            put(NIGHT, R.drawable.partly_cloudy_night);
-            put(SUMMARY, R.string.partly_cloudy);
-        }});
-        put("rain", new HashMap<>() {{
-            put(DAY, R.drawable.showers_rain);
-            put(NIGHT, R.drawable.showers_rain);
-            put(SUMMARY, R.string.rain);
-        }});
-        put("rainandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.isolated_thunderstorms);
-            put(NIGHT, R.drawable.isolated_thunderstorms);
-            put(SUMMARY, R.string.rain_and_thunder);
-        }});
-        put("rainshowers", new HashMap<>() {{
-            put(DAY, R.drawable.showers_rain);
-            put(NIGHT, R.drawable.showers_rain);
-            put(SUMMARY, R.string.rain_showers);
-        }});
-        put("rainshowersandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.isolated_scattered_thunderstorms_day);
-            put(NIGHT, R.drawable.isolated_scattered_thunderstorms_night);
-            put(SUMMARY, R.string.rain_showers_and_thunder);
-        }});
-        put("sleet", new HashMap<>() {{
-            put(DAY, R.drawable.sleet_hail);
-            put(NIGHT, R.drawable.sleet_hail);
-            put(SUMMARY, R.string.sleet);
-        }});
-        put("sleetandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.sleet_hail);
-            put(NIGHT, R.drawable.sleet_hail);
-            put(SUMMARY, R.string.sleet_and_thunder);
-        }});
-        put("sleetshowers", new HashMap<>() {{
-            put(DAY, R.drawable.sleet_hail);
-            put(NIGHT, R.drawable.sleet_hail);
-            put(SUMMARY, R.string.sleet_showers);
-        }});
-        put("sleetshowersandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.sleet_hail);
-            put(NIGHT, R.drawable.sleet_hail);
-            put(SUMMARY, R.string.sleet_showers_and_thunder);
-        }});
-        put("snow", new HashMap<>() {{
-            put(DAY, R.drawable.showers_snow);
-            put(NIGHT, R.drawable.showers_snow);
-            put(SUMMARY, R.string.snow);
-        }});
-        put("snowandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.heavy_snow);
-            put(NIGHT, R.drawable.heavy_snow);
-            put(SUMMARY, R.string.snow_and_thunder);
-        }});
-        put("snowshowers", new HashMap<>() {{
-            put(DAY, R.drawable.scattered_snow_showers_day);
-            put(NIGHT, R.drawable.scattered_snow_showers_night);
-            put(SUMMARY, R.string.snow_showers);
-        }});
-        put("snowshowersandthunder", new HashMap<>() {{
-            put(DAY, R.drawable.showers_snow);
-            put(NIGHT, R.drawable.showers_snow);
-            put(SUMMARY, R.string.snow_showers_and_thunder);
-        }});
-    }};
 
-    private static volatile double lat = Double.MAX_VALUE;
-    private static volatile double lon = Double.MAX_VALUE;
-
-    private final BroadcastReceiver receiver;
-    private final WeatherPreview preview;
-
-    private SharedPreferences weatherPreferences;
-    private GeocoderFallback geocoder;
-    private volatile Address address;
-    private volatile long lastUpdate;
-    private List<Data> weatherData;
-    private Future<?> runningTask;
-    private RecyclerView recycler;
+    private View.OnClickListener clickListener;
+    private SharedPreferences preferences;
+    private AdaptiveIconView appIcon;
+    private ThemedActivity activity;
+    private View weatherContent;
+    private volatile String shownPackage;
     private TextView temperature;
-    private TextView location;
-    private TextView summary;
-    private View direction;
-    private TextView speed;
-    private View container;
     private ImageView icon;
+    private View root;
 
-    public Weather() {
-        this.weatherData = new CopyOnWriteArrayList<>();
-        this.runningTask = null;
-        this.address = null;
-        this.lastUpdate = 0;
-
-        this.preview = new WeatherPreview();
-        this.receiver = new BroadcastReceiver() {
-            @Override
-            public void onReceive(Context context, Intent intent) {
-                lastUpdate = 0;
-                address = null;
-                weatherData.clear();
-                preview.update(null);
-
-                synchronized (Weather.this) {
-                    if (runningTask != null &&
-                            !runningTask.isDone()) {
-                        runningTask.cancel(true);
-                    }
-                }
-
-                update();
-            }
-        };
-    }
+    // Guarded by this
+    private BreezyWeather.Data data;
+    private long nextLoad;
 
     @Override
-    public String getTAG() {
-        return TAG;
-    }
+    public View inflate(ThemedActivity activity, LinearLayout container) {
+        this.activity = activity;
 
-    @Override
-    protected GlanceViewExtension getViewExtensionPreview() {
-        return preview;
-    }
+        preferences = activity.getApplicationContext().getSharedPreferences(Entry.WEATHER);
+        removeObsoletePreferences();
 
-    @Override
-    protected GlanceConstraintLayout inflateExpanded(LayoutInflater inflater, ConstraintLayout container) {
-        GlanceConstraintLayout root = (GlanceConstraintLayout) inflater.inflate(R.layout.weather,
-                container, false);
-
-        Stario stario = activity.getApplicationContext();
-        weatherPreferences = stario.getSharedPreferences(Entry.WEATHER);
-
-        geocoder = new GeocoderFallback(activity);
-
-        this.container = root.findViewById(R.id.container);
-        temperature = root.findViewById(R.id.temperature);
-        location = root.findViewById(R.id.location);
-        summary = root.findViewById(R.id.summary);
-        direction = root.findViewById(R.id.direction);
-        speed = root.findViewById(R.id.speed);
-        recycler = root.findViewById(R.id.forecast);
+        root = activity.getLayoutInflater()
+                .inflate(R.layout.weather_preview, container, false);
         icon = root.findViewById(R.id.icon);
+        temperature = root.findViewById(R.id.temperature);
+        temperature.setTextColor(activity.getAttributeData(
+                com.google.android.material.R.attr.colorOnPrimaryContainer, true));
+        weatherContent = root.findViewById(R.id.weather_content);
+        appIcon = root.findViewById(R.id.app_icon);
 
-        recycler.setLayoutManager(new LinearLayoutManager(activity,
-                LinearLayoutManager.HORIZONTAL, false));
+        setupBackground(root.findViewById(R.id.rotating_background));
+
+        clickListener = view -> {
+            Vibrations.getInstance().vibrate();
+            onClick();
+        };
+
+        registerListeners();
 
         return root;
     }
 
-    @Override
-    public void onAttach(@NonNull Context context) {
-        super.onAttach(context);
+    private void setupBackground(View background) {
+        background.setBackground(ResourcesCompat.getDrawable(activity.getResources(),
+                R.drawable.weather_background, activity.getTheme(true)));
 
-        activity.getLifecycle()
-                .addObserver(new DefaultLifecycleObserver() {
+        LayoutSizeObserver.attach(background, LayoutSizeObserver.WIDTH | LayoutSizeObserver.HEIGHT,
+                new LayoutSizeObserver.OnChange() {
                     @Override
-                    public void onResume(@NonNull LifecycleOwner owner) {
-                        int index = getFirstIndexInTime();
-
-                        if (index > 0) {
-                            preview.update(weatherData.get(index));
-                        }
+                    public void onChange(View view, int watchFlags) {
+                        background.setPivotX(background.getWidth() / 2f);
+                        background.setPivotY(background.getHeight() / 2f);
                     }
                 });
+        background.setPivotX(background.getWidth() / 2f);
+        background.setPivotY(background.getHeight() / 2f);
+
+        ObjectAnimator rotate = ObjectAnimator.ofFloat(background, View.ROTATION, 0f, -360f);
+        rotate.setDuration(100000);
+        rotate.setRepeatCount(ValueAnimator.INFINITE);
+        rotate.setInterpolator(new LinearInterpolator());
+        rotate.start();
+    }
+
+    private void removeObsoletePreferences() {
+        SharedPreferences.Editor editor = preferences.edit();
+
+        for (String key : OBSOLETE_KEYS) {
+            editor.remove(key);
+        }
+
+        editor.apply();
+    }
+
+    private void registerListeners() {
+        BroadcastReceiver receiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                forceUpdate();
+            }
+        };
 
         //noinspection deprecation
-        LocalBroadcastManager.getInstance(activity).registerReceiver(receiver,
-                new IntentFilter(ACTION_REQUEST_UPDATE));
-    }
+        LocalBroadcastManager manager = LocalBroadcastManager.getInstance(activity);
+        manager.registerReceiver(receiver, new IntentFilter(ACTION_REQUEST_UPDATE));
 
-    @Override
-    public void onDetach() {
-        super.onDetach();
+        LauncherApplicationListener applicationListener = new LauncherApplicationListener() {
+            @Override
+            public void onUpdated(LauncherApplication application) {
+                updateIfShown(application);
+            }
 
-        try {
-            //noinspection deprecation
-            LocalBroadcastManager.getInstance(activity).unregisterReceiver(receiver);
-        } catch (Exception exception) {
-            Log.e(TAG, "onDetach: Receiver not registered.");
-        }
-    }
+            @Override
+            public void onRemoved(LauncherApplication application) {
+                updateIfShown(application);
+            }
 
-    @Override
-    protected boolean isEnabled() {
-        return true;
-    }
+            private void updateIfShown(LauncherApplication application) {
+                if (application != null &&
+                        application.getInfo().packageName.equals(shownPackage)) {
+                    update();
+                }
+            }
+        };
 
-    @Override
-    protected void updateScaling(@FloatRange(from = 0f, to = 1f) float fraction,
-                                 float scale) {
-        container.setScaleY(scale);
-        container.setAlpha(fraction);
-    }
-
-    public HashMap<String, Object> data = new HashMap<>();
-
-    @Override
-    public synchronized void update() {
-        if (!weatherPreferences.getBoolean(FORECAST_KEY, true) ||
-                (runningTask != null && !runningTask.isDone())) {
-            return;
+        ProfileApplicationManager profile = getProfile();
+        if (profile != null) {
+            profile.addApplicationListener(applicationListener);
         }
 
-        runningTask = Utils.submitTask(() -> {
-            if (Math.abs(System.currentTimeMillis() - lastUpdate) > DEFAULT_UPDATE_INTERVAL) {
-                boolean prefersPreciseLocation = weatherPreferences.getBoolean(PRECISE_LOCATION, false);
-                boolean fetchedPreciseLocation = false;
+        activity.getLifecycle().addObserver(new DefaultLifecycleObserver() {
+            @Override
+            public void onDestroy(@NonNull LifecycleOwner owner) {
+                manager.unregisterReceiver(receiver);
 
-                if (prefersPreciseLocation) {
-                    if (activity.checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION)
-                            == PackageManager.PERMISSION_GRANTED) {
-                        LocationManager locationManager = (LocationManager)
-                                activity.getSystemService(Context.LOCATION_SERVICE);
-                        android.location.Location location =
-                                locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
-
-                        if (location != null) {
-                            lat = location.getLatitude();
-                            lon = location.getLongitude();
-
-                            fetchedPreciseLocation = true;
-                        }
-                    }
-                }
-
-                if (!fetchedPreciseLocation) {
-                    if (weatherPreferences.contains(LATITUDE_KEY) &&
-                            weatherPreferences.contains(LONGITUDE_KEY)) {
-                        lat = Double.longBitsToDouble(
-                                weatherPreferences.getLong(LATITUDE_KEY, Long.MAX_VALUE));
-                        lon = Double.longBitsToDouble(
-                                weatherPreferences.getLong(LONGITUDE_KEY, Long.MAX_VALUE));
-                    } else {
-                        loadApproximatedLocation(Utils.getPublicIPAddress());
-                    }
-                }
-
-                if (lat < -90 || lat > 90 ||
-                        lon < -180 || lon > 180) {
-                    return;
-                }
-
-                JSONObject weatherData = getWeatherInfo();
-
-                if (weatherData == null) {
-                    return;
-                }
-
-                try {
-                    JSONObject properties = weatherData.getJSONObject("properties");
-                    JSONArray timeSeries = properties.getJSONArray("timeseries");
-
-                    ArrayList<Data> entries = new ArrayList<>();
-
-                    for (int index = 0; index < timeSeries.length() &&
-                            entries.size() <= FORECAST_MAX_ENTRIES; index++) {
-                        try {
-                            JSONObject container = timeSeries.getJSONObject(index);
-
-                            String time = container.getString("time");
-
-                            JSONObject data = container.getJSONObject("data");
-                            JSONObject instant = data.getJSONObject("instant");
-                            JSONObject details = instant.getJSONObject("details");
-
-                            double temperature = details.getDouble("air_temperature");
-                            double windDirection = details.getDouble("wind_from_direction");
-                            double windSpeed = details.getDouble("wind_speed");
-
-                            JSONObject nextHour = data.getJSONObject("next_6_hours");
-                            JSONObject summary = nextHour.getJSONObject("summary");
-
-                            String iconCode = summary.getString("symbol_code");
-
-                            entries.add(new Data(Utils.parseDate(time), iconCode,
-                                    temperature, windDirection, windSpeed));
-                        } catch (JSONException exception) {
-                            Log.e(TAG, "update: Parse exception for item " + index + ".");
-                        }
-                    }
-
-                    if (!entries.isEmpty()) {
-                        this.weatherData = entries;
-                    }
-
-                    int index = getFirstIndexInTime();
-
-                    if (index > 0) {
-                        UiUtils.post(() -> preview.update(this.weatherData.get(index)));
-                    }
-
-                    String addressName = weatherPreferences.getString(LOCATION_NAME, null);
-                    if (addressName == null) {
-                        address = geocoder.getFromLocation(lat, lon);
-                    } else {
-                        address = new Address(Locale.ENGLISH);
-                        address.setLocality(addressName);
-                    }
-
-                    // Artificially change the update interval if we want precise location data
-                    // But location is not accessible
-                    if(!fetchedPreciseLocation && prefersPreciseLocation) {
-                        lastUpdate = System.currentTimeMillis() - DEFAULT_UPDATE_INTERVAL + FALLBACK_UPDATE_INTERVAL;
-                    } else {
-                        lastUpdate = System.currentTimeMillis();
-                    }
-                } catch (JSONException exception) {
-                    Log.e(TAG, "updateWeather: ", exception);
+                if (profile != null) {
+                    profile.removeApplicationListener(applicationListener);
                 }
             }
         });
     }
 
-    @SuppressLint("SetTextI18n")
-    private void updateData() {
-        int index = getFirstIndexInTime();
+    private void onClick() {
+        String packageName = WeatherApp.resolve(activity, preferences);
 
-        if (index > 0) {
-            Data data = weatherData.get(index);
+        if (packageName == null) {
+            update();
 
-            icon.setImageResource(getIcon(data.iconCode));
-
-            if (weatherPreferences.getBoolean(Weather.IMPERIAL_KEY, Utils.isSystemUsingImperial(activity))) {
-                temperature.setText((int) Math.round(Utils.toFahrenheit(data.temperature)) + "°");
-            } else {
-                temperature.setText((int) Math.round(data.temperature) + "°");
-            }
-
-            summary.setText(getSummary(data.iconCode));
-
-            if (address != null) {
-                String subLocality = address.getSubLocality();
-                String locality = address.getLocality();
-
-                if (locality == null) {
-                    locality = address.getSubAdminArea();
-                }
-
-                if (locality == null) {
-                    locality = address.getAdminArea();
-                }
-
-                if (locality == null) {
-                    locality = subLocality;
-                } else if (subLocality != null) {
-                    locality = subLocality + ", " + locality;
-                }
-
-                location.setText(locality);
-            } else {
-                location.setText(null);
-            }
-
-            direction.setRotation((float) data.windDirection + 180f);
-            if (weatherPreferences.getBoolean(Weather.IMPERIAL_KEY, Utils.isSystemUsingImperial(activity))) {
-                speed.setText((int) Math.round(Utils.msToMph(data.windSpeed)) + "mi/h");
-            } else {
-                speed.setText((int) Math.round(data.windSpeed) + "m/s");
-            }
-
-            recycler.setAdapter(new ForecastAdapter(activity, weatherData, index));
-        }
-    }
-
-    @Override
-    protected void onPreviewClicked() {
-        SharedPreferences preferences = activity.getApplicationContext()
-                .getSharedPreferences(Entry.WEATHER);
-
-        boolean enabled = preferences.getBoolean(APP_STARTER_ENABLED_KEY, false);
-        String packageName = preferences.getString(EXTERNAL_APP_KEY, null);
-
-        if (enabled && packageName != null && !packageName.isEmpty()) {
-            Intent intent = activity.getPackageManager()
-                    .getLaunchIntentForPackage(packageName);
-
-            if (intent != null) {
-                activity.startActivity(intent);
-                return;
-            }
+            return;
         }
 
-        super.onPreviewClicked();
-    }
+        // Ask a single time, afterwards access can be changed from the settings
+        if (BreezyWeather.PACKAGE.equals(packageName) && !BreezyWeather.isAccessible(activity) &&
+                !preferences.getBoolean(PERMISSION_REQUESTED_KEY, false)) {
+            preferences.edit()
+                    .putBoolean(PERMISSION_REQUESTED_KEY, true)
+                    .apply();
 
-    @Override
-    protected void show() {
-        updateData();
+            activity.requestPermissions(new String[]{BreezyWeather.PERMISSION},
+                    results -> forceUpdate());
 
-        super.show();
-    }
-
-    private int getFirstIndexInTime() {
-        if (weatherData != null) {
-            Calendar calendar = Calendar.getInstance();
-
-            for (int index = 0; index < weatherData.size(); index++) {
-                if (weatherData.get(index).date.after(calendar.getTime())) {
-                    return index;
-                }
-            }
+            return;
         }
 
-        return -1;
-    }
+        Intent intent = activity.getPackageManager().getLaunchIntentForPackage(packageName);
 
-    public static int getIcon(String iconCode) {
-        Calendar calendar = Calendar.getInstance();
-
-        Location location = new Location(lat, lon);
-        SunriseSunsetCalculator calculator =
-                new SunriseSunsetCalculator(location, calendar.getTimeZone());
-
-        Calendar sunrise = calculator.getOfficialSunriseCalendarForDate(calendar);
-        Calendar sunset = calculator.getOfficialSunsetCalendarForDate(calendar);
-
-        HashMap<Integer, Integer> dataForCode = WEATHER_RESOURCES.get(iconCode);
-
-        if (dataForCode == null) {
-            return R.drawable.unavailable;
-        }
-
-        Integer icon;
-        if (sunrise.getTimeInMillis() < calendar.getTimeInMillis() &&
-                calendar.getTimeInMillis() < sunset.getTimeInMillis()) {
-            icon = dataForCode.getOrDefault(DAY, R.drawable.unavailable);
-        } else {
-            icon = dataForCode.getOrDefault(NIGHT, R.drawable.unavailable);
-        }
-
-        return icon != null ? icon : 0;
-    }
-
-    public static int getSummary(String iconCode) {
-        HashMap<Integer, Integer> dataForCode = WEATHER_RESOURCES.get(iconCode);
-
-        Integer summary;
-        if (dataForCode == null) {
-            summary = R.string.unavailable;
-        } else {
-            summary = dataForCode.getOrDefault(SUMMARY, R.string.unavailable);
-        }
-
-        return summary != null ? summary : 0;
-    }
-
-    private void loadApproximatedLocation(String ip) {
-        for (IpApiEntry entry : LOCATION_APIS) {
-            HttpURLConnection connection = null;
-
+        if (intent != null) {
             try {
-                connection = (HttpURLConnection)
-                        (new URL(entry.api.replace(LOCATION_API_IP_WILDCARD, ip)).openConnection());
-
-                connection.setReadTimeout(REQUEST_TIMEOUT);
-                connection.setConnectTimeout(REQUEST_TIMEOUT);
-                connection.setRequestMethod("GET");
-                connection.addRequestProperty("User-Agent", WebSettings.getDefaultUserAgent(activity));
-                connection.addRequestProperty("Content-type", "application/json");
-
-                connection.connect();
-
-                int responseCode = connection.getResponseCode();
-                if (responseCode == HttpURLConnection.HTTP_OK) {
-                    JSONObject jsonObject = new JSONObject(Utils.readStream(connection.getInputStream()));
-                    for (IpApiEntry.Callback callback : entry.callback) {
-                        callback.assign(jsonObject.getDouble(callback.field));
-                    }
-
-                    // Do not share the IP address with more services than necessary
-                    return;
-                } else {
-                    Log.w(TAG, "getWeatherInfo: Server returned non-OK status: " + responseCode);
-                }
+                activity.startActivity(intent);
             } catch (Exception exception) {
-                Log.e(TAG, "updateLocation: " + exception.getMessage());
-            } finally {
-                if (connection != null) {
-                    connection.disconnect();
-                }
+                Log.e(TAG, "onClick: ", exception);
             }
         }
     }
 
-    private JSONObject getWeatherInfo() {
-        HttpURLConnection connection = null;
+    private void forceUpdate() {
+        Utils.submitTask(() -> {
+            synchronized (this) {
+                nextLoad = 0;
 
+                refresh();
+            }
+        });
+    }
+
+    @Override
+    public void update() {
+        if (root != null) {
+            Utils.submitTask(this::refresh);
+        }
+    }
+
+    private synchronized void refresh() {
+        String packageName = preferences.getBoolean(FORECAST_KEY, true) ?
+                WeatherApp.resolve(activity, preferences) : null;
+
+        if (BreezyWeather.PACKAGE.equals(packageName) && BreezyWeather.isAccessible(activity)) {
+            long now = SystemClock.elapsedRealtime();
+
+            if (now >= nextLoad) {
+                data = BreezyWeather.load(activity);
+                nextLoad = now + (data != null ? UPDATE_INTERVAL : RETRY_INTERVAL);
+            }
+        } else {
+            data = null;
+            nextLoad = 0;
+        }
+
+        BreezyWeather.Data current = data;
+        UiUtils.post(() -> show(packageName, current));
+    }
+
+    private void show(String packageName, BreezyWeather.Data data) {
+        shownPackage = packageName;
+        root.setVisibility(packageName != null ? View.VISIBLE : View.GONE);
+
+        if (packageName == null) {
+            return;
+        }
+
+        weatherContent.setVisibility(data != null ? View.VISIBLE : View.GONE);
+        appIcon.setVisibility(data != null ? View.GONE : View.VISIBLE);
+
+        if (data != null) {
+            icon.setImageResource(data.icon);
+            temperature.setText(data.temperature);
+        } else {
+            showAppIcon(packageName);
+        }
+    }
+
+    private void showAppIcon(String packageName) {
+        ProfileApplicationManager profile = getProfile();
+        LauncherApplication application = profile != null ? profile.get(packageName) : null;
+
+        if (application != null && application.getIcon() != null) {
+            appIcon.setApplication(application);
+
+            return;
+        }
+
+        // Not loaded yet, the listener replaces it once the themed icon is available
         try {
-            connection = (HttpURLConnection)
-                    (new URL("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=" +
-                            lat + "&lon=" + lon).openConnection());
-
-            connection.setReadTimeout(REQUEST_TIMEOUT);
-            connection.setConnectTimeout(REQUEST_TIMEOUT);
-            connection.setRequestMethod("GET");
-            connection.addRequestProperty("User-Agent", WebSettings.getDefaultUserAgent(activity));
-            connection.setRequestProperty("Content-type", "application/json");
-
-            connection.connect();
-
-            int responseCode = connection.getResponseCode();
-            if (responseCode == HttpURLConnection.HTTP_OK) {
-                return new JSONObject(Utils.readStream(connection.getInputStream()));
-            } else {
-                Log.w(TAG, "getWeatherInfo: Server returned non-OK status: " + responseCode);
-            }
-
-            return null;
-        } catch (Exception exception) {
-            Log.e(TAG, "getWeatherInfo: ", exception);
-
-            return null;
-        } finally {
-            if (connection != null) {
-                connection.disconnect();
-            }
+            appIcon.setIcon(activity.getPackageManager().getApplicationIcon(packageName));
+        } catch (PackageManager.NameNotFoundException exception) {
+            root.setVisibility(View.GONE);
         }
     }
 
-    private static class IpApiEntry {
-        private final String api;
-        private final Callback[] callback;
-
-        private IpApiEntry(@NonNull String api, @NonNull Callback[] callback) {
-            this.api = api;
-            this.callback = callback;
-        }
-
-        abstract static class Callback {
-            private final String field;
-
-            Callback(String field) {
-                this.field = field;
-            }
-
-            abstract void assign(double value);
-        }
+    private static ProfileApplicationManager getProfile() {
+        return ProfileManager.getInstance().getProfile(ProfileManager.getOwner());
     }
 
-    public static class Data {
-        public final Date date;
-        public final String iconCode;
-        public final double temperature; // Celsius
-        public final double windDirection; // Degrees
-        public final double windSpeed; // m/s
-
-        private Data(Date date, String iconCode, double temperature,
-                     double windDirection, double windSpeed) {
-            this.date = date;
-            this.iconCode = iconCode != null ? iconCode.split("[_%.-]")[0] : null;
-            this.temperature = temperature;
-            this.windDirection = windDirection;
-            this.windSpeed = windSpeed;
-        }
+    @Override
+    public View.OnClickListener getClickListener() {
+        return clickListener;
     }
 }

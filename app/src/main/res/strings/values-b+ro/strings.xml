@@ -16,7 +16,6 @@
   -->
 
 <resources>
-    <string name="unavailable">Indisponibil</string>
     <string name="default_text">Implicit</string>
     <string name="about">Info</string>
     <string name="remove">Elimină</string>
@@ -57,18 +56,10 @@
     <string name="lock_gesture">Apasă de două ori pentru a bloca</string>
     <string name="legacy_lock_animation">Animație de blocare clasică</string>
     <string name="imperial_units">Unități imperiale</string>
-    <string name="weather_forecast">Prognoza meteo</string>
-    <string name="weather_location">Locație</string>
-    <string name="app_starter">Lansator de aplicații</string>
-    <string name="weather_app">Aplicație</string>
-    <string name="weather_app_builtin">Meteo integrat</string>
-    <string name="location_ip_based">Geolocație IP (Aproximativă)</string>
-    <string name="precise_location">Locație curentă (Exactă)</string>
     <string name="search_shortcut">Comandă rapidă căutare</string>
     <string name="clock">Ceas</string>
     <string name="seconds_as_number">Secunde ca număr</string>
     <string name="background">Fundal</string>
-    <string name="weather">Vreme</string>
     <string name="lock">blocare</string>
 
     <string name="default_position">Poziție implicită</string>
@@ -84,7 +75,6 @@
     <string name="read_notifications">Citește notificările</string>
     <string name="notifications_access">LokiLike are nevoie de acces la notificări pentru ca această funcție să funcționeze.</string>
 
-    <string name="location_reasoning">Permite accesul la locație din setările sistemului.</string>
 
     <string name="use_accessibility">Utilizează accesibilitatea</string>
     <string name="accessibility_notice">LokiLike are nevoie de acces la serviciile de accesibilitate pentru ca această funcție să funcționeze.</string>
@@ -177,48 +167,6 @@
 
     <string name="done">Gata</string>
 
-    <string name="clear_sky">Senin</string>
-    <string name="cloudy">Noros</string>
-    <string name="fair">Frumos</string>
-    <string name="fog">Ceață</string>
-    <string name="heavy_rain">Ploaie torențială</string>
-    <string name="heavy_rain_and_thunder">Ploaie torențială și tunete</string>
-    <string name="heavy_rain_showers">Averse de ploaie torențială</string>
-    <string name="heavy_rain_showers_and_thunder">Averse de ploaie torențială și tunete</string>
-    <string name="heavy_sleet">Lapoviță densă</string>
-    <string name="heavy_sleet_and_thunder">Lapoviță densă și tunete</string>
-    <string name="heavy_sleet_showers">Averse de lapoviță densă</string>
-    <string name="heavy_sleet_showers_and_thunder">Averse de lapoviță densă și tunete</string>
-    <string name="heavy_snow">Ninsoare abundentă</string>
-    <string name="heavy_snow_and_thunder">Ninsoare abundentă și tunete</string>
-    <string name="heavy_snow_showers">Averse de ninsoare abundentă</string>
-    <string name="heavy_snow_showers_and_thunder">Averse de ninsoare abundentă și tunete</string>
-    <string name="light_rain">Ploaie ușoară</string>
-    <string name="light_rain_and_thunder">Ploaie ușoară și tunete</string>
-    <string name="light_rain_showers">Averse de ploaie ușoară</string>
-    <string name="light_rain_showers_and_thunder">Averse de ploaie ușoară și tunete</string>
-    <string name="light_sleet">Lapoviță ușoară</string>
-    <string name="light_sleet_and_thunder">Lapoviță ușoară și tunete</string>
-    <string name="light_sleet_showers">Averse de lapoviță ușoară</string>
-    <string name="light_snow">Ninsoare ușoară</string>
-    <string name="light_snow_and_thunder">Ninsoare ușoară și tunete</string>
-    <string name="light_snow_showers">Averse de ninsoare ușoară</string>
-    <string name="light_sleet_showers_and_thunder">Averse de lapoviță ușoară și tunete</string>
-    <string name="light_snow_showers_and_thunder">Averse de ninsoare ușoară și tunete</string>
-    <string name="partly_cloudy">Parțial noros</string>
-    <string name="rain">Ploaie</string>
-    <string name="rain_and_thunder">Ploaie și tunete</string>
-    <string name="rain_showers">Averse de ploaie</string>
-    <string name="rain_showers_and_thunder">Averse de ploaie și tunete</string>
-    <string name="sleet">Lapoviță</string>
-    <string name="sleet_and_thunder">Lapoviță și tunete</string>
-    <string name="sleet_showers">Averse de lapoviță</string>
-    <string name="sleet_showers_and_thunder">Averse de lapoviță și tunete</string>
-    <string name="snow">Zăpadă</string>
-    <string name="snow_and_thunder">Zăpadă și tunete</string>
-    <string name="snow_showers">Averse de zăpadă</string>
-    <string name="snow_showers_and_thunder">Averse de zăpadă și tunete</string>
-    <string name="weather_source">Sursa: met.no</string>
 
     <string name="accessibility_service_description">Acest serviciu are unicul scop de a activa gestul de blocare a ecranului pe ecranul principal. Nu colectează și nu partajează date cu terți.</string>
 </resources>

@@ -16,7 +16,6 @@
   -->
 
 <resources>
-    <string name="unavailable">Nem érhető el</string>
     <string name="default_text">Alapértelmezett</string>
     <string name="about">Infó</string>
     <string name="remove">Eltávolítás</string>
@@ -57,18 +56,10 @@
     <string name="lock_gesture">Dupla koppintás a lezáráshoz</string>
     <string name="legacy_lock_animation">Hagyományos zárási animáció</string>
     <string name="imperial_units">Imperiális mértékegységek</string>
-    <string name="weather_forecast">Időjárás előrejelzés</string>
-    <string name="weather_location">Helyszín</string>
-    <string name="app_starter">Alkalmazásindító</string>
-    <string name="weather_app">Alkalmazás</string>
-    <string name="weather_app_builtin">Beépített időjárás</string>
-    <string name="location_ip_based">IP-alapú helymeghatározás (hozzávetőleges)</string>
-    <string name="precise_location">Jelenlegi tartózkodási hely (pontos)</string>
     <string name="search_shortcut">Keresési parancsikon</string>
     <string name="clock">Óra</string>
     <string name="seconds_as_number">Másodpercek számként</string>
     <string name="background">Háttér</string>
-    <string name="weather">Időjárás</string>
     <string name="lock">lezárás</string>
 
     <string name="default_position">Alapértelmezett pozíció</string>
@@ -84,7 +75,6 @@
     <string name="read_notifications">Értesítések olvasása</string>
     <string name="notifications_access">A funkció működéséhez a LokiLike hozzá kell férnie az értesítésekhez.</string>
 
-    <string name="location_reasoning">Engedélyezze a helyhozzáférést a rendszerbeállításokban.</string>
 
     <string name="use_accessibility">Kisegítő lehetőségek használata</string>
     <string name="accessibility_notice">A funkció működéséhez a LokiLike hozzá kell férnie a kisegítő szolgáltatásokhoz.</string>
@@ -177,48 +167,6 @@
 
     <string name="done">Kész</string>
 
-    <string name="clear_sky">Tiszta égbolt</string>
-    <string name="cloudy">Felhős</string>
-    <string name="fair">Derült</string>
-    <string name="fog">Köd</string>
-    <string name="heavy_rain">Heves esőzés</string>
-    <string name="heavy_rain_and_thunder">Heves esőzés és villámlás</string>
-    <string name="heavy_rain_showers">Heves záporok</string>
-    <string name="heavy_rain_showers_and_thunder">Heves zivatarok</string>
-    <string name="heavy_sleet">Heves havas eső</string>
-    <string name="heavy_sleet_and_thunder">Heves zivatar havas esővel</string>
-    <string name="heavy_sleet_showers">Heves záporok havas esővel</string>
-    <string name="heavy_sleet_showers_and_thunder">Heves zivatarok havas esővel</string>
-    <string name="heavy_snow">Erős havazás</string>
-    <string name="heavy_snow_and_thunder">Erős havazás és villámlás</string>
-    <string name="heavy_snow_showers">Erős hózáporok</string>
-    <string name="heavy_snow_showers_and_thunder">Erős hózivatarok</string>
-    <string name="light_rain">Gyenge eső</string>
-    <string name="light_rain_and_thunder">Gyenge eső és villámlás</string>
-    <string name="light_rain_showers">Gyenge záporok</string>
-    <string name="light_rain_showers_and_thunder">Gyenge zivatarok</string>
-    <string name="light_sleet">Gyenge havas eső</string>
-    <string name="light_sleet_and_thunder">Gyenge zivatar havas esővel</string>
-    <string name="light_sleet_showers">Gyenge záporok havas esővel</string>
-    <string name="light_snow">Gyenge havazás</string>
-    <string name="light_snow_and_thunder">Gyenge havazás és villámlás</string>
-    <string name="light_snow_showers">Gyenge hózáporok</string>
-    <string name="light_sleet_showers_and_thunder">Gyenge zivatarok havas esővel</string>
-    <string name="light_snow_showers_and_thunder">Gyenge hózivatarok</string>
-    <string name="partly_cloudy">Részben felhős</string>
-    <string name="rain">Eső</string>
-    <string name="rain_and_thunder">Eső és villámlás</string>
-    <string name="rain_showers">Záporok</string>
-    <string name="rain_showers_and_thunder">Zivatarok</string>
-    <string name="sleet">Havas eső</string>
-    <string name="sleet_and_thunder">Zivatar havas esővel</string>
-    <string name="sleet_showers">Záporok havas esővel</string>
-    <string name="sleet_showers_and_thunder">Zivatarok havas esővel</string>
-    <string name="snow">Havazás</string>
-    <string name="snow_and_thunder">Havazás és villámlás</string>
-    <string name="snow_showers">Hózáporok</string>
-    <string name="snow_showers_and_thunder">Hózivatarok</string>
-    <string name="weather_source">Forrás: met.no</string>
 
     <string name="accessibility_service_description">A szolgáltatás kizárólag a kezdőképernyőn történő képernyőlezáró gesztus lehetővé tételére szolgál. Nem gyűjt és nem oszt meg adatokat harmadik felekkel.</string>
 </resources>

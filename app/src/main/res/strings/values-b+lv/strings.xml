@@ -16,7 +16,6 @@
   -->
 
 <resources>
-    <string name="unavailable">Nav pieejams</string>
     <string name="default_text">Noklusējuma</string>
     <string name="about">Info</string>
     <string name="remove">Noņemt</string>
@@ -57,18 +56,10 @@
     <string name="lock_gesture">Dubultskāriens, lai bloķētu</string>
     <string name="legacy_lock_animation">Klasiskā bloķēšanas animācija</string>
     <string name="imperial_units">Imperiālās mērvienības</string>
-    <string name="weather_forecast">Laika ziņas</string>
-    <string name="weather_location">Atrašanās vieta</string>
-    <string name="app_starter">Lietotņu palaidējs</string>
-    <string name="weather_app">Lietotne</string>
-    <string name="weather_app_builtin">Iebūvēts laiks</string>
-    <string name="location_ip_based">IP ģeolokācija (aptuvena)</string>
-    <string name="precise_location">Pašreizējā atrašanās vieta (precīza)</string>
     <string name="search_shortcut">Meklēšanas īsceļš</string>
     <string name="clock">Pulkstenis</string>
     <string name="seconds_as_number">Sekundes kā skaitli</string>
     <string name="background">Fons</string>
-    <string name="weather">Laikapstākļi</string>
     <string name="lock">bloķēt</string>
 
     <string name="default_position">Noklusējuma pozīcija</string>
@@ -84,7 +75,6 @@
     <string name="read_notifications">Lasīt paziņojumus</string>
     <string name="notifications_access">LokiLike nepieciešama piekļuve paziņojumiem, lai šī funkcija darbotos.</string>
 
-    <string name="location_reasoning">Atļaujiet piekļuvi atrašanās vietai sistēmas iestatījumos.</string>
 
     <string name="use_accessibility">Izmantot pieejamību</string>
     <string name="accessibility_notice">LokiLike nepieciešama piekļuve pieejamības pakalpojumiem, lai šī funkcija darbotos.</string>
@@ -177,48 +167,6 @@
 
     <string name="done">Gatavs</string>
 
-    <string name="clear_sky">Skaidrs</string>
-    <string name="cloudy">Mākoņains</string>
-    <string name="fair">Gaišs</string>
-    <string name="fog">Migla</string>
-    <string name="heavy_rain">Spēcīgs lietus</string>
-    <string name="heavy_rain_and_thunder">Spēcīgs lietus un pērkons</string>
-    <string name="heavy_rain_showers">Spēcīgas lietus gāzes</string>
-    <string name="heavy_rain_showers_and_thunder">Spēcīgas lietus gāzes un pērkons</string>
-    <string name="heavy_sleet">Spēcīgs slapjš sniegs</string>
-    <string name="heavy_sleet_and_thunder">Spēcīgs slapjš sniegs un pērkons</string>
-    <string name="heavy_sleet_showers">Spēcīgas slapja sniega brāzmas</string>
-    <string name="heavy_sleet_showers_and_thunder">Spēcīgas slapja sniega brāzmas un pērkons</string>
-    <string name="heavy_snow">Spēcīgs sniegs</string>
-    <string name="heavy_snow_and_thunder">Spēcīgs sniegs un pērkons</string>
-    <string name="heavy_snow_showers">Spēcīgas sniega brāzmas</string>
-    <string name="heavy_snow_showers_and_thunder">Spēcīgas sniega brāzmas un pērkons</string>
-    <string name="light_rain">Viegls lietus</string>
-    <string name="light_rain_and_thunder">Viegls lietus un pērkons</string>
-    <string name="light_rain_showers">Vieglas lietus gāzes</string>
-    <string name="light_rain_showers_and_thunder">Vieglas lietus gāzes un pērkons</string>
-    <string name="light_sleet">Viegls slapjš sniegs</string>
-    <string name="light_sleet_and_thunder">Viegls slapjš sniegs un pērkons</string>
-    <string name="light_sleet_showers">Vieglas slapja sniega brāzmas</string>
-    <string name="light_snow">Viegls sniegs</string>
-    <string name="light_snow_and_thunder">Viegls sniegs un pērkons</string>
-    <string name="light_snow_showers">Vieglas sniega brāzmas</string>
-    <string name="light_sleet_showers_and_thunder">Vieglas slapja sniega brāzmas un pērkons</string>
-    <string name="light_snow_showers_and_thunder">Vieglas sniega brāzmas un pērkons</string>
-    <string name="partly_cloudy">Daļēji mākoņains</string>
-    <string name="rain">Lietus</string>
-    <string name="rain_and_thunder">Lietus un pērkons</string>
-    <string name="rain_showers">Lietus gāzes</string>
-    <string name="rain_showers_and_thunder">Lietus gāzes un pērkons</string>
-    <string name="sleet">Slapjš sniegs</string>
-    <string name="sleet_and_thunder">Slapjš sniegs un pērkons</string>
-    <string name="sleet_showers">Slapja sniega brāzmas</string>
-    <string name="sleet_showers_and_thunder">Slapja sniega brāzmas un pērkons</string>
-    <string name="snow">Sniegs</string>
-    <string name="snow_and_thunder">Sniegs un pērkons</string>
-    <string name="snow_showers">Sniega brāzmas</string>
-    <string name="snow_showers_and_thunder">Sniega brāzmas un pērkons</string>
-    <string name="weather_source">Avots: met.no</string>
 
     <string name="accessibility_service_description">Pakalpojuma vienīgais mērķis ir iespējot ekrāna bloķēšanas žestu sākuma ekrānā. Tas neievāc un neizpauž datus trešajām personām.</string>
 </resources>

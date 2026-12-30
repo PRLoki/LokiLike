@@ -34,8 +34,8 @@ kept alive and improved step by step.
 - **Application Customization**\
   Customize your home screen with various icon packs and shapes to personalize your experience.
 
-- **Built-In Weather Widget**\
-  Check current weather conditions and forecasts right from your home screen.
+- **Weather App Shortcut**\
+  Open your installed weather app right from your home screen. With [Breezy Weather](https://github.com/breezy-weather/breezy-weather), the current conditions and temperature are shown as well.
 
 - **Minimalistic Media Player Controls**\
   Manage your media playback easily with integrated controls.

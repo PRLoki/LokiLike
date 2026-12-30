@@ -229,7 +229,7 @@ public class Launcher extends ThemedActivity {
         Calendar calendar = new Calendar();
         glance.attachViewExtension(calendar);
         glance.attachDialogExtension(new Media(), listener);
-        glance.attachDialogExtension(new Weather(), listener);
+        glance.attachViewExtension(new Weather());
     }
 
     public void displayLauncherOptions(Launcher activity, SheetsFocusController controller) {

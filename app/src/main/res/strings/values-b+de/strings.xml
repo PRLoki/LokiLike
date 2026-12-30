@@ -16,7 +16,6 @@
   -->
 
 <resources>
-    <string name="unavailable">Nicht verfügbar</string>
     <string name="default_text">Standard</string>
     <string name="about">Info</string>
     <string name="remove">Entfernen</string>
@@ -57,19 +56,22 @@
     <string name="lock_gesture">Doppeltippen zum Sperren</string>
     <string name="legacy_lock_animation">Klassische Sperranimation</string>
     <string name="imperial_units">Imperiale Einheiten</string>
-    <string name="weather_forecast">Wettervorhersage</string>
-    <string name="weather_location">Standort</string>
-    <string name="app_starter">App-Starter</string>
-    <string name="weather_app">App</string>
-    <string name="weather_app_builtin">Eingebautes Wetter</string>
-    <string name="app_starter_hint">Öffnet beim Tippen auf das Wettersymbol die gewählte App statt der eingebauten Wetterübersicht.</string>
-    <string name="location_ip_based">IP-Geolokalisierung (Grob)</string>
-    <string name="precise_location">Aktueller Standort (Genaue)</string>
+    <string name="weather_section">Wetter / App-Verknüpfung</string>
+    <string name="weather_show">Auf Startbildschirm anzeigen</string>
+    <string name="weather_tap_action">Beim Antippen öffnen</string>
+    <string name="weather_app_automatic">Automatisch</string>
+    <string name="weather_app_detected">Automatisch (%1$s)</string>
+    <string name="weather_app_none">Keine Wetter-App gefunden</string>
+    <string name="weather_access">Wetter von Breezy anzeigen</string>
+    <string name="weather_access_granted">Erlaubt</string>
+    <string name="weather_access_denied">Tippen, um es zu erlauben</string>
+    <string name="weather_hint">Wetter und Temperatur gibt es nur mit Breezy Weather.</string>
+    <string name="weather_info">So funktioniert’s</string>
+    <string name="weather_info_text">Das runde Symbol auf dem Startbildschirm öffnet eine App deiner Wahl.\n\n• Mit Breezy Weather zeigt es das aktuelle Wetter und die Temperatur. Dafür musst du den Zugriff einmal erlauben.\n\n• Bei jeder anderen App zeigt es das Symbol dieser App.\n\n• Bei „Automatisch“ sucht LokiLike nach einer installierten Wetter-App. Gibt es keine, erscheint kein Symbol.\n\nLokiLike ruft selbst keine Wetterdaten aus dem Internet ab und braucht keinen Zugriff auf deinen Standort.</string>
     <string name="search_shortcut">Suche-Verknüpfung</string>
     <string name="clock">Uhr</string>
     <string name="seconds_as_number">Sekunden als Zahl</string>
     <string name="background">Hintergrund</string>
-    <string name="weather">Wetter</string>
     <string name="lock">Sperren</string>
 
     <string name="default_position">Standardposition</string>
@@ -85,7 +87,6 @@
     <string name="read_notifications">Benachrichtigungen lesen</string>
     <string name="notifications_access">LokiLike benötigt Zugriff auf Benachrichtigungen, damit diese Funktion funktioniert.</string>
 
-    <string name="location_reasoning">Erlaube den Standortzugriff in den Systemeinstellungen.</string>
 
     <string name="use_accessibility">Eingabehilfe nutzen</string>
     <string name="accessibility_notice">LokiLike benötigt Zugriff auf die Barrierefreiheitsdienste, damit diese Funktion funktioniert.</string>
@@ -183,48 +184,6 @@
 
     <string name="done">Fertig</string>
 
-    <string name="clear_sky">Klar</string>
-    <string name="cloudy">Bewölkt</string>
-    <string name="fair">Heiter</string>
-    <string name="fog">Nebel</string>
-    <string name="heavy_rain">Starker Regen</string>
-    <string name="heavy_rain_and_thunder">Starker Regen und Donner</string>
-    <string name="heavy_rain_showers">Starke Regenschauer</string>
-    <string name="heavy_rain_showers_and_thunder">Starke Regenschauer und Donner</string>
-    <string name="heavy_sleet">Starker Schneeregen</string>
-    <string name="heavy_sleet_and_thunder">Starker Schneeregen und Donner</string>
-    <string name="heavy_sleet_showers">Starke Schneeregen-Schauer</string>
-    <string name="heavy_sleet_showers_and_thunder">Starke Schneeregen-Schauer und Donner</string>
-    <string name="heavy_snow">Starker Schneefall</string>
-    <string name="heavy_snow_and_thunder">Starker Schneefall und Donner</string>
-    <string name="heavy_snow_showers">Starke Schneeschauer</string>
-    <string name="heavy_snow_showers_and_thunder">Starke Schneeschauer und Donner</string>
-    <string name="light_rain">Leichter Regen</string>
-    <string name="light_rain_and_thunder">Leichter Regen und Donner</string>
-    <string name="light_rain_showers">Leichte Regenschauer</string>
-    <string name="light_rain_showers_and_thunder">Leichte Regenschauer und Donner</string>
-    <string name="light_sleet">Leichter Schneeregen</string>
-    <string name="light_sleet_and_thunder">Leichter Schneeregen und Donner</string>
-    <string name="light_sleet_showers">Leichte Schneeregen-Schauer</string>
-    <string name="light_snow">Leichter Schneefall</string>
-    <string name="light_snow_and_thunder">Leichter Schneefall und Donner</string>
-    <string name="light_snow_showers">Leichte Schneeschauer</string>
-    <string name="light_sleet_showers_and_thunder">Leichte Schneeregen-Schauer und Donner</string>
-    <string name="light_snow_showers_and_thunder">Leichte Schneeschauer und Donner</string>
-    <string name="partly_cloudy">Teils bewölkt</string>
-    <string name="rain">Regen</string>
-    <string name="rain_and_thunder">Regen und Donner</string>
-    <string name="rain_showers">Regenschauer</string>
-    <string name="rain_showers_and_thunder">Regenschauer und Donner</string>
-    <string name="sleet">Schneeregen</string>
-    <string name="sleet_and_thunder">Schneeregen und Donner</string>
-    <string name="sleet_showers">Schneeregen-Schauer</string>
-    <string name="sleet_showers_and_thunder">Schneeregen-Schauer und Donner</string>
-    <string name="snow">Schnee</string>
-    <string name="snow_and_thunder">Schneefall und Donner</string>
-    <string name="snow_showers">Schneeschauer</string>
-    <string name="snow_showers_and_thunder">Schneeschauer und Donner</string>
-    <string name="weather_source">Quelle: met.no</string>
 
     <string name="accessibility_service_description">Dieser Dienst dient ausschließlich dazu, die Bildschirmsperre-Geste auf dem Startbildschirm zu ermöglichen. Er sammelt oder teilt keine Daten mit Dritten.</string>
 </resources>

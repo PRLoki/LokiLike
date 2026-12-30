@@ -16,7 +16,6 @@
   -->
 
 <resources>
-    <string name="unavailable">Nedostupné</string>
     <string name="default_text">Predvolené</string>
     <string name="about">Informácie</string>
     <string name="remove">Odstrániť</string>
@@ -57,18 +56,10 @@
     <string name="lock_gesture">Dvojitým klepnutím zamknúť</string>
     <string name="legacy_lock_animation">Pôvodná animácia uzamknutia</string>
     <string name="imperial_units">Imperiálne jednotky</string>
-    <string name="weather_forecast">Predpoveď počasia</string>
-    <string name="weather_location">Lokalita</string>
-    <string name="app_starter">Spúšťač aplikácií</string>
-    <string name="weather_app">Aplikácia</string>
-    <string name="weather_app_builtin">Vestavané počasie</string>
-    <string name="location_ip_based">Geolokácia IP (približná)</string>
-    <string name="precise_location">Aktuálna poloha (presná)</string>
     <string name="search_shortcut">Skratka vyhľadávania</string>
     <string name="clock">Hodiny</string>
     <string name="seconds_as_number">Sekundy ako číslo</string>
     <string name="background">Pozadie</string>
-    <string name="weather">Počasie</string>
     <string name="lock">zamknúť</string>
 
     <string name="default_position">Predvolená pozícia</string>
@@ -84,7 +75,6 @@
     <string name="read_notifications">Čítať upozornenia</string>
     <string name="notifications_access">Na fungovanie tejto funkcie potrebuje LokiLike prístup k upozorneniam.</string>
 
-    <string name="location_reasoning">Povoľte prístup k polohe v nastaveniach systému.</string>
 
     <string name="use_accessibility">Použiť zjednodušenie ovládania</string>
     <string name="accessibility_notice">Na fungovanie tejto funkcie potrebuje LokiLike prístup k službám zjednodušenia ovládania.</string>
@@ -177,48 +167,6 @@
 
     <string name="done">Hotovo</string>
 
-    <string name="clear_sky">Jasno</string>
-    <string name="cloudy">Zamračené</string>
-    <string name="fair">Jasno</string>
-    <string name="fog">Hmla</string>
-    <string name="heavy_rain">Silný dážď</string>
-    <string name="heavy_rain_and_thunder">Silný dážď a búrky</string>
-    <string name="heavy_rain_showers">Silné prehánky</string>
-    <string name="heavy_rain_showers_and_thunder">Silné prehánky a búrky</string>
-    <string name="heavy_sleet">Silný dážď so snehom</string>
-    <string name="heavy_sleet_and_thunder">Silný dážď so snehom a búrky</string>
-    <string name="heavy_sleet_showers">Silné prehánky dažďa so snehom</string>
-    <string name="heavy_sleet_showers_and_thunder">Silné prehánky dažďa so snehom a búrky</string>
-    <string name="heavy_snow">Silné sneženie</string>
-    <string name="heavy_snow_and_thunder">Silné sneženie a búrky</string>
-    <string name="heavy_snow_showers">Silné snehové prehánky</string>
-    <string name="heavy_snow_showers_and_thunder">Silné snehové prehánky a búrky</string>
-    <string name="light_rain">Slabý dážď</string>
-    <string name="light_rain_and_thunder">Slabý dážď a búrky</string>
-    <string name="light_rain_showers">Slabé prehánky</string>
-    <string name="light_rain_showers_and_thunder">Slabé prehánky a búrky</string>
-    <string name="light_sleet">Slabý dážď so snehom</string>
-    <string name="light_sleet_and_thunder">Slabý dážď so snehom a búrky</string>
-    <string name="light_sleet_showers">Slabé prehánky dažďa so snehom</string>
-    <string name="light_snow">Slabé sneženie</string>
-    <string name="light_snow_and_thunder">Slabé sneženie a búrky</string>
-    <string name="light_snow_showers">Slabé snehové prehánky</string>
-    <string name="light_sleet_showers_and_thunder">Slabé prehánky dažďa so snehom a búrky</string>
-    <string name="light_snow_showers_and_thunder">Slabé snehové prehánky a búrky</string>
-    <string name="partly_cloudy">Polooblačno</string>
-    <string name="rain">Dážď</string>
-    <string name="rain_and_thunder">Dážď a búrky</string>
-    <string name="rain_showers">Prehánky</string>
-    <string name="rain_showers_and_thunder">Prehánky a búrky</string>
-    <string name="sleet">Dážď so snehom</string>
-    <string name="sleet_and_thunder">Dážď so snehom a búrky</string>
-    <string name="sleet_showers">Prehánky dažďa so snehom</string>
-    <string name="sleet_showers_and_thunder">Prehánky dažďa so snehom a búrky</string>
-    <string name="snow">Sneh</string>
-    <string name="snow_and_thunder">Sneženie a búrky</string>
-    <string name="snow_showers">Snehové prehánky</string>
-    <string name="snow_showers_and_thunder">Snehové prehánky a búrky</string>
-    <string name="weather_source">Zdroj: met.no</string>
 
     <string name="accessibility_service_description">Služba má jediný účel, a to povoliť gesto uzamknutia obrazovky na domovskej obrazovke. Nezhromažďuje ani nezdieľa údaje so žiadnou treťou stranou.</string>
 </resources>
