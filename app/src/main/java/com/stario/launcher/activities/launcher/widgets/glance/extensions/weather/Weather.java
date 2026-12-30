@@ -743,6 +743,9 @@ public class Weather extends GlanceDialogExtension {
                     for (IpApiEntry.Callback callback : entry.callback) {
                         callback.assign(jsonObject.getDouble(callback.field));
                     }
+
+                    // Do not share the IP address with more services than necessary
+                    return;
                 } else {
                     Log.w(TAG, "getWeatherInfo: Server returned non-OK status: " + responseCode);
                 }

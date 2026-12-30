@@ -68,6 +68,7 @@ public class NotificationService extends NotificationListenerService {
         try {
             Intent intent = new Intent();
             intent.setAction(NOTIFICATIONS_EVENT);
+            intent.setPackage(getPackageName());
 
             intent.putExtra(TARGET_NOTIFICATION,
                     convertToNotificationMap(getActiveNotifications()));
@@ -102,6 +103,7 @@ public class NotificationService extends NotificationListenerService {
     private void sendBroadcastForNotification(StatusBarNotification notification) {
         Intent intent = new Intent();
         intent.setAction(UPDATE_NOTIFICATIONS);
+        intent.setPackage(getPackageName());
 
         int count = 0;
         for (StatusBarNotification statusBarNotification : getActiveNotifications()) {

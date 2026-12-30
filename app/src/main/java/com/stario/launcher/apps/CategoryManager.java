@@ -422,10 +422,14 @@ public final class CategoryManager {
     }
 
     public synchronized void removeApplication(LauncherApplication application) {
-        int index = indexOf(application.getCategory());
+        // The category of the application might change before the task runs
+        UUID identifier = application.getCategory();
 
-        if (index != NO_CATEGORY) {
-            UiUtils.post(() -> {
+        UiUtils.post(() -> {
+            // Look up the index only now, as previous tasks might have shifted it
+            int index = indexOf(identifier);
+
+            if (index != NO_CATEGORY) {
                 Category category = get(index);
                 category.removeApplication(application);
 
@@ -441,8 +445,8 @@ public final class CategoryManager {
                         listener.onRemoved(category);
                     }
                 }
-            });
-        }
+            }
+        });
     }
 
     public void swap(int index1, int index2) {

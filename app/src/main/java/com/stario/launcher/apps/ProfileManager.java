@@ -60,6 +60,10 @@ public final class ProfileManager {
         // everything else to guarantee that the instance will be supplied.
         instance = this;
 
+        // Applications are loaded in the background and need the owner,
+        // so it has to be known before any profile is created.
+        owner = Process.myUserHandle();
+
         this.iconPacks = IconPackManager.from(stario, this::update);
         this.listeners = Collections.synchronizedList(new ArrayList<>());
         this.profilesList = new ArrayList<>();
@@ -83,9 +87,6 @@ public final class ProfileManager {
             UserHandle handle = profiles.get(index);
 
             ProfileApplicationManager manager = new ProfileApplicationManager(stario, handle);
-            if (owner != null) {
-                owner = handle;
-            }
 
             profilesMap.put(handle, manager);
             profilesList.add(manager);
@@ -95,11 +96,6 @@ public final class ProfileManager {
                     listener.onInserted(handle);
                 }
             }
-        }
-
-        // there should always be a profile, if not, something TERRIBLE happened
-        if (owner == null) {
-            owner = Process.myUserHandle();
         }
     }
 

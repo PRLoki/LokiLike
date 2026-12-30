@@ -33,6 +33,7 @@ import android.view.WindowManager;
 import android.view.animation.DecelerateInterpolator;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.core.math.MathUtils;
 
@@ -113,12 +114,9 @@ public class Launcher extends ThemedActivity {
             setRearrangeable(false);
         });
 
-        if (Utils.isMinimumSDK(Build.VERSION_CODES.TIRAMISU)) {
-            registerReceiver(killReceiver, new IntentFilter(ACTION_KILL_TASK), RECEIVER_EXPORTED);
-        } else {
-            //noinspection UnspecifiedRegisterReceiverFlag
-            registerReceiver(killReceiver, new IntentFilter(ACTION_KILL_TASK));
-        }
+        // Only this application is allowed to request closing old tasks
+        ContextCompat.registerReceiver(this, killReceiver,
+                new IntentFilter(ACTION_KILL_TASK), ContextCompat.RECEIVER_NOT_EXPORTED);
 
         Window window = getWindow();
         window.clearFlags(WindowManager.LayoutParams.FLAG_SPLIT_TOUCH);

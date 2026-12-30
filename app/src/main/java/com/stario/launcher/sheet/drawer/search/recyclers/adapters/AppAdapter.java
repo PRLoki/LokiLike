@@ -25,6 +25,7 @@ import android.text.style.StyleSpan;
 import android.view.View;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.stario.launcher.apps.LauncherApplication;
@@ -77,6 +78,11 @@ public class AppAdapter extends RecyclerApplicationAdapter
         return applications.size();
     }
 
+    @Nullable
+    public LauncherApplication getFirstResult() {
+        return applications.isEmpty() ? null : applications.get(0);
+    }
+
     @SuppressLint("NotifyDataSetChanged")
     @Override
     public void update(String query) {
@@ -96,7 +102,7 @@ public class AppAdapter extends RecyclerApplicationAdapter
 
             for (ProfileApplicationManager manager : profileManagers) {
                 for (int index = 0; index < (showHiddenItems ?
-                        manager.getSize() : manager.getActualSize()); index++) {
+                        manager.getActualSize() : manager.getSize()); index++) {
                     LauncherApplication application = showHiddenItems ?
                             manager.get(index, true) : manager.get(index);
 

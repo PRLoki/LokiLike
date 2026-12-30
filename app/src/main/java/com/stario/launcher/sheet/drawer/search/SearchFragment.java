@@ -85,6 +85,7 @@ public class SearchFragment extends Fragment {
     private HomeWatcher homeWatcher;
     private RecyclerView options;
     private RecyclerView apps;
+    private AppAdapter appAdapter;
     private ViewGroup content;
     private View base;
     private boolean contactsPermissionRequested;
@@ -169,7 +170,7 @@ public class SearchFragment extends Fragment {
         apps.setLayoutManager(gridLayoutManager);
         apps.setItemAnimator(null);
 
-        AppAdapter appAdapter = new AppAdapter(activity);
+        appAdapter = new AppAdapter(activity);
 
         apps.setAdapter(appAdapter);
 
@@ -504,7 +505,7 @@ public class SearchFragment extends Fragment {
         if (activity.checkSelfPermission(Manifest.permission.READ_CONTACTS) ==
                 PackageManager.PERMISSION_GRANTED) {
             findContact(query, requestId);
-        } else if (!contactsPermissionRequested) {
+        } else if (!contactsPermissionRequested && appAdapter.getFirstResult() == null) {
             contactsPermissionRequested = true;
             activity.requestPermissions(new String[]{Manifest.permission.READ_CONTACTS},
                     grantResults -> {
@@ -548,6 +549,13 @@ public class SearchFragment extends Fragment {
         }
 
         if (contact != null && LocalSearch.openContact(activity, contact)) {
+            return;
+        }
+
+        LauncherApplication firstResult = appAdapter.getFirstResult();
+        if (firstResult != null) {
+            firstResult.launch(activity);
+
             return;
         }
 
