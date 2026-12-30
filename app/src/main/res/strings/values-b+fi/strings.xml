@@ -37,7 +37,6 @@
     <string name="rearrange">Järjestä uudelleen</string>
 
     <string name="preferences">Asetukset</string>
-    <string name="notification_dots">Ilmoituspisteet</string>
     <string name="vibrations">Värinät</string>
     <string name="theme">Teema</string>
     <string name="pages">Sivujen hallinta</string>
@@ -103,8 +102,6 @@
     <string name="hidden_apps">Piilotetut sovellukset</string>
 
     <string name="license">Lisenssi</string>
-    <string name="main_dependencies">Pääriippuvuudet</string>
-    <string name="all_dependencies">Kaikki riippuvuudet</string>
 
     <string name="nothing_here_yet">Ei mitään täällä vielä!</string>
     <string name="create_a_widget">Lisää widget</string>
@@ -146,7 +143,6 @@
     <string name="category_warning">Tämä luo uuden luokan annetulla nimellä.</string>
 
     <string name="briefing">Yhteenveto</string>
-    <string name="briefing_configurator">Yhteenveto</string>
     <string name="import_feed">Tuo syöte</string>
     <string name="link_feed">Tuo</string>
     <string name="unknown_feed">Tuntematon syöte</string>
@@ -168,4 +164,25 @@
 
 
     <string name="accessibility_service_description">Palvelun ainoa tarkoitus on mahdollistaa näytön lukitusele aloitusnäytöllä. Se ei kerää tai jaa tietoja kolmansille osapuolille.</string>
+    <string name="weather_section">Sää / Sovelluksen pikakuvake</string>
+    <string name="weather_show">Näytä aloitusnäytöllä</string>
+    <string name="weather_tap_action">Avaa napautettaessa</string>
+    <string name="weather_app_automatic">Automaattinen</string>
+    <string name="weather_app_detected">Automaattinen (%1$s)</string>
+    <string name="weather_app_none">Sääsovellusta ei löytynyt</string>
+    <string name="weather_access">Näytä Breezyn sää</string>
+    <string name="weather_access_granted">Sallittu</string>
+    <string name="weather_access_denied">Salli napauttamalla</string>
+    <string name="weather_hint">Sää ja lämpötila ovat saatavilla vain Breezy Weatherin kanssa.</string>
+    <string name="weather_info">Näin se toimii</string>
+    <string name="weather_info_text">Aloitusnäytön pyöreä kuvake avaa valitsemasi sovelluksen.\n\n• Breezy Weatherin kanssa se näyttää nykyisen sään ja lämpötilan. Käyttöoikeus on sallittava kerran.\n\n• Muiden sovellusten kanssa se näyttää kyseisen sovelluksen kuvakkeen.\n\n• Kun valittuna on ”Automaattinen”, LokiLike etsii asennetun sääsovelluksen. Jos sellaista ei ole, kuvaketta ei näytetä.\n\nLokiLike ei hae säätietoja internetistä eikä tarvitse sijaintiasi.</string>
+    <string name="lock_widgets">Lukitse widgetit</string>
+    <string name="unlock_widgets">Avaa widgetien lukitus</string>
+    <string name="widgets_locked">Lukittu</string>
+    <string name="hold_to_unlock">Avaa pitämällä painettuna</string>
+    <string name="unlocking">Avataan…</string>
+    <string name="move_up">Siirrä ylös</string>
+    <string name="move_down">Siirrä alas</string>
+    <string name="move_left">Siirrä vasemmalle</string>
+    <string name="move_right">Siirrä oikealle</string>
 </resources>

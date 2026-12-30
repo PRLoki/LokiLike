@@ -37,7 +37,6 @@
     <string name="rearrange">Переупорядочить</string>
 
     <string name="preferences">Настройки</string>
-    <string name="notification_dots">Индикаторы уведомлений</string>
     <string name="vibrations">Вибрация</string>
     <string name="theme">Тема</string>
     <string name="pages">Диспетчер страниц</string>
@@ -103,8 +102,6 @@
     <string name="hidden_apps">Скрытые приложения</string>
 
     <string name="license">Лицензия</string>
-    <string name="main_dependencies">Основные зависимости</string>
-    <string name="all_dependencies">Все зависимости</string>
 
     <string name="nothing_here_yet">Здесь пока ничего нет!</string>
     <string name="create_a_widget">Добавить виджет</string>
@@ -151,7 +148,6 @@
     <string name="category_warning">Будет создана новая категория с указанным названием.</string>
 
     <string name="briefing">Ваш дайджест</string>
-    <string name="briefing_configurator">Дайджест</string>
     <string name="import_feed">Импортировать ленту</string>
     <string name="link_feed">Импорт</string>
     <string name="unknown_feed">Неизвестная лента</string>
@@ -173,4 +169,21 @@
 
 
     <string name="accessibility_service_description">Служба предназначена исключительно для включения жеста блокировки экрана на главном экране. Она не собирает и не передает данные третьим лицам.</string>
+    <string name="weather_section">Погода / Ярлык приложения</string>
+    <string name="weather_show">Показывать на главном экране</string>
+    <string name="weather_tap_action">Открывать при нажатии</string>
+    <string name="weather_app_automatic">Автоматически</string>
+    <string name="weather_app_detected">Автоматически (%1$s)</string>
+    <string name="weather_app_none">Приложение погоды не найдено</string>
+    <string name="weather_access">Показывать погоду из Breezy</string>
+    <string name="weather_access_granted">Разрешено</string>
+    <string name="weather_access_denied">Нажмите, чтобы разрешить</string>
+    <string name="weather_hint">Погода и температура доступны только с Breezy Weather.</string>
+    <string name="weather_info">Как это работает</string>
+    <string name="weather_info_text">Круглый значок на главном экране открывает выбранное вами приложение.\n\n• С Breezy Weather он показывает текущую погоду и температуру. Доступ нужно разрешить один раз.\n\n• С любым другим приложением он показывает значок этого приложения.\n\n• В режиме «Автоматически» LokiLike ищет установленное приложение погоды. Если его нет, значок не отображается.\n\nLokiLike не запрашивает данные о погоде из интернета и не нуждается в доступе к вашему местоположению.</string>
+    <string name="lock_widgets">Заблокировать виджеты</string>
+    <string name="unlock_widgets">Разблокировать виджеты</string>
+    <string name="widgets_locked">Заблокировано</string>
+    <string name="hold_to_unlock">Удерживайте для разблокировки</string>
+    <string name="unlocking">Разблокировка…</string>
 </resources>

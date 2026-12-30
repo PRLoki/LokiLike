@@ -37,7 +37,6 @@
     <string name="rearrange">Pārkārtot</string>
 
     <string name="preferences">Preferences</string>
-    <string name="notification_dots">Paziņojumu punkti</string>
     <string name="vibrations">Vibrācijas</string>
     <string name="theme">Motīvs</string>
     <string name="pages">Lapu pārvaldnieks</string>
@@ -103,8 +102,6 @@
     <string name="hidden_apps">Slēptās lietotnes</string>
 
     <string name="license">Licence</string>
-    <string name="main_dependencies">Galvenās atkarības</string>
-    <string name="all_dependencies">Visas atkarības</string>
 
     <string name="nothing_here_yet">Šeit vēl nekā nav!</string>
     <string name="create_a_widget">Pievienot logrīku</string>
@@ -147,7 +144,6 @@
     <string name="category_warning">Tiks izveidota jauna kategorija ar norādīto nosaukumu.</string>
 
     <string name="briefing">Jūsu apskats</string>
-    <string name="briefing_configurator">Apskats</string>
     <string name="import_feed">Importēt plūsmu</string>
     <string name="link_feed">Importēt</string>
     <string name="unknown_feed">Nezināma plūsma</string>
@@ -169,4 +165,25 @@
 
 
     <string name="accessibility_service_description">Pakalpojuma vienīgais mērķis ir iespējot ekrāna bloķēšanas žestu sākuma ekrānā. Tas neievāc un neizpauž datus trešajām personām.</string>
+    <string name="weather_section">Laikapstākļi / Lietotnes saīsne</string>
+    <string name="weather_show">Rādīt sākuma ekrānā</string>
+    <string name="weather_tap_action">Atvērt pieskaroties</string>
+    <string name="weather_app_automatic">Automātiski</string>
+    <string name="weather_app_detected">Automātiski (%1$s)</string>
+    <string name="weather_app_none">Laikapstākļu lietotne nav atrasta</string>
+    <string name="weather_access">Rādīt Breezy laikapstākļus</string>
+    <string name="weather_access_granted">Atļauts</string>
+    <string name="weather_access_denied">Pieskarieties, lai atļautu</string>
+    <string name="weather_hint">Laikapstākļi un temperatūra ir pieejami tikai ar Breezy Weather.</string>
+    <string name="weather_info">Kā tas darbojas</string>
+    <string name="weather_info_text">Apaļā ikona sākuma ekrānā atver jūsu izvēlētu lietotni.\n\n• Ar Breezy Weather tā rāda pašreizējos laikapstākļus un temperatūru. Piekļuve jāatļauj vienu reizi.\n\n• Ar jebkuru citu lietotni tā rāda šīs lietotnes ikonu.\n\n• Izvēloties “Automātiski”, LokiLike meklē instalētu laikapstākļu lietotni. Ja tādas nav, ikona netiek rādīta.\n\nLokiLike nepieprasa laikapstākļu datus no interneta, un tai nav nepieciešama piekļuve jūsu atrašanās vietai.</string>
+    <string name="lock_widgets">Bloķēt logrīkus</string>
+    <string name="unlock_widgets">Atbloķēt logrīkus</string>
+    <string name="widgets_locked">Bloķēts</string>
+    <string name="hold_to_unlock">Turiet, lai atbloķētu</string>
+    <string name="unlocking">Atbloķē…</string>
+    <string name="move_up">Pārvietot uz augšu</string>
+    <string name="move_down">Pārvietot uz leju</string>
+    <string name="move_left">Pārvietot pa kreisi</string>
+    <string name="move_right">Pārvietot pa labi</string>
 </resources>

@@ -37,7 +37,6 @@
     <string name="rearrange">重排</string>
 
     <string name="preferences">偏好設定</string>
-    <string name="notification_dots">通知點</string>
     <string name="vibrations">震動</string>
     <string name="theme">主題</string>
     <string name="pages">分頁管理</string>
@@ -103,8 +102,6 @@
     <string name="hidden_apps">隱藏的應用程式</string>
 
     <string name="license">授權</string>
-    <string name="main_dependencies">主要依賴項</string>
-    <string name="all_dependencies">所有依賴項</string>
 
     <string name="nothing_here_yet">這裡空空如也！</string>
     <string name="create_a_widget">新增小工具</string>
@@ -147,7 +144,6 @@
     <string name="category_warning">這將建立一個指定名稱的新類別。</string>
 
     <string name="briefing">你的簡報</string>
-    <string name="briefing_configurator">簡報設定</string>
     <string name="import_feed">匯入來源</string>
     <string name="link_feed">匯入</string>
     <string name="unknown_feed">未知來源</string>
@@ -169,4 +165,25 @@
 
 
     <string name="accessibility_service_description">此服務唯一的目的是在主螢幕上啟用鎖定手勢。它不會收集或與任何第三方共享數據。</string>
+    <string name="weather_section">天氣 / 應用程式捷徑</string>
+    <string name="weather_show">在主畫面上顯示</string>
+    <string name="weather_tap_action">輕觸時開啟</string>
+    <string name="weather_app_automatic">自動</string>
+    <string name="weather_app_detected">自動（%1$s）</string>
+    <string name="weather_app_none">找不到天氣應用程式</string>
+    <string name="weather_access">顯示 Breezy 的天氣</string>
+    <string name="weather_access_granted">已允許</string>
+    <string name="weather_access_denied">輕觸以允許</string>
+    <string name="weather_hint">只有使用 Breezy Weather 時才會提供天氣和溫度。</string>
+    <string name="weather_info">運作方式</string>
+    <string name="weather_info_text">主畫面上的圓形圖示會開啟您選擇的應用程式。\n\n• 使用 Breezy Weather 時，會顯示目前的天氣和溫度。您需要授權一次。\n\n• 使用其他應用程式時，會顯示該應用程式的圖示。\n\n• 選擇「自動」時，LokiLike 會尋找已安裝的天氣應用程式。如果沒有，則不會顯示圖示。\n\nLokiLike 不會從網際網路取得天氣資料，也不需要存取您的位置資訊。</string>
+    <string name="lock_widgets">鎖定小工具</string>
+    <string name="unlock_widgets">解鎖小工具</string>
+    <string name="widgets_locked">已鎖定</string>
+    <string name="hold_to_unlock">按住以解鎖</string>
+    <string name="unlocking">正在解鎖…</string>
+    <string name="move_up">上移</string>
+    <string name="move_down">下移</string>
+    <string name="move_left">左移</string>
+    <string name="move_right">右移</string>
 </resources>

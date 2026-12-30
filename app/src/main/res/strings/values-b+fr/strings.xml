@@ -37,7 +37,6 @@
     <string name="rearrange">Réorganiser</string>
 
     <string name="preferences">Préférences</string>
-    <string name="notification_dots">Points de notification</string>
     <string name="vibrations">Vibrations</string>
     <string name="theme">Thème</string>
     <string name="pages">Gestionnaire de pages</string>
@@ -103,8 +102,6 @@
     <string name="hidden_apps">Applications masquées</string>
 
     <string name="license">Licence</string>
-    <string name="main_dependencies">Dépendances principales</string>
-    <string name="all_dependencies">Toutes les dépendances</string>
 
     <string name="nothing_here_yet">Rien ici pour le moment !</string>
     <string name="create_a_widget">Ajouter un widget</string>
@@ -147,7 +144,6 @@
     <string name="category_warning">Ceci créera une nouvelle catégorie avec le nom fourni.</string>
 
     <string name="briefing">Votre briefing</string>
-    <string name="briefing_configurator">Briefing</string>
     <string name="import_feed">Importer un flux</string>
     <string name="link_feed">Importer</string>
     <string name="unknown_feed">Flux inconnu</string>
@@ -169,4 +165,25 @@
 
 
     <string name="accessibility_service_description">Ce service a pour seul but de permettre le geste de verrouillage de l’écran sur l’écran d’accueil. Il ne collecte ni ne partage aucune donnée avec des tiers.</string>
+    <string name="weather_section">Météo / Raccourci d’application</string>
+    <string name="weather_show">Afficher sur l’écran d’accueil</string>
+    <string name="weather_tap_action">Ouvrir au toucher</string>
+    <string name="weather_app_automatic">Automatique</string>
+    <string name="weather_app_detected">Automatique (%1$s)</string>
+    <string name="weather_app_none">Aucune application météo trouvée</string>
+    <string name="weather_access">Afficher la météo de Breezy</string>
+    <string name="weather_access_granted">Autorisé</string>
+    <string name="weather_access_denied">Toucher pour autoriser</string>
+    <string name="weather_hint">La météo et la température ne sont disponibles qu’avec Breezy Weather.</string>
+    <string name="weather_info">Fonctionnement</string>
+    <string name="weather_info_text">L’icône ronde de l’écran d’accueil ouvre l’application de votre choix.\n\n• Avec Breezy Weather, elle affiche la météo actuelle et la température. Vous devez autoriser l’accès une fois.\n\n• Avec toute autre application, elle affiche l’icône de cette application.\n\n• Avec « Automatique », LokiLike recherche une application météo installée. S’il n’y en a pas, aucune icône n’est affichée.\n\nLokiLike ne récupère aucune donnée météo sur Internet et n’a pas besoin d’accéder à votre position.</string>
+    <string name="lock_widgets">Verrouiller les widgets</string>
+    <string name="unlock_widgets">Déverrouiller les widgets</string>
+    <string name="widgets_locked">Verrouillé</string>
+    <string name="hold_to_unlock">Maintenir pour déverrouiller</string>
+    <string name="unlocking">Déverrouillage…</string>
+    <string name="move_up">Déplacer vers le haut</string>
+    <string name="move_down">Déplacer vers le bas</string>
+    <string name="move_left">Déplacer vers la gauche</string>
+    <string name="move_right">Déplacer vers la droite</string>
 </resources>

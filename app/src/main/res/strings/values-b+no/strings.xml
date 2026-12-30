@@ -37,7 +37,6 @@
     <string name="rearrange">Omorganiser</string>
 
     <string name="preferences">Preferanser</string>
-    <string name="notification_dots">Varslingsprikker</string>
     <string name="vibrations">Vibrasjoner</string>
     <string name="theme">Tema</string>
     <string name="pages">Sidebehandling</string>
@@ -103,8 +102,6 @@
     <string name="hidden_apps">Skjulte apper</string>
 
     <string name="license">Lisens</string>
-    <string name="main_dependencies">Hovedavhengigheter</string>
-    <string name="all_dependencies">Alle avhengigheter</string>
 
     <string name="nothing_here_yet">Ingenting her ennå!</string>
     <string name="create_a_widget">Legg til en widget</string>
@@ -147,7 +144,6 @@
     <string name="category_warning">Dette vil opprette en ny kategori med det oppgitte navnet.</string>
 
     <string name="briefing">Din briefing</string>
-    <string name="briefing_configurator">Briefing</string>
     <string name="import_feed">Importer en kilde</string>
     <string name="link_feed">Importer</string>
     <string name="unknown_feed">Ukjent kilde</string>
@@ -169,4 +165,25 @@
 
 
     <string name="accessibility_service_description">Tjenesten har som eneste formål å aktivere låseskjermbevegelse på hjemskjermen. Den samler ikke inn eller deler data med tredjeparter.</string>
+    <string name="weather_section">Vær / App-snarvei</string>
+    <string name="weather_show">Vis på hjemskjermen</string>
+    <string name="weather_tap_action">Åpne ved trykk</string>
+    <string name="weather_app_automatic">Automatisk</string>
+    <string name="weather_app_detected">Automatisk (%1$s)</string>
+    <string name="weather_app_none">Fant ingen værapp</string>
+    <string name="weather_access">Vis vær fra Breezy</string>
+    <string name="weather_access_granted">Tillatt</string>
+    <string name="weather_access_denied">Trykk for å tillate</string>
+    <string name="weather_hint">Vær og temperatur er bare tilgjengelig med Breezy Weather.</string>
+    <string name="weather_info">Slik fungerer det</string>
+    <string name="weather_info_text">Det runde ikonet på hjemskjermen åpner en app du velger selv.\n\n• Med Breezy Weather viser det været nå og temperaturen. Du må gi tilgang én gang.\n\n• Med alle andre apper viser det ikonet til appen.\n\n• Med «Automatisk» ser LokiLike etter en installert værapp. Hvis det ikke finnes noen, vises ikke noe ikon.\n\nLokiLike henter ikke værdata fra internett og trenger ikke tilgang til posisjonen din.</string>
+    <string name="lock_widgets">Lås widgeter</string>
+    <string name="unlock_widgets">Lås opp widgeter</string>
+    <string name="widgets_locked">Låst</string>
+    <string name="hold_to_unlock">Hold for å låse opp</string>
+    <string name="unlocking">Låser opp…</string>
+    <string name="move_up">Flytt opp</string>
+    <string name="move_down">Flytt ned</string>
+    <string name="move_left">Flytt til venstre</string>
+    <string name="move_right">Flytt til høyre</string>
 </resources>

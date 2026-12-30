@@ -41,7 +41,6 @@
 
     <!-- Settings -->
     <string name="preferences">Налаштування</string>
-    <string name="notification_dots">Крапки сповіщень</string>
     <string name="vibrations">Вібрація</string>
     <string name="theme">Тема</string>
     <string name="pages">Керування сторінками</string>
@@ -117,8 +116,6 @@
 
     <!-- License pop-up -->
     <string name="license">Ліцензія</string>
-    <string name="main_dependencies">Основні залежності</string>
-    <string name="all_dependencies">Усі залежності</string>
 
     <!-- Widgets -->
     <string name="nothing_here_yet">Тут поки що нічого немає!</string>
@@ -166,7 +163,6 @@
 
     <!-- Briefing -->
     <string name="briefing">Ваш дайджест</string>
-    <string name="briefing_configurator">Дайджест</string>
     <string name="import_feed">Імпортувати стрічку</string>
     <string name="link_feed">Імпортувати</string>
     <string name="unknown_feed">Невідома стрічка</string>
@@ -190,4 +186,25 @@
 
     <!-- Accessibility service -->
     <string name="accessibility_service_description">Ця служба призначена виключно для ввімкнення жесту блокування на головному екрані. Вона не збирає та не передає дані жодній третій стороні.</string>
+    <string name="weather_section">Погода / Ярлик застосунку</string>
+    <string name="weather_show">Показувати на головному екрані</string>
+    <string name="weather_tap_action">Відкривати при натисканні</string>
+    <string name="weather_app_automatic">Автоматично</string>
+    <string name="weather_app_detected">Автоматично (%1$s)</string>
+    <string name="weather_app_none">Застосунок погоди не знайдено</string>
+    <string name="weather_access">Показувати погоду з Breezy</string>
+    <string name="weather_access_granted">Дозволено</string>
+    <string name="weather_access_denied">Натисніть, щоб дозволити</string>
+    <string name="weather_hint">Погода й температура доступні лише з Breezy Weather.</string>
+    <string name="weather_info">Як це працює</string>
+    <string name="weather_info_text">Круглий значок на головному екрані відкриває вибраний вами застосунок.\n\n• З Breezy Weather він показує поточну погоду й температуру. Доступ потрібно дозволити один раз.\n\n• З будь-яким іншим застосунком він показує значок цього застосунку.\n\n• У режимі «Автоматично» LokiLike шукає встановлений застосунок погоди. Якщо його немає, значок не показується.\n\nLokiLike не запитує дані про погоду з інтернету й не потребує доступу до вашого місцезнаходження.</string>
+    <string name="lock_widgets">Заблокувати віджети</string>
+    <string name="unlock_widgets">Розблокувати віджети</string>
+    <string name="widgets_locked">Заблоковано</string>
+    <string name="hold_to_unlock">Утримуйте, щоб розблокувати</string>
+    <string name="unlocking">Розблокування…</string>
+    <string name="move_up">Перемістити вгору</string>
+    <string name="move_down">Перемістити вниз</string>
+    <string name="move_left">Перемістити ліворуч</string>
+    <string name="move_right">Перемістити праворуч</string>
 </resources>

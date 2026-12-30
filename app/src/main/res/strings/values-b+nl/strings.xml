@@ -37,7 +37,6 @@
     <string name="rearrange">Herschikken</string>
 
     <string name="preferences">Voorkeuren</string>
-    <string name="notification_dots">Meldingsstippen</string>
     <string name="vibrations">Trillingen</string>
     <string name="theme">Thema</string>
     <string name="pages">Paginabeheer</string>
@@ -103,8 +102,6 @@
     <string name="hidden_apps">Verborgen apps</string>
 
     <string name="license">Licentie</string>
-    <string name="main_dependencies">Belangrijkste afhankelijkheden</string>
-    <string name="all_dependencies">Alle afhankelijkheden</string>
 
     <string name="nothing_here_yet">Nog niets hier!</string>
     <string name="create_a_widget">Widget toevoegen</string>
@@ -147,7 +144,6 @@
     <string name="category_warning">Dit maakt een nieuwe categorie aan met de opgegeven naam.</string>
 
     <string name="briefing">Jouw briefing</string>
-    <string name="briefing_configurator">Briefing</string>
     <string name="import_feed">Feed importeren</string>
     <string name="link_feed">Importeren</string>
     <string name="unknown_feed">Onbekende feed</string>
@@ -169,4 +165,25 @@
 
 
     <string name="accessibility_service_description">De service heeft als enig doel het inschakelen van het vergrendelgebaar op het startscherm. Er worden geen gegevens verzameld of gedeeld met derden.</string>
+    <string name="weather_section">Weer / App-snelkoppeling</string>
+    <string name="weather_show">Weergeven op startscherm</string>
+    <string name="weather_tap_action">Openen bij tikken</string>
+    <string name="weather_app_automatic">Automatisch</string>
+    <string name="weather_app_detected">Automatisch (%1$s)</string>
+    <string name="weather_app_none">Geen weer-app gevonden</string>
+    <string name="weather_access">Weer van Breezy weergeven</string>
+    <string name="weather_access_granted">Toegestaan</string>
+    <string name="weather_access_denied">Tik om toe te staan</string>
+    <string name="weather_hint">Weer en temperatuur zijn alleen beschikbaar met Breezy Weather.</string>
+    <string name="weather_info">Zo werkt het</string>
+    <string name="weather_info_text">Het ronde pictogram op het startscherm opent een app naar keuze.\n\n• Met Breezy Weather toont het het huidige weer en de temperatuur. Je moet eenmalig toegang geven.\n\n• Met elke andere app toont het het pictogram van die app.\n\n• Met ‘Automatisch’ zoekt LokiLike naar een geïnstalleerde weer-app. Is er geen, dan wordt er geen pictogram weergegeven.\n\nLokiLike haalt zelf geen weergegevens op van internet en heeft geen toegang tot je locatie nodig.</string>
+    <string name="lock_widgets">Widgets vergrendelen</string>
+    <string name="unlock_widgets">Widgets ontgrendelen</string>
+    <string name="widgets_locked">Vergrendeld</string>
+    <string name="hold_to_unlock">Vasthouden om te ontgrendelen</string>
+    <string name="unlocking">Ontgrendelen…</string>
+    <string name="move_up">Omhoog verplaatsen</string>
+    <string name="move_down">Omlaag verplaatsen</string>
+    <string name="move_left">Naar links verplaatsen</string>
+    <string name="move_right">Naar rechts verplaatsen</string>
 </resources>

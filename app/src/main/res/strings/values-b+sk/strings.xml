@@ -37,7 +37,6 @@
     <string name="rearrange">Preusporiadať</string>
 
     <string name="preferences">Predvoľby</string>
-    <string name="notification_dots">Bodky upozornení</string>
     <string name="vibrations">Vibrácie</string>
     <string name="theme">Téma</string>
     <string name="pages">Správca stránok</string>
@@ -103,8 +102,6 @@
     <string name="hidden_apps">Skryté aplikácie</string>
 
     <string name="license">Licencia</string>
-    <string name="main_dependencies">Hlavné závislosti</string>
-    <string name="all_dependencies">Všetky závislosti</string>
 
     <string name="nothing_here_yet">Zatiaľ tu nič nie je!</string>
     <string name="create_a_widget">Pridať widget</string>
@@ -147,7 +144,6 @@
     <string name="category_warning">Tým sa vytvorí nová kategória s poskytnutým názvom.</string>
 
     <string name="briefing">Vaše zhrnutie</string>
-    <string name="briefing_configurator">Zhrnutie</string>
     <string name="import_feed">Importovať kanál</string>
     <string name="link_feed">Importovať</string>
     <string name="unknown_feed">Neznámy kanál</string>
@@ -169,4 +165,25 @@
 
 
     <string name="accessibility_service_description">Služba má jediný účel, a to povoliť gesto uzamknutia obrazovky na domovskej obrazovke. Nezhromažďuje ani nezdieľa údaje so žiadnou treťou stranou.</string>
+    <string name="weather_section">Počasie / Odkaz na aplikáciu</string>
+    <string name="weather_show">Zobraziť na ploche</string>
+    <string name="weather_tap_action">Otvoriť po klepnutí</string>
+    <string name="weather_app_automatic">Automaticky</string>
+    <string name="weather_app_detected">Automaticky (%1$s)</string>
+    <string name="weather_app_none">Nenašla sa žiadna aplikácia počasia</string>
+    <string name="weather_access">Zobraziť počasie z Breezy</string>
+    <string name="weather_access_granted">Povolené</string>
+    <string name="weather_access_denied">Klepnutím povolíte</string>
+    <string name="weather_hint">Počasie a teplota sú dostupné iba s aplikáciou Breezy Weather.</string>
+    <string name="weather_info">Ako to funguje</string>
+    <string name="weather_info_text">Okrúhla ikona na ploche otvorí aplikáciu podľa vášho výberu.\n\n• S aplikáciou Breezy Weather zobrazuje aktuálne počasie a teplotu. Prístup treba raz povoliť.\n\n• S akoukoľvek inou aplikáciou zobrazuje jej ikonu.\n\n• Pri možnosti „Automaticky“ LokiLike vyhľadá nainštalovanú aplikáciu počasia. Ak žiadna nie je, ikona sa nezobrazí.\n\nLokiLike nesťahuje údaje o počasí z internetu a nepotrebuje prístup k vašej polohe.</string>
+    <string name="lock_widgets">Uzamknúť widgety</string>
+    <string name="unlock_widgets">Odomknúť widgety</string>
+    <string name="widgets_locked">Uzamknuté</string>
+    <string name="hold_to_unlock">Podržaním odomknete</string>
+    <string name="unlocking">Odomyká sa…</string>
+    <string name="move_up">Posunúť nahor</string>
+    <string name="move_down">Posunúť nadol</string>
+    <string name="move_left">Posunúť doľava</string>
+    <string name="move_right">Posunúť doprava</string>
 </resources>

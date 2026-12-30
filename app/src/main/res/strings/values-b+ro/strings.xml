@@ -37,7 +37,6 @@
     <string name="rearrange">Rearanjează</string>
 
     <string name="preferences">Preferințe</string>
-    <string name="notification_dots">Puncte de notificare</string>
     <string name="vibrations">Vibrații</string>
     <string name="theme">Temă</string>
     <string name="pages">Gestionare pagini</string>
@@ -103,8 +102,6 @@
     <string name="hidden_apps">Aplicații ascunse</string>
 
     <string name="license">Licență</string>
-    <string name="main_dependencies">Dependențe principale</string>
-    <string name="all_dependencies">Toate dependențele</string>
 
     <string name="nothing_here_yet">Nimic aici deocamdată!</string>
     <string name="create_a_widget">Adaugă un widget</string>
@@ -147,7 +144,6 @@
     <string name="category_warning">Aceasta va crea o nouă categorie cu numele furnizat.</string>
 
     <string name="briefing">Briefing-ul tău</string>
-    <string name="briefing_configurator">Briefing</string>
     <string name="import_feed">Importă un flux</string>
     <string name="link_feed">Importă</string>
     <string name="unknown_feed">Flux necunoscut</string>
@@ -169,4 +165,25 @@
 
 
     <string name="accessibility_service_description">Acest serviciu are unicul scop de a activa gestul de blocare a ecranului pe ecranul principal. Nu colectează și nu partajează date cu terți.</string>
+    <string name="weather_section">Vreme / Comandă rapidă</string>
+    <string name="weather_show">Afișează pe ecranul principal</string>
+    <string name="weather_tap_action">Deschide la atingere</string>
+    <string name="weather_app_automatic">Automat</string>
+    <string name="weather_app_detected">Automat (%1$s)</string>
+    <string name="weather_app_none">Nu s-a găsit nicio aplicație meteo</string>
+    <string name="weather_access">Afișează vremea din Breezy</string>
+    <string name="weather_access_granted">Permis</string>
+    <string name="weather_access_denied">Atinge pentru a permite</string>
+    <string name="weather_hint">Vremea și temperatura sunt disponibile numai cu Breezy Weather.</string>
+    <string name="weather_info">Cum funcționează</string>
+    <string name="weather_info_text">Pictograma rotundă de pe ecranul principal deschide o aplicație la alegere.\n\n• Cu Breezy Weather, afișează vremea curentă și temperatura. Trebuie să permiți accesul o singură dată.\n\n• Cu orice altă aplicație, afișează pictograma acelei aplicații.\n\n• Cu „Automat”, LokiLike caută o aplicație meteo instalată. Dacă nu există, nu se afișează nicio pictogramă.\n\nLokiLike nu solicită date meteo de pe internet și nu are nevoie de acces la locația ta.</string>
+    <string name="lock_widgets">Blochează widget-urile</string>
+    <string name="unlock_widgets">Deblochează widget-urile</string>
+    <string name="widgets_locked">Blocat</string>
+    <string name="hold_to_unlock">Ține apăsat pentru deblocare</string>
+    <string name="unlocking">Se deblochează…</string>
+    <string name="move_up">Mută în sus</string>
+    <string name="move_down">Mută în jos</string>
+    <string name="move_left">Mută la stânga</string>
+    <string name="move_right">Mută la dreapta</string>
 </resources>

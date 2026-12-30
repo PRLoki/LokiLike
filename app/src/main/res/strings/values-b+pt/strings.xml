@@ -37,7 +37,6 @@
     <string name="rearrange">Reorganizar</string>
 
     <string name="preferences">Preferências</string>
-    <string name="notification_dots">Pontos de notificação</string>
     <string name="vibrations">Vibrações</string>
     <string name="theme">Tema</string>
     <string name="pages">Gerenciador de páginas</string>
@@ -103,8 +102,6 @@
     <string name="hidden_apps">Apps ocultos</string>
 
     <string name="license">Licença</string>
-    <string name="main_dependencies">Principais dependências</string>
-    <string name="all_dependencies">Todas as dependências</string>
 
     <string name="nothing_here_yet">Nada por aqui ainda!</string>
     <string name="create_a_widget">Adicionar um widget</string>
@@ -147,7 +144,6 @@
     <string name="category_warning">Isso criará uma nova categoria com o nome fornecido.</string>
 
     <string name="briefing">Seu briefing</string>
-    <string name="briefing_configurator">Briefing</string>
     <string name="import_feed">Importar feed</string>
     <string name="link_feed">Importar</string>
     <string name="unknown_feed">Feed desconhecido</string>
@@ -169,4 +165,25 @@
 
 
     <string name="accessibility_service_description">Este serviço serve apenas para permitir o gesto de bloqueio de tela na tela inicial. Ele não coleta nem compartilha dados com terceiros.</string>
+    <string name="weather_section">Tempo / Atalho de aplicação</string>
+    <string name="weather_show">Mostrar no ecrã inicial</string>
+    <string name="weather_tap_action">Abrir ao tocar</string>
+    <string name="weather_app_automatic">Automático</string>
+    <string name="weather_app_detected">Automático (%1$s)</string>
+    <string name="weather_app_none">Nenhuma aplicação de tempo encontrada</string>
+    <string name="weather_access">Mostrar o tempo do Breezy</string>
+    <string name="weather_access_granted">Permitido</string>
+    <string name="weather_access_denied">Toque para permitir</string>
+    <string name="weather_hint">O tempo e a temperatura só estão disponíveis com o Breezy Weather.</string>
+    <string name="weather_info">Como funciona</string>
+    <string name="weather_info_text">O ícone redondo no ecrã inicial abre uma aplicação à sua escolha.\n\n• Com o Breezy Weather, mostra o tempo atual e a temperatura. É necessário permitir o acesso uma vez.\n\n• Com qualquer outra aplicação, mostra o ícone dessa aplicação.\n\n• Com “Automático”, o LokiLike procura uma aplicação de tempo instalada. Se não houver nenhuma, não é mostrado nenhum ícone.\n\nO LokiLike não pede dados meteorológicos à Internet e não precisa de acesso à sua localização.</string>
+    <string name="lock_widgets">Bloquear widgets</string>
+    <string name="unlock_widgets">Desbloquear widgets</string>
+    <string name="widgets_locked">Bloqueado</string>
+    <string name="hold_to_unlock">Manter premido para desbloquear</string>
+    <string name="unlocking">A desbloquear…</string>
+    <string name="move_up">Mover para cima</string>
+    <string name="move_down">Mover para baixo</string>
+    <string name="move_left">Mover para a esquerda</string>
+    <string name="move_right">Mover para a direita</string>
 </resources>

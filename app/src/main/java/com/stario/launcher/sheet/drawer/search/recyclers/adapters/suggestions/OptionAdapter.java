@@ -265,7 +265,7 @@ public class OptionAdapter extends SuggestionSearchAdapter {
             try {
                 activity.startActivity(intent, activityOptions.toBundle());
             } catch (Exception exception) {
-                Toast.makeText(activity, "Unable to launch activity", Toast.LENGTH_SHORT).show();
+                Toast.makeText(activity, R.string.something_went_wrong, Toast.LENGTH_SHORT).show();
 
                 Log.e(TAG, "onBindViewHolder: ", exception);
             }

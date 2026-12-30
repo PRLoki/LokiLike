@@ -37,7 +37,6 @@
     <string name="rearrange">Yeniden Düzenle</string>
 
     <string name="preferences">Tercihler</string>
-    <string name="notification_dots">Bildirim noktaları</string>
     <string name="vibrations">Titreşimler</string>
     <string name="theme">Tema</string>
     <string name="pages">Sayfa yöneticisi</string>
@@ -103,8 +102,6 @@
     <string name="hidden_apps">Gizli uygulamalar</string>
 
     <string name="license">Lisans</string>
-    <string name="main_dependencies">Ana bağımlılıklar</string>
-    <string name="all_dependencies">Tüm bağımlılıklar</string>
 
     <string name="nothing_here_yet">Henüz burada bir şey yok!</string>
     <string name="create_a_widget">Bir widget ekle</string>
@@ -147,7 +144,6 @@
     <string name="category_warning">Bu, sağlanan adla yeni bir kategori oluşturacaktır.</string>
 
     <string name="briefing">Brifinginiz</string>
-    <string name="briefing_configurator">Brifing</string>
     <string name="import_feed">Bir besleme içe aktar</string>
     <string name="link_feed">İçe Aktar</string>
     <string name="unknown_feed">Bilinmeyen Besleme</string>
@@ -169,4 +165,25 @@
 
 
     <string name="accessibility_service_description">Hizmetin tek amacı, ana ekranda ekran kilitleme hareketini etkinleştirmektir. Herhangi bir veriyi toplamaz veya üçüncü taraflarla paylaşmaz.</string>
+    <string name="weather_section">Hava durumu / Uygulama kısayolu</string>
+    <string name="weather_show">Ana ekranda göster</string>
+    <string name="weather_tap_action">Dokununca aç</string>
+    <string name="weather_app_automatic">Otomatik</string>
+    <string name="weather_app_detected">Otomatik (%1$s)</string>
+    <string name="weather_app_none">Hava durumu uygulaması bulunamadı</string>
+    <string name="weather_access">Breezy hava durumunu göster</string>
+    <string name="weather_access_granted">İzin verildi</string>
+    <string name="weather_access_denied">İzin vermek için dokunun</string>
+    <string name="weather_hint">Hava durumu ve sıcaklık yalnızca Breezy Weather ile kullanılabilir.</string>
+    <string name="weather_info">Nasıl çalışır</string>
+    <string name="weather_info_text">Ana ekrandaki yuvarlak simge, seçtiğiniz bir uygulamayı açar.\n\n• Breezy Weather ile güncel hava durumunu ve sıcaklığı gösterir. Erişime bir kez izin vermeniz gerekir.\n\n• Diğer uygulamalarda o uygulamanın simgesini gösterir.\n\n• “Otomatik” seçeneğinde LokiLike yüklü bir hava durumu uygulaması arar. Yoksa simge gösterilmez.\n\nLokiLike internetten hava durumu verisi istemez ve konumunuza erişmesi gerekmez.</string>
+    <string name="lock_widgets">Widget’ları kilitle</string>
+    <string name="unlock_widgets">Widget’ların kilidini aç</string>
+    <string name="widgets_locked">Kilitli</string>
+    <string name="hold_to_unlock">Açmak için basılı tutun</string>
+    <string name="unlocking">Kilit açılıyor…</string>
+    <string name="move_up">Yukarı taşı</string>
+    <string name="move_down">Aşağı taşı</string>
+    <string name="move_left">Sola taşı</string>
+    <string name="move_right">Sağa taşı</string>
 </resources>

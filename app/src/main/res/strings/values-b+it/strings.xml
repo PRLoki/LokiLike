@@ -37,7 +37,6 @@
     <string name="rearrange">Riordina</string>
 
     <string name="preferences">Preferenze</string>
-    <string name="notification_dots">Punti di notifica</string>
     <string name="vibrations">Vibrazioni</string>
     <string name="theme">Tema</string>
     <string name="pages">Gestore pagine</string>
@@ -103,8 +102,6 @@
     <string name="hidden_apps">App nascoste</string>
 
     <string name="license">Licenza</string>
-    <string name="main_dependencies">Dipendenze principali</string>
-    <string name="all_dependencies">Tutte le dipendenze</string>
 
     <string name="nothing_here_yet">Non c’è ancora nulla qui!</string>
     <string name="create_a_widget">Aggiungi un widget</string>
@@ -147,7 +144,6 @@
     <string name="category_warning">Verrà creata una nuova categoria con il nome fornito.</string>
 
     <string name="briefing">Il tuo briefing</string>
-    <string name="briefing_configurator">Briefing</string>
     <string name="import_feed">Importa feed</string>
     <string name="link_feed">Importa</string>
     <string name="unknown_feed">Feed sconosciuto</string>
@@ -169,4 +165,25 @@
 
 
     <string name="accessibility_service_description">Questo servizio ha il solo scopo di abilitare la gesture di blocco dello schermo nella home. Non raccoglie né condivide dati con terze parti.</string>
+    <string name="weather_section">Meteo / Scorciatoia app</string>
+    <string name="weather_show">Mostra nella schermata Home</string>
+    <string name="weather_tap_action">Apri al tocco</string>
+    <string name="weather_app_automatic">Automatico</string>
+    <string name="weather_app_detected">Automatico (%1$s)</string>
+    <string name="weather_app_none">Nessuna app meteo trovata</string>
+    <string name="weather_access">Mostra il meteo di Breezy</string>
+    <string name="weather_access_granted">Consentito</string>
+    <string name="weather_access_denied">Tocca per consentire</string>
+    <string name="weather_hint">Meteo e temperatura sono disponibili solo con Breezy Weather.</string>
+    <string name="weather_info">Come funziona</string>
+    <string name="weather_info_text">L’icona rotonda nella schermata Home apre un’app a tua scelta.\n\n• Con Breezy Weather mostra il meteo attuale e la temperatura. Devi consentire l’accesso una volta.\n\n• Con qualsiasi altra app mostra l’icona di quell’app.\n\n• Con «Automatico», LokiLike cerca un’app meteo installata. Se non ce n’è nessuna, non viene mostrata alcuna icona.\n\nLokiLike non richiede dati meteo da Internet e non ha bisogno di accedere alla tua posizione.</string>
+    <string name="lock_widgets">Blocca widget</string>
+    <string name="unlock_widgets">Sblocca widget</string>
+    <string name="widgets_locked">Bloccato</string>
+    <string name="hold_to_unlock">Tieni premuto per sbloccare</string>
+    <string name="unlocking">Sblocco…</string>
+    <string name="move_up">Sposta su</string>
+    <string name="move_down">Sposta giù</string>
+    <string name="move_left">Sposta a sinistra</string>
+    <string name="move_right">Sposta a destra</string>
 </resources>
