@@ -91,21 +91,22 @@ public class UiUtils {
         WindowCompat.setDecorFitsSystemWindows(window, false);
     }
 
-    // https://stackoverflow.com/a/54198408
+    /**
+     * Opens the notification panel. Android has no public method for it, so the one
+     * of the system service (allowed by EXPAND_STATUS_BAR) is looked up by its name.
+     */
+    @SuppressLint("WrongConstant")
     public static void expandStatusBar(Context context) {
-        if (context == null) {
+        Object statusBar = context != null ? context.getSystemService("statusbar") : null;
+
+        if (statusBar == null) {
             return;
         }
 
         try {
-            @SuppressLint("WrongConstant") Object service =
-                    context.getSystemService("statusbar");
-            Class<?> statusBarManager = Class.forName("android.app.StatusBarManager");
-
-            //noinspection JavaReflectionMemberAccess
-            statusBarManager.getMethod("expandNotificationsPanel").invoke(service);
-        } catch (Exception exception) {
-            Log.e("UiUtils", "expandStatusBar: Could not expand the status bar.", exception);
+            statusBar.getClass().getMethod("expandNotificationsPanel").invoke(statusBar);
+        } catch (ReflectiveOperationException exception) {
+            Log.e("UiUtils", "expandStatusBar: Could not open the notifications.", exception);
         }
     }
 

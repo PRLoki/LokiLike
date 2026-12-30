@@ -213,28 +213,28 @@ public final class BreezyWeather {
     private static int getIcon(String code, boolean isDay) {
         switch (code.toLowerCase(Locale.ROOT)) {
             case "clear":
-                return isDay ? R.drawable.clear_day : R.drawable.clear_night;
+                return isDay ? R.drawable.weather_clear_day : R.drawable.weather_clear_night;
             case "partly_cloudy":
-                return isDay ? R.drawable.partly_cloudy_day : R.drawable.partly_cloudy_night;
+                return isDay ? R.drawable.weather_partly_cloudy_day : R.drawable.weather_partly_cloudy_night;
             case "cloudy":
-                return R.drawable.cloudy;
+                return R.drawable.weather_cloudy;
             case "rain":
-                return R.drawable.showers_rain;
+                return R.drawable.weather_rain;
             case "snow":
-                return R.drawable.showers_snow;
+                return R.drawable.weather_snow;
             case "wind":
-                return R.drawable.windy;
+                return R.drawable.weather_wind;
             case "fog":
             case "haze":
-                return R.drawable.haze_fog_dust_smoke;
+                return R.drawable.weather_fog;
             case "sleet":
-                return R.drawable.mixed_rain_hail_sleet;
+                return R.drawable.weather_sleet;
             case "hail":
-                return R.drawable.sleet_hail;
+                return R.drawable.weather_hail;
             case "thunder":
-                return R.drawable.isolated_thunderstorms;
+                return R.drawable.weather_thunder;
             case "thunderstorm":
-                return R.drawable.strong_thunderstorms;
+                return R.drawable.weather_thunderstorm;
             default:
                 return 0;
         }

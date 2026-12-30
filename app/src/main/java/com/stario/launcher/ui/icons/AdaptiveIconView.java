@@ -55,6 +55,8 @@ import java.io.Serializable;
 public class AdaptiveIconView extends View {
     public static final String CORNER_RADIUS_ENTRY = "com.stario.CORNER_RADIUS";
     public static final float DEFAULT_CORNER_RADIUS = 1f;
+    private static final double MIN_SQUIRCLE_EXPONENT = 2;
+    private static final double MAX_SQUIRCLE_EXPONENT = 5.2;
     public static final float MAX_SCALE = 1.12f;
 
     private static final int MAX_SHADOW_SIZE = 5;
@@ -241,22 +243,30 @@ public class AdaptiveIconView extends View {
         }
     }
 
-    //Thanks to Olga Nikolskaya https://medium.com/@nikolskayaolia/an-easy-way-to-implement-smooth-shapes-such-as-superellipse-and-squircle-into-a-user-interface-a5ba4e1139ed
-    //And the https://copyicon.com/generator/svg-squircle implementation in JavaScript
-    //Modified for the context of this project
+    /**
+     * Approximates the superellipse |x|^n + |y|^n = 1 with one curve per quarter.
+     * An exponent of 2 is a circle, larger ones come closer and closer to a square.
+     */
     private void createClipPathSquircle(int width, int height) {
-        float halfWidth = width / 2f;
-        float halfHeight = height / 2f;
-        float arc = Math.min(halfWidth, halfHeight) * (0.45f - (1f - radius.getValue()) * 0.45f);
+        double exponent = MIN_SQUIRCLE_EXPONENT + (1 - radius.getValue()) *
+                (MAX_SQUIRCLE_EXPONENT - MIN_SQUIRCLE_EXPONENT);
+
+        // On the diagonal both coordinates of the superellipse are equal. The handles
+        // are as long as needed for the curve to pass through exactly this point.
+        double diagonal = Math.pow(2, -1 / exponent);
+        float handle = (float) ((8 * diagonal - 4) / 3);
+
+        float centerX = width / 2f;
+        float centerY = height / 2f;
+        float handleX = centerX * handle;
+        float handleY = centerY * handle;
 
         path.reset();
-        path.moveTo(0, halfHeight);
-
-        path.cubicTo(0, arc, arc, 0, halfWidth, 0);
-        path.cubicTo(width - arc, 0, width, arc, width, halfHeight);
-        path.cubicTo(width, height - arc, width - arc, height, halfWidth, height);
-        path.cubicTo(arc, height, 0, height - arc, 0, halfHeight);
-
+        path.moveTo(centerX, 0);
+        path.cubicTo(centerX + handleX, 0, width, centerY - handleY, width, centerY);
+        path.cubicTo(width, centerY + handleY, centerX + handleX, height, centerX, height);
+        path.cubicTo(centerX - handleX, height, 0, centerY + handleY, 0, centerY);
+        path.cubicTo(0, centerY - handleY, centerX - handleX, 0, centerX, 0);
         path.close();
     }
 

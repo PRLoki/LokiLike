@@ -1,5 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (C) 2025 Răzvan Albu
+  ~ Copyright (C) 2026 PRLoki
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
@@ -20,19 +21,19 @@
     android:height="32dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-
     <path
-        android:fillColor="#00000000"
-        android:pathData="M18.443,22.508L13.238,22.508C12.448,22.508 11.808,21.868 11.808,21.078C11.808,20.288 12.448,19.648 13.238,19.648L14.575,19.648L9.813,14.822C9.294,14.316 9.236,13.502 9.677,12.927C9.936,12.615 10.322,12.436 10.728,12.441C11.09,12.434 11.439,12.576 11.693,12.834L14.596,15.737L17.513,13.549C18.058,13.14 18.82,13.195 19.301,13.678C20.652,15.031 21.668,16.681 22.268,18.497L22.311,18.633"
+        android:pathData="M20.5,8.5V6.5A4,4 0 0,0 16.5,2.5H6.5A4,4 0 0,0 2.5,6.5V16.5A4,4 0 0,0 6.5,20.5H8.5"
         android:strokeWidth="1.5"
         android:strokeColor="?attr/colorOnSurface"
-        android:strokeLineCap="round" />
-
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
     <path
-        android:fillColor="#00000000"
-        android:pathData="M19,11C18.998,6.487 18.998,4.382 17.623,3.008C16.249,1.633 14.144,1.633 10.358,1.633C6.572,1.633 4.467,1.633 3.093,3.008C1.718,4.382 1.718,6.487 1.718,10.273C1.718,14.059 1.718,16.164 3.093,17.538C4.467,18.913 6.572,18.913 10.358,18.913"
+        android:pathData="M10.5,16a5.5,5.5 0 1,1 11,0a5.5,5.5 0 1,1 -11,0z"
         android:strokeWidth="1.5"
         android:strokeColor="?attr/colorOnSurface"
-        android:strokeLineCap="round" />
-
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="?attr/colorOnSurface"
+        android:pathData="M13.6,16a2.4,2.4 0 1,1 4.8,0a2.4,2.4 0 1,1 -4.8,0z" />
 </vector>

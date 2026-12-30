@@ -1,5 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright (C) 2025 Răzvan Albu
+  ~ Copyright (C) 2026 PRLoki
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
@@ -20,7 +21,12 @@
     android:height="30dp"
     android:viewportWidth="300"
     android:viewportHeight="300">
+    <group
+        android:pivotX="150"
+        android:pivotY="150"
+        android:rotation="-45">
     <path
         android:fillColor="?attr/colorSecondaryContainer"
-        android:pathData="M79.86,37.77C130.22,-12.59 211.87,-12.59 262.23,37.77C312.59,88.13 312.59,169.78 262.23,220.14L220.14,262.23C169.78,312.59 88.13,312.59 37.77,262.23C-12.59,211.87 -12.59,130.22 37.77,79.86L79.86,37.77Z" />
+        android:pathData="M111,29H189A121,121 0 0,1 189,271H111A121,121 0 0,1 111,29z" />
+    </group>
 </vector>

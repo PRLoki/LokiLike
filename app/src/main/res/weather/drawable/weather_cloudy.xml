@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2026 PRLoki
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program. If not, see <http://www.gnu.org/licenses/>
+  -->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#CDD5E4"
+        android:pathData="M23.76,30A5.76,5.76 0 0,1 23.11,18.52A8.28,8.28 0 0,1 39.59,19.2A5.4,5.4 0 0,1 39.6,30z" />
+    <path
+        android:fillColor="#FAFBFF"
+        android:pathData="M10.84,39A7.84,7.84 0 0,1 9.95,23.37A11.27,11.27 0 0,1 32.39,24.3A7.35,7.35 0 0,1 32.4,39z" />
+</vector>

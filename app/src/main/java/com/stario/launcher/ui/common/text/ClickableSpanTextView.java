@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 Răzvan Albu
+ * Copyright (C) 2026 PRLoki
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,153 +19,99 @@ package com.stario.launcher.ui.common.text;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.graphics.RectF;
 import android.text.Layout;
 import android.text.Spanned;
 import android.text.style.ClickableSpan;
 import android.util.AttributeSet;
+import android.view.GestureDetector;
 import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatTextView;
 
-// Modification of https://stackoverflow.com/a/52373765
-public class ClickableSpanTextView extends AppCompatTextView implements View.OnTouchListener {
-    private OnSpanClickListener spanClickListener;
-    private Runnable longPressRunnable;
-    private boolean longPressTriggered;
-    private ClickableSpan pressedSpan;
-    private int moveSlop;
-    private float downX;
-    private float downY;
+/**
+ * Text whose links can be tapped. Every touch that does not start
+ * on a link is left to the views behind the text.
+ */
+public class ClickableSpanTextView extends AppCompatTextView {
+    private final GestureDetector detector;
+    private final RectF lineBounds;
+
+    private OnSpanClickListener listener;
+    private ClickableSpan touchedLink;
 
     public ClickableSpanTextView(@NonNull Context context) {
-        super(context);
-
-        init(context);
+        this(context, null);
     }
 
     public ClickableSpanTextView(@NonNull Context context, @Nullable AttributeSet attrs) {
-        super(context, attrs);
-
-        init(context);
+        this(context, attrs, android.R.attr.textViewStyle);
     }
 
     public ClickableSpanTextView(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
 
-        init(context);
+        lineBounds = new RectF();
+        // The detector already tells a tap from a long press and from scrolling
+        detector = new GestureDetector(context, new GestureDetector.SimpleOnGestureListener() {
+            @Override
+            public boolean onSingleTapUp(@NonNull MotionEvent event) {
+                if (listener == null || touchedLink == null) {
+                    return false;
+                }
+
+                listener.onSpanClick(ClickableSpanTextView.this, touchedLink);
+
+                return true;
+            }
+        });
     }
 
     @SuppressLint("ClickableViewAccessibility")
-    private void init(Context context) {
-        super.setOnTouchListener(this);
-
-        longPressRunnable = () -> longPressTriggered = true;
-        moveSlop = ViewConfiguration.get(context).getScaledTouchSlop();
-    }
-
     @Override
-    public void setOnTouchListener(OnTouchListener l) {
-        throw new RuntimeException("ClickableSpanTextView cannot set a touch listener.");
-    }
-
-    @Override
-    public boolean onTouch(View view, MotionEvent event) {
-        if (!(getText() instanceof Spanned)) {
-            return false;
+    public boolean onTouchEvent(MotionEvent event) {
+        if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+            touchedLink = getLinkAt(event.getX(), event.getY());
         }
 
-        Spanned text = (Spanned) getText();
-        int action = event.getAction();
-
-        switch (action) {
-            case MotionEvent.ACTION_DOWN: {
-                pressedSpan = findSpan(event, text);
-
-                if (pressedSpan != null) {
-                    downX = event.getX();
-                    downY = event.getY();
-                    longPressTriggered = false;
-
-                    postDelayed(longPressRunnable,
-                            ViewConfiguration.getLongPressTimeout());
-
-                    return true;
-                }
-
-                break;
-            }
-
-            case MotionEvent.ACTION_MOVE: {
-                if (pressedSpan == null) break;
-
-                float dx = Math.abs(event.getX() - downX);
-                float dy = Math.abs(event.getY() - downY);
-
-                if (dx > moveSlop || dy > moveSlop) {
-                    cancelPressedSpan();
-                }
-
-                break;
-            }
-
-            case MotionEvent.ACTION_CANCEL: {
-                cancelPressedSpan();
-                break;
-            }
-
-            case MotionEvent.ACTION_UP: {
-                if (pressedSpan != null && !longPressTriggered) {
-                    if (spanClickListener != null) {
-                        spanClickListener.onSpanClick(this, pressedSpan);
-                        cancelPressedSpan();
-
-                        return true;
-                    }
-                }
-
-                cancelPressedSpan();
-                break;
-            }
+        if (touchedLink == null) {
+            return super.onTouchEvent(event);
         }
 
-        return false;
+        detector.onTouchEvent(event);
+
+        return true;
     }
 
-    private void cancelPressedSpan() {
-        removeCallbacks(longPressRunnable);
-
-        pressedSpan = null;
-        longPressTriggered = false;
-    }
-
-    private ClickableSpan findSpan(MotionEvent event, Spanned spannable) {
-        int x = (int) event.getX();
-        int y = (int) event.getY();
-
-        x -= getTotalPaddingLeft();
-        y -= getTotalPaddingTop();
-
-        x += getScrollX();
-        y += getScrollY();
-
+    @Nullable
+    private ClickableSpan getLinkAt(float x, float y) {
         Layout layout = getLayout();
-        if (layout == null) {
+        CharSequence text = getText();
+
+        if (layout == null || !(text instanceof Spanned)) {
             return null;
         }
 
-        int line = layout.getLineForVertical(y);
-        int off = layout.getOffsetForHorizontal(line, x);
+        float textX = x - getTotalPaddingLeft() + getScrollX();
+        float textY = y - getTotalPaddingTop() + getScrollY();
+        int line = layout.getLineForVertical((int) textY);
 
-        ClickableSpan[] spans = spannable.getSpans(off, off, ClickableSpan.class);
-        return spans.length > 0 ? spans[0] : null;
+        lineBounds.set(layout.getLineLeft(line), layout.getLineTop(line),
+                layout.getLineRight(line), layout.getLineBottom(line));
+        if (!lineBounds.contains(textX, textY)) {
+            return null;
+        }
+
+        int offset = layout.getOffsetForHorizontal(line, textX);
+        ClickableSpan[] links = ((Spanned) text).getSpans(offset, offset, ClickableSpan.class);
+
+        return links.length == 0 ? null : links[0];
     }
 
-    public void setOnSpanClickListener(OnSpanClickListener listener) {
-        this.spanClickListener = listener;
+    public void setOnSpanClickListener(@Nullable OnSpanClickListener listener) {
+        this.listener = listener;
     }
 
     public interface OnSpanClickListener {
