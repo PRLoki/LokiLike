@@ -91,6 +91,11 @@ public class PageManager extends ThemedActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        if (isFinishing()) {
+            return;
+        }
+
         setContentView(R.layout.page_manager);
 
         broadcastManager = LocalBroadcastManager.getInstance(this);

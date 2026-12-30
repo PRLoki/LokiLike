@@ -53,6 +53,7 @@ import androidx.compose.animation.core.Easing;
 import androidx.core.app.ActivityCompat;
 
 import com.stario.launcher.Stario;
+import com.stario.launcher.activities.launcher.Launcher;
 import com.stario.launcher.preferences.Entry;
 import com.stario.launcher.ui.Measurements;
 import com.stario.launcher.ui.back.BackEvent;
@@ -298,6 +299,14 @@ abstract public class ThemedActivity extends AppCompatActivity {
                 });
 
         super.onCreate(savedInstanceState);
+
+        // Only the launcher takes the measurements. Android may restore another
+        // screen on its own in a new process, for example after an update
+        if (!Measurements.wereTaken() && !(this instanceof Launcher)) {
+            startActivity(new Intent(this, Launcher.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            finish();
+        }
     }
 
     @Override
