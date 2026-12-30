@@ -80,3 +80,13 @@ Viking Shield logo by **game-icons.net**, via
 [SVG Repo](https://www.svgrepo.com/svg/323591/viking-shield), licensed under
 [CC BY](https://www.svgrepo.com/page/licensing/#CC%20Attribution).
 Modified: recolored black, white background added.
+
+## License
+
+Copyright (C) 2025–2026 Răzvan Albu (Stario Launcher)\
+Copyright (C) 2026 PRLoki (LokiLike modifications)
+
+LokiLike is a modified version of Stario, changed since December 2026.
+It is free software, licensed under the GNU General Public License,
+version 3 or (at your option) any later version.
+It comes with ABSOLUTELY NO WARRANTY. See [LICENSE.md](LICENSE.md).
