@@ -545,7 +545,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="64dp"
                     android:layout_marginTop="10dp"
-                    android:src="@drawable/ic_stario"
+                    android:src="@drawable/ic_lokilike"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"

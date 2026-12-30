@@ -1,6 +1,6 @@
 # LokiLike
 
-<img src="docs/viking-shield-svgrepo-com.svg" alt="LokiLike logo">
+<img src="docs/lokilike-logo.svg" alt="LokiLike logo">
 
 [![Build](https://img.shields.io/github/actions/workflow/status/PRLoki/LokiLike/build.yml?label=Build)](https://github.com/PRLoki/LokiLike/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/downloads/PRLoki/LokiLike/total?label=Download&logo=android&logoColor=white)](https://github.com/PRLoki/LokiLike/releases/latest)
@@ -77,10 +77,7 @@ Please be kind and respectful to each other.
 This project is based on [Stario](https://github.com/albu-razvan/Stario)
 by albu-razvan. Thank you for the great work!
 
-Viking Shield logo by **game-icons.net**, via
-[SVG Repo](https://www.svgrepo.com/svg/323591/viking-shield), licensed under
-[CC BY](https://www.svgrepo.com/page/licensing/#CC%20Attribution).
-Modified: recolored black, white background added.
+The LokiLike logo was drawn for this project and is covered by its license.
 
 ## License
 
