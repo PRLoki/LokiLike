@@ -120,6 +120,11 @@
     <string name="nothing_here_yet">Hier gibt es noch nichts!</string>
     <string name="create_a_widget">Widget hinzufügen</string>
     <string name="configure_widget">Widget konfigurieren</string>
+    <string name="lock_widgets">Widgets sperren</string>
+    <string name="unlock_widgets">Widgets entsperren</string>
+    <string name="widgets_locked">Gesperrt</string>
+    <string name="hold_to_unlock">Schloss halten</string>
+    <string name="unlocking">Entsperren…</string>
     <string name="widgets">Widgets</string>
     <string name="widget_one">Widget</string>
     <string name="widget_many">Widgets</string>

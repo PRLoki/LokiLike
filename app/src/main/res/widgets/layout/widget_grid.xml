@@ -83,29 +83,83 @@
 
                 </LinearLayout>
 
-                <RelativeLayout
+                <LinearLayout
                     android:id="@+id/add_widget_container"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
+                    android:clipToPadding="false"
+                    android:gravity="center"
+                    android:orientation="horizontal"
                     android:padding="10dp"
                     android:visibility="gone">
 
+                    <RelativeLayout
+                        android:id="@+id/add_widget_slot"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/add_widget"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:backgroundTint="?attr/colorTertiaryContainer"
+                            android:fontFamily="@font/dm_sans_regular"
+                            android:paddingLeft="15dp"
+                            android:paddingTop="5dp"
+                            android:paddingRight="15dp"
+                            android:paddingBottom="5dp"
+                            android:text="@string/create_a_widget"
+                            android:textColor="?attr/colorOnTertiaryContainer"
+                            android:textSize="16sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/widgets_locked"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignStart="@id/add_widget"
+                            android:layout_alignTop="@id/add_widget"
+                            android:layout_alignEnd="@id/add_widget"
+                            android:layout_alignBottom="@id/add_widget"
+                            android:alpha="0.6"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:fontFamily="@font/dm_sans_regular"
+                            android:maxLines="1"
+                            android:paddingLeft="10dp"
+                            android:paddingTop="5dp"
+                            android:paddingRight="10dp"
+                            android:paddingBottom="5dp"
+                            android:text="@string/widgets_locked"
+                            android:textColor="?attr/colorOnTertiaryContainer"
+                            android:textSize="16sp"
+                            android:visibility="invisible"
+                            app:autoSizeMaxTextSize="16sp"
+                            app:autoSizeMinTextSize="10sp"
+                            app:autoSizeTextType="uniform"
+                            app:backgroundTint="?attr/colorTertiaryContainer" />
+
+                    </RelativeLayout>
+
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/add_widget"
+                        android:id="@+id/lock_widgets"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
                         android:backgroundTint="?attr/colorTertiaryContainer"
-                        android:fontFamily="@font/dm_sans_regular"
+                        android:contentDescription="@string/lock_widgets"
+                        android:minWidth="0dp"
                         android:paddingLeft="15dp"
                         android:paddingTop="5dp"
                         android:paddingRight="15dp"
                         android:paddingBottom="5dp"
-                        android:text="@string/create_a_widget"
-                        android:textColor="?attr/colorOnTertiaryContainer"
-                        android:textSize="16sp" />
+                        app:icon="@drawable/ic_lock_open"
+                        app:iconGravity="textStart"
+                        app:iconPadding="0dp"
+                        app:iconSize="20dp"
+                        app:iconTint="?attr/colorOnTertiaryContainer" />
 
-                </RelativeLayout>
+                </LinearLayout>
 
                 <com.stario.launcher.ui.widgets.WidgetGrid
                     android:id="@+id/grid"

@@ -85,6 +85,10 @@ public class WidgetContainer extends RelativeLayout implements Comparable<Widget
         }
     }
 
+    public void setEditable(boolean editable) {
+        host.setLongClickable(editable);
+    }
+
     public WidgetSize getSize() {
         return widget.size;
     }

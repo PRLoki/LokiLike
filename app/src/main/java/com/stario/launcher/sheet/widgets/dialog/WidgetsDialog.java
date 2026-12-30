@@ -17,6 +17,7 @@
 
 package com.stario.launcher.sheet.widgets.dialog;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.ActivityOptions;
 import android.appwidget.AppWidgetHostView;
@@ -26,12 +27,18 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.graphics.drawable.ClipDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -42,6 +49,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.content.res.AppCompatResources;
 
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.color.MaterialColors;
+import com.google.android.material.shape.MaterialShapeDrawable;
 import com.stario.launcher.R;
 import com.stario.launcher.preferences.Entry;
 import com.stario.launcher.preferences.Vibrations;
@@ -66,10 +76,18 @@ import java.util.List;
 import java.util.PriorityQueue;
 
 public class WidgetsDialog extends SheetDialogFragment {
+    public static final String LOCKED_KEY = "com.stario.WIDGETS_LOCKED";
+
     private static final String TAG = "WidgetsDialog";
     private static final int HOST_ID = 219672;
     private static final int MAX_COUNT = 15;
     private static final int CONFIGURATION_CODE = 3264614;
+    private static final int UNLOCK_HOLD_DURATION = 1500;
+    private static final int UNLOCK_HINT_DURATION = 2000;
+    private static final float UNLOCK_HOLD_SCALE = 1.2f;
+    private static final float UNLOCK_PROGRESS_ALPHA = 0.4f;
+    private static final float LOCKED_LABEL_ALPHA = 0.6f;
+    private static final int MAX_DRAWABLE_LEVEL = 10000;
     private static int columnSize = 0;
 
     private ActivityResultLauncher<Intent> bindWidgetRequest;
@@ -79,7 +97,16 @@ public class WidgetsDialog extends SheetDialogFragment {
     private WidgetSize pendingWidgetSize;
     private AppWidgetManager manager;
     private WidgetScroller scroller;
+    private SharedPreferences settings;
     private View addWidgetContainer;
+    private MaterialButton lockButton;
+    private MaterialButton lockedLabel;
+    private View addWidgetButton;
+    private View addWidgetSlot;
+    private ClipDrawable unlockProgress;
+    private boolean isHoldingLock;
+    private boolean isUnlockPending;
+    private long unlockStartTime;
     private ThemedActivity activity;
     private ViewGroup placeholder;
     private LinearLayout content;
@@ -110,6 +137,7 @@ public class WidgetsDialog extends SheetDialogFragment {
         this.manager = AppWidgetManager.getInstance(activity);
         this.widgetStore = activity.getApplicationContext()
                 .getSharedPreferences(Entry.WIDGETS);
+        this.settings = activity.getApplicationContext().getSettings();
 
         bindWidgetRequest = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
@@ -153,10 +181,20 @@ public class WidgetsDialog extends SheetDialogFragment {
         placeholder.setOnClickListener(showConfiguratorListener);
         placeholder.findViewById(R.id.add_widget_placeholder)
                 .setOnClickListener(showConfiguratorListener);
-        addWidgetContainer.findViewById(R.id.add_widget)
-                .setOnClickListener(showConfiguratorListener);
+        addWidgetButton = addWidgetContainer.findViewById(R.id.add_widget);
+        addWidgetButton.setOnClickListener(showConfiguratorListener);
+
+        addWidgetSlot = addWidgetContainer.findViewById(R.id.add_widget_slot);
+        lockedLabel = addWidgetContainer.findViewById(R.id.widgets_locked);
+        lockButton = addWidgetContainer.findViewById(R.id.lock_widgets);
+        setupUnlockProgress();
+        setupLockButton();
 
         content.setOnLongClickListener(v -> {
+            if (isLocked()) {
+                return false;
+            }
+
             showWidgetPicker();
 
             return true;
@@ -230,10 +268,163 @@ public class WidgetsDialog extends SheetDialogFragment {
     private void updatePlaceholderVisibility(int visibility) {
         placeholder.setVisibility(visibility);
 
-        if (visibility == View.VISIBLE || Measurements.isLandscape()) {
-            addWidgetContainer.setVisibility(View.GONE);
-        } else {
-            addWidgetContainer.setVisibility(View.VISIBLE);
+        addWidgetContainer.setVisibility(visibility == View.VISIBLE ? View.GONE : View.VISIBLE);
+
+        updateLockState();
+    }
+
+    private boolean isLocked() {
+        // Without any widgets there is nothing to protect and no button to unlock the page
+        return placeholder.getVisibility() != View.VISIBLE &&
+                settings.getBoolean(LOCKED_KEY, false);
+    }
+
+    private void setLocked(boolean locked) {
+        settings.edit()
+                .putBoolean(LOCKED_KEY, locked)
+                .apply();
+
+        updateLockState();
+    }
+
+    private void setupUnlockProgress() {
+        // Same shape and insets as the label itself, revealed from the start edge
+        MaterialShapeDrawable shape =
+                new MaterialShapeDrawable(lockedLabel.getShapeAppearanceModel());
+        shape.setFillColor(ColorStateList.valueOf(MaterialColors.compositeARGBWithAlpha(
+                MaterialColors.getColor(lockedLabel,
+                        com.google.android.material.R.attr.colorTertiary),
+                Math.round(255 * UNLOCK_PROGRESS_ALPHA))));
+
+        unlockProgress = new ClipDrawable(
+                new InsetDrawable(shape, 0, lockedLabel.getInsetTop(),
+                        0, lockedLabel.getInsetBottom()),
+                Gravity.START, ClipDrawable.HORIZONTAL);
+        unlockProgress.setLevel(0);
+
+        lockedLabel.setForeground(unlockProgress);
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    private void setupLockButton() {
+        // While locked, touches are consumed below, so a click that gets here
+        // comes from an accessibility service or a keyboard, which can't hold
+        lockButton.setOnClickListener(v -> {
+            Vibrations.getInstance().vibrate();
+
+            setLocked(!isLocked());
+        });
+
+        lockButton.setOnTouchListener((v, event) -> {
+            int action = event.getActionMasked();
+
+            if (action == MotionEvent.ACTION_DOWN) {
+                isHoldingLock = isLocked();
+
+                if (isHoldingLock) {
+                    startUnlock();
+                }
+
+                return isHoldingLock;
+            }
+
+            if (!isHoldingLock) {
+                return false;
+            }
+
+            if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                boolean releasedEarly = isUnlockPending && action == MotionEvent.ACTION_UP;
+
+                isHoldingLock = false;
+                cancelUnlock();
+
+                if (releasedEarly) {
+                    showUnlockHint();
+                }
+            }
+
+            return true;
+        });
+    }
+
+    // Runs once per frame against the clock instead of using an animator, those
+    // jump straight to the end when animations are turned off system-wide
+    private final Runnable unlockRunnable = this::updateUnlock;
+
+    private void updateUnlock() {
+        float progress = (float) (SystemClock.uptimeMillis() - unlockStartTime) /
+                UNLOCK_HOLD_DURATION;
+
+        if (progress >= 1) {
+            cancelUnlock();
+
+            Vibrations.getInstance().vibrate();
+            setLocked(false);
+
+            return;
+        }
+
+        float scale = 1 + (UNLOCK_HOLD_SCALE - 1) * progress;
+
+        unlockProgress.setLevel(Math.round(MAX_DRAWABLE_LEVEL * progress));
+        lockButton.setScaleX(scale);
+        lockButton.setScaleY(scale);
+
+        lockButton.postOnAnimation(unlockRunnable);
+    }
+
+    private final Runnable hideUnlockHintRunnable = () ->
+            lockedLabel.setText(R.string.widgets_locked);
+
+    private void startUnlock() {
+        isUnlockPending = true;
+        unlockStartTime = SystemClock.uptimeMillis();
+
+        lockedLabel.removeCallbacks(hideUnlockHintRunnable);
+        lockedLabel.setText(R.string.unlocking);
+        lockedLabel.setAlpha(1);
+
+        lockButton.setPressed(true);
+        lockButton.animate().cancel();
+        lockButton.postOnAnimation(unlockRunnable);
+    }
+
+    private void cancelUnlock() {
+        isUnlockPending = false;
+
+        lockedLabel.removeCallbacks(hideUnlockHintRunnable);
+        lockedLabel.setText(R.string.widgets_locked);
+        lockedLabel.setAlpha(LOCKED_LABEL_ALPHA);
+        unlockProgress.setLevel(0);
+
+        lockButton.removeCallbacks(unlockRunnable);
+        lockButton.setPressed(false);
+        lockButton.animate()
+                .scaleX(1)
+                .scaleY(1)
+                .setDuration(Animation.SHORT.getDuration());
+    }
+
+    private void showUnlockHint() {
+        lockedLabel.removeCallbacks(hideUnlockHintRunnable);
+        lockedLabel.setText(R.string.hold_to_unlock);
+        lockedLabel.postDelayed(hideUnlockHintRunnable, UNLOCK_HINT_DURATION);
+    }
+
+    private void updateLockState() {
+        boolean locked = isLocked();
+
+        // The button stays invisible instead of gone to keep the lock in place
+        addWidgetSlot.setVisibility(Measurements.isLandscape() ? View.GONE : View.VISIBLE);
+        addWidgetButton.setVisibility(locked ? View.INVISIBLE : View.VISIBLE);
+        lockedLabel.setVisibility(locked ? View.VISIBLE : View.INVISIBLE);
+
+        lockButton.setIconResource(locked ? R.drawable.ic_lock : R.drawable.ic_lock_open);
+        lockButton.setContentDescription(getResources().getString(
+                locked ? R.string.unlock_widgets : R.string.lock_widgets));
+
+        for (int index = 0; index < grid.getChildCount(); index++) {
+            ((WidgetContainer) grid.getChildAt(index)).setEditable(!locked);
         }
     }
 
@@ -320,6 +511,9 @@ public class WidgetsDialog extends SheetDialogFragment {
                 .apply();
 
         grid.attach(host, widget);
+
+        // Widgets can only be added while unlocked, drop any stale state
+        setLocked(false);
         updatePlaceholderVisibility(View.GONE);
     }
 
@@ -329,6 +523,10 @@ public class WidgetsDialog extends SheetDialogFragment {
                 .createView(activity.getApplicationContext(), widget.id, info);
 
         host.setOnLongClickListener(v -> {
+            if (isLocked()) {
+                return false;
+            }
+
             Vibrations.getInstance().vibrate();
 
             PopupMenu menu = new PopupMenu(activity);
@@ -588,6 +786,7 @@ public class WidgetsDialog extends SheetDialogFragment {
     @Override
     public void onStop() {
         scroller.scrollTo(0, 0);
+        cancelUnlock();
 
         if (host != null) {
             try {

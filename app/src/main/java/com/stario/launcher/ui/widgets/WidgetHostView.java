@@ -125,6 +125,10 @@ public class WidgetHostView extends RoundedWidgetHost {
     private void postCheckForLongClick() {
         mHasPerformedLongPress = false;
 
+        if (!isLongClickable()) {
+            return;
+        }
+
         mPendingCheckForLongPress = new CheckForLongPress();
         postDelayed(mPendingCheckForLongPress, ViewConfiguration.getLongPressTimeout());
 
