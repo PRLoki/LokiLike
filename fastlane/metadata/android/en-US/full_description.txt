@@ -2,7 +2,7 @@
 <p><br><b>FEATURES</b></p><ul>
 <li>Material You Support</li>
 <li>Application Customization</li>
-<li>Built-In Weather Widget</li>
+<li>Weather App Shortcut</li>
 <li>Minimalistic Media Player Controls</li>
 <li>Application Categories</li>
 <li>RSS/Atom Reader</li>

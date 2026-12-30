@@ -68,9 +68,6 @@ android {
                            'src/main/res/search',
                            'src/main/res/scroller',
                            'src/main/res/sheet',
-                           'src/main/res/splash',
-                           'src/main/res/notes',
-                           'src/main/res/editor',
                            'src/main/res/interactions',
                            'src/main/res/home',
                            'src/main/res/widgets',
@@ -103,16 +100,6 @@ android {
 
     kotlinOptions {
         jvmTarget = '11'
-    }
-
-    afterEvaluate {
-        def versionName = android.defaultConfig.versionName
-
-        tasks.register("getVersionName") {
-            doLast {
-                println versionName
-            }
-        }
     }
 }
 

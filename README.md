@@ -67,9 +67,10 @@ kept alive and improved step by step.
 
 LokiLike is a personal project built and developed with Android Studio.
 If you'd like to build or extend it yourself, clone this repository and
-open it in Android Studio — or refer to the
-[original Stario repository](https://github.com/albu-razvan/Stario)
-for the original Docker-based build instructions.
+open it in Android Studio.
+
+Bug reports, ideas and corrections to the translations are welcome.
+Please be kind and respectful to each other.
 
 ## Credits
 
