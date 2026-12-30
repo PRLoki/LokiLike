@@ -43,6 +43,9 @@ kept alive and improved step by step.
 - **Application Categories**\
   Organize your app drawer with customizable categories for better app management.
 
+- **Backup and Restore**\
+  Save your settings, categories, feeds and widget layout to a file and bring them back whenever you need them.
+
 - **RSS/Atom Reader**\
   Stay up-to-date with news and blog feeds via the integrated RSS/Atom reader.
 
