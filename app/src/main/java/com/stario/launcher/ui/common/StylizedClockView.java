@@ -20,6 +20,8 @@ import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
+import android.graphics.fonts.Font;
+import android.graphics.fonts.FontFamily;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
@@ -83,7 +85,12 @@ public class StylizedClockView extends View implements SensorEventListener {
     private SensorManager sensorManager;
     private Sensor accelerometer;
     private float gravityAngle;
-    private String minuteVariation = "'VTCL' 0";
+
+    private Typeface fallbackTypeface;
+    private String hourPathText;
+    private String minutePathText;
+    private Path hourPath;
+    private Path minutePath;
 
     private SharedPreferences preferences;
     private Calendar calendar;
@@ -143,6 +150,8 @@ public class StylizedClockView extends View implements SensorEventListener {
             clockfaceTypeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD);
             dmSansTypeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD);
         }
+
+        fallbackTypeface = clockfaceTypeface;
 
         backgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         backgroundPaint.setStyle(Paint.Style.FILL);
@@ -281,6 +290,31 @@ public class StylizedClockView extends View implements SensorEventListener {
         calculateLayout(width, height);
     }
 
+    // The layout is tuned to this font. It is built directly from the resource to keep
+    // custom system fonts (e.g. MIUI themes) from replacing it.
+    private Typeface createClockface(float vertical) {
+        try {
+            Font font = new Font.Builder(getResources(), R.font.stario_clockface_variable)
+                    .setFontVariationSettings("'VTCL' " + vertical)
+                    .build();
+
+            return new Typeface.CustomFallbackBuilder(
+                    new FontFamily.Builder(font).build()).build();
+        } catch (Exception exception) {
+            return fallbackTypeface;
+        }
+    }
+
+    // The glyphs consist of overlapping shapes. Merging them keeps the outline
+    // from being drawn inside the digits.
+    private static Path createTextPath(String text, float x, float y, Paint paint) {
+        Path path = new Path();
+        paint.getTextPath(text, 0, text.length(), x, y, path);
+
+        Path merged = new Path();
+        return merged.op(path, Path.Op.UNION) ? merged : path;
+    }
+
     /**
      * @noinspection SuspiciousNameCombination
      */
@@ -289,6 +323,9 @@ public class StylizedClockView extends View implements SensorEventListener {
             return;
         }
 
+        hourPathText = null;
+        minutePathText = null;
+
         boolean isWideMode = viewWidth >= viewHeight * 1.8f;
 
         hourPaint.setTextScaleX(1f);
@@ -296,12 +333,12 @@ public class StylizedClockView extends View implements SensorEventListener {
         amPmPaint.setTextScaleX(1f);
 
         hourPaint.setTextSize(TEST_HOUR_SIZE);
-        hourPaint.setFontVariationSettings("'VTCL' 100");
+        hourPaint.setTypeface(createClockface(100));
 
         Rect hourBounds = new Rect();
         hourPaint.getTextBounds("00", 0, 2, hourBounds);
         float hourHeight = hourBounds.height();
-        float hourWidth = hourBounds.width();
+        float hourWidth = hourPaint.measureText("00");
 
         float testAmPmSize = TEST_HOUR_SIZE * 0.11f;
         amPmPaint.setTextSize(testAmPmSize);
@@ -321,11 +358,11 @@ public class StylizedClockView extends View implements SensorEventListener {
         float totalMaxHeight;
 
         if (isWideMode) {
-            minutePaint.setFontVariationSettings("'VTCL' 0");
+            minutePaint.setTypeface(createClockface(0));
             testMinuteSize = TEST_HOUR_SIZE;
             minutePaint.setTextSize(testMinuteSize);
             minutePaint.getTextBounds("00", 0, 2, minBounds);
-            minWidth = minBounds.width();
+            minWidth = minutePaint.measureText("00");
 
             float wideStackHeight = hourHeight * 0.5f;
             containerHeight = wideStackHeight / 2f;
@@ -352,7 +389,7 @@ public class StylizedClockView extends View implements SensorEventListener {
             float targetMinHeight = hourHeight - stackedContainersHeight - BASE_GAP * 1.5f;
             testMinuteSize = TEST_HOUR_SIZE * 0.5f;
 
-            minutePaint.setFontVariationSettings("'VTCL' 0");
+            minutePaint.setTypeface(createClockface(0));
             minutePaint.setTextSize(testMinuteSize);
             minutePaint.getTextBounds("00", 0, 2, minBounds);
 
@@ -370,8 +407,7 @@ public class StylizedClockView extends View implements SensorEventListener {
                 vtcl = Math.max(0, Math.min(100, (multiplier - 1.0f) / 0.3356f * 100f));
             }
 
-            minutePaint.setFontVariationSettings("'VTCL' " + vtcl);
-            minuteVariation = "'VTCL' " + vtcl;
+            minutePaint.setTypeface(createClockface(vtcl));
             minutePaint.getTextBounds("00", 0, 2, minBounds);
 
             minWidth = minutePaint.measureText("00");
@@ -571,17 +607,20 @@ public class StylizedClockView extends View implements SensorEventListener {
         // Time drawing
         outlinePaint.setAlpha(120);
 
-        canvas.drawText(hourStr, hourDrawX, hourDrawY, hourPaint);
-        outlinePaint.setTextSize(hourPaint.getTextSize());
-        outlinePaint.setTypeface(hourPaint.getTypeface());
-        outlinePaint.setTextScaleX(hourPaint.getTextScaleX());
-        canvas.drawText(hourStr, hourDrawX, hourDrawY, outlinePaint);
+        if (!hourStr.equals(hourPathText)) {
+            hourPath = createTextPath(hourStr, hourDrawX, hourDrawY, hourPaint);
+            hourPathText = hourStr;
+        }
 
-        canvas.drawText(minStr, minuteDrawX, minuteDrawY, minutePaint);
-        outlinePaint.setTextSize(minutePaint.getTextSize());
-        outlinePaint.setTypeface(minutePaint.getTypeface());
-        outlinePaint.setTextScaleX(minutePaint.getTextScaleX());
-        canvas.drawText(minStr, minuteDrawX, minuteDrawY, outlinePaint);
+        if (!minStr.equals(minutePathText)) {
+            minutePath = createTextPath(minStr, minuteDrawX, minuteDrawY, minutePaint);
+            minutePathText = minStr;
+        }
+
+        canvas.drawPath(hourPath, hourPaint);
+        canvas.drawPath(hourPath, outlinePaint);
+        canvas.drawPath(minutePath, minutePaint);
+        canvas.drawPath(minutePath, outlinePaint);
 
         // AM/PM or 24H pill
         if (is24Hour) {
@@ -599,7 +638,7 @@ public class StylizedClockView extends View implements SensorEventListener {
 
                 secondsPaint.setTextSize(secondSize);
                 secondsPaint.setTextScaleX(minutePaint.getTextScaleX());
-                secondsPaint.setFontVariationSettings(minuteVariation);
+                secondsPaint.setTypeface(minutePaint.getTypeface());
 
                 String secStr = String.format(Locale.US, "%02d", second);
                 float secondsCenterX = centerX - width * 0.15f;
